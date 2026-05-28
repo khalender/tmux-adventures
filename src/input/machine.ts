@@ -2,6 +2,10 @@ import type { Command } from '../commands/apply';
 import type { KeyToken } from './keys';
 import { matchBinding, type Binding, type InputMode } from './keymap';
 
+// Lone modifier keydowns (e.g. Shift fired while typing % or ") must never
+// disarm the prefix or count as a mistake — they are part of the next chord.
+const MODIFIER_KEYS = new Set(['Shift', 'Control', 'Alt', 'Meta', 'AltGraph', 'CapsLock']);
+
 export interface MachineOptions {
   prefix: { key: string; ctrl: boolean };
   enabled: Set<string>; // command.type values unlocked for the current level
@@ -26,6 +30,9 @@ export class InputMachine {
   }
 
   handle(token: KeyToken): InputResult {
+    // A modifier pressed on its own is a no-op: it neither arms, disarms, nor errors.
+    if (MODIFIER_KEYS.has(token.key)) return { kind: 'none' };
+
     // Copy mode bindings are non-prefixed.
     if (this.mode === 'copy') {
       const b = matchBinding(this.keymap, 'copy', false, token.key);

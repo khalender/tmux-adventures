@@ -12,6 +12,14 @@ describe('InputMachine', () => {
     expect(m.handle({ key: '%', ctrl: false })).toEqual({ kind: 'command', command: { type: 'split', arrange: 'lr' } });
   });
 
+  it('ignores lone modifier keydowns so shifted chords still arm (Ctrl-b, Shift, %)', () => {
+    const m = make();
+    expect(m.handle({ key: 'b', ctrl: true })).toEqual({ kind: 'prefix-armed' });
+    // Pressing Shift to type % fires its own keydown — it must NOT disarm the prefix.
+    expect(m.handle({ key: 'Shift', ctrl: false })).toEqual({ kind: 'none' });
+    expect(m.handle({ key: '%', ctrl: false })).toEqual({ kind: 'command', command: { type: 'split', arrange: 'lr' } });
+  });
+
   it('a bare action key without prefix is a forgot-prefix mistake', () => {
     const m = make();
     expect(m.handle({ key: '%', ctrl: false })).toEqual({ kind: 'mistake', reason: 'forgot-prefix' });
