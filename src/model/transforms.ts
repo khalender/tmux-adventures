@@ -30,9 +30,12 @@ function removeLeaf(node: PaneNode, id: PaneId): PaneNode | 'remove' {
 export function killPane(win: WindowState, paneId: PaneId): WindowState {
   if (listLeaves(win.root).length <= 1) return win; // never kill the last pane
   const result = removeLeaf(win.root, paneId);
+  // removeLeaf returns 'remove' only when the root node itself is the target leaf;
+  // the length<=1 guard above already excludes that, so `result` is a PaneNode here.
   const root = result === 'remove' ? win.root : result;
-  const stillActive = listLeaves(root).some((l) => l.id === win.activePaneId);
-  const activePaneId = stillActive ? win.activePaneId : listLeaves(root)[0].id;
+  const leaves = listLeaves(root);
+  const stillActive = leaves.some((l) => l.id === win.activePaneId);
+  const activePaneId = stillActive ? win.activePaneId : leaves[0].id;
   const zoomedPaneId = win.zoomedPaneId === paneId ? null : win.zoomedPaneId;
   return { ...win, root, activePaneId, zoomedPaneId };
 }

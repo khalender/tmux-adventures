@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { leaf, listLeaves } from '../../src/model/tree';
 import { splitPane, killPane, selectNext, selectDirection, toggleZoom } from '../../src/model/transforms';
-import type { WindowState } from '../../src/model/types';
+import type { SplitNode, WindowState } from '../../src/model/types';
 
 const base = (): WindowState => ({
   id: 'w1', name: 'main', root: leaf('p1'), activePaneId: 'p1', zoomedPaneId: null,
@@ -12,7 +12,8 @@ describe('splitPane', () => {
     const w = splitPane(base(), 'p1', 'lr', leaf('p2'));
     expect(listLeaves(w.root).map((l) => l.id)).toEqual(['p1', 'p2']);
     expect(w.activePaneId).toBe('p2');
-    expect((w.root as any).arrange).toBe('lr');
+    expect(w.root.type).toBe('split');
+    expect((w.root as SplitNode).arrange).toBe('lr');
   });
   it('does not mutate the input window', () => {
     const w0 = base();
@@ -32,6 +33,13 @@ describe('killPane', () => {
     const w0 = base();
     const w = killPane(w0, 'p1');
     expect(listLeaves(w.root).map((l) => l.id)).toEqual(['p1']);
+  });
+  it('falls back to the first remaining leaf when the active pane is killed', () => {
+    let w = splitPane(base(), 'p1', 'lr', leaf('p2'));
+    w = { ...w, activePaneId: 'p1' };
+    w = killPane(w, 'p1');
+    expect(listLeaves(w.root).map((l) => l.id)).toEqual(['p2']);
+    expect(w.activePaneId).toBe('p2');
   });
 });
 
