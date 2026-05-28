@@ -1,14 +1,15 @@
-import { normalizeKey } from './keys';
+import { normalizeKey, type KeyToken } from './keys';
 import type { InputMachine, InputResult } from './machine';
 
 export interface AdapterHandle { detach: () => void; }
 
 // Attaches a keydown listener that feeds the machine and resets a prefix
-// timeout. Calls `onResult` for every keystroke outcome.
+// timeout. Calls `onResult` for every keystroke outcome; `token` is the raw
+// normalized key (undefined for the synthetic prefix-timeout result).
 export function attachKeyboard(
   target: HTMLElement | Window,
   machine: InputMachine,
-  onResult: (r: InputResult) => void,
+  onResult: (r: InputResult, token?: KeyToken) => void,
   timeoutMs = 1500,
 ): AdapterHandle {
   let timer: ReturnType<typeof setTimeout> | null = null;
@@ -20,11 +21,12 @@ export function attachKeyboard(
     e.preventDefault();
     e.stopPropagation();
     clear();
-    const result = machine.handle(normalizeKey(e));
+    const token = normalizeKey(e);
+    const result = machine.handle(token);
     if (result.kind === 'prefix-armed') {
       timer = setTimeout(() => { timer = null; onResult(machine.timeout()); }, timeoutMs);
     }
-    onResult(result);
+    onResult(result, token);
   };
 
   target.addEventListener('keydown', listener as EventListener);

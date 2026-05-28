@@ -35,7 +35,7 @@ export class InputMachine {
 
     // Copy mode bindings are non-prefixed.
     if (this.mode === 'copy') {
-      const b = matchBinding(this.keymap, 'copy', false, token.key);
+      const b = matchBinding(this.keymap, 'copy', false, token.key, token.code);
       if (b) return this.emit(b);
       return { kind: 'none' };
     }
@@ -43,7 +43,7 @@ export class InputMachine {
     if (!this.armed) {
       if (this.isPrefix(token)) { this.armed = true; return { kind: 'prefix-armed' }; }
       // bare key that maps to a prefixed binding => forgot the prefix
-      const wouldBe = matchBinding(this.keymap, 'normal', true, token.key);
+      const wouldBe = matchBinding(this.keymap, 'normal', true, token.key, token.code);
       if (wouldBe) return { kind: 'mistake', reason: 'forgot-prefix' };
       return { kind: 'none' };
     }
@@ -51,7 +51,7 @@ export class InputMachine {
     // armed
     if (this.isPrefix(token)) return { kind: 'prefix-armed' }; // stay armed
     this.armed = false;
-    const b = matchBinding(this.keymap, 'normal', true, token.key);
+    const b = matchBinding(this.keymap, 'normal', true, token.key, token.code);
     if (!b) return { kind: 'mistake', reason: 'unknown-key' };
     return this.emit(b);
   }
