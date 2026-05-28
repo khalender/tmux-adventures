@@ -8,6 +8,7 @@ import { renderMinimap } from './render/d3/minimap';
 import { LevelRuntime } from './engine/levelRuntime';
 import { InputMachine } from './input/machine';
 import { attachKeyboard } from './input/browserAdapter';
+import type { KeyToken } from './input/keys';
 import { defaultKeymap } from './input/keymap';
 import { LocalScoreStore } from './persistence/scoreStore';
 import { showFocusGate, showIntro, showReport, showLevelSelect } from './ui/screens';
@@ -19,6 +20,16 @@ const store = new LocalScoreStore();
 
 let idCounter = 0;
 const newId = () => `g${++idCounter}`;
+
+const RECENT_KEYS_MAX = 10;
+
+// Human-readable label for a captured keystroke (shown in the HUD capture log).
+function keyLabel(t: KeyToken): string {
+  let base = t.key;
+  if (t.key === ' ') base = 'Space';
+  else if (t.key === 'Dead') base = `Dead(${t.code ?? '?'})`;
+  return t.ctrl && t.key !== 'Control' ? `C-${base}` : base;
+}
 
 async function main(): Promise<void> {
   const pixi = await createPixiApp(gameEl);
@@ -55,8 +66,13 @@ function playLevel(
 
       let prefixArmed = false;
       let promptVisible = level.promptMode === 'always';
+      const recentKeys: string[] = [];
 
-      const handle = attachKeyboard(window, machine, (res) => {
+      const handle = attachKeyboard(window, machine, (res, token) => {
+        if (token) {
+          recentKeys.push(keyLabel(token));
+          if (recentKeys.length > RECENT_KEYS_MAX) recentKeys.shift();
+        }
         if (res.kind === 'prefix-armed') { prefixArmed = true; }
         else { prefixArmed = false; }
         if (res.kind === 'command') {
@@ -83,6 +99,7 @@ function playLevel(
           timeRemaining: rt.timeRemaining, combo: rt.combo.multiplier,
           objectiveText: level.intro, prefixArmed, capturing: true,
           promptText: promptVisible ? level.intro : null,
+          recentKeys,
         });
         renderMinimap(svg, rt.session);
 

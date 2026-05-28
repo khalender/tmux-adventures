@@ -8,6 +8,7 @@ export interface HudState {
   prefixArmed: boolean;
   capturing: boolean;
   promptText: string | null;    // current chord hint, null when faded
+  recentKeys: string[];         // last N captured keystrokes (oldest → newest)
 }
 
 const style = (size: number, fill: number) => new TextStyle({ fill, fontSize: size, fontFamily: 'monospace' });
@@ -27,7 +28,12 @@ export function renderHud(root: Container, width: number, height: number, s: Hud
     style: style(13, s.prefixArmed ? Mocha.yellow : Mocha.subtext) });
   badge.x = width - 240; badge.y = 12;
 
-  root.addChild(top, objective, badge);
+  // Live capture log: the last few keystrokes (raw key, oldest → newest), right-aligned
+  // under the badge. Doubles as a diagnostic for keyboard-layout issues.
+  const keys = new Text({ text: `⌨ ${s.recentKeys.join('  ')}`, style: style(12, Mocha.teal) });
+  keys.x = Math.max(16, width - keys.width - 16); keys.y = 34;
+
+  root.addChild(top, objective, badge, keys);
 
   if (s.promptText) {
     const prompt = new Text({ text: s.promptText, style: style(15, Mocha.peach) });

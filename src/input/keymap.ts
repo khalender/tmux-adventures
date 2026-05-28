@@ -6,6 +6,7 @@ export interface Binding {
   mode: InputMode;
   prefixed: boolean;   // requires the prefix to be armed first
   key: string;         // matched against KeyToken.key
+  code?: string;       // physical-key fallback when key is 'Dead' (dead-key layouts)
   command: Command;
   world: string;       // which world unlocks this binding
 }
@@ -18,7 +19,7 @@ export const defaultKeymap: Binding[] = [
   { mode: 'normal', prefixed: true, key: 'ArrowUp', command: { type: 'select-pane', dir: 'up' }, world: 'panes' },
   { mode: 'normal', prefixed: true, key: 'ArrowDown', command: { type: 'select-pane', dir: 'down' }, world: 'panes' },
   { mode: 'normal', prefixed: true, key: '%', command: { type: 'split', arrange: 'lr' }, world: 'panes' },
-  { mode: 'normal', prefixed: true, key: '"', command: { type: 'split', arrange: 'tb' }, world: 'panes' },
+  { mode: 'normal', prefixed: true, key: '"', code: 'Quote', command: { type: 'split', arrange: 'tb' }, world: 'panes' },
   { mode: 'normal', prefixed: true, key: 'z', command: { type: 'zoom' }, world: 'panes' },
   { mode: 'normal', prefixed: true, key: 'x', command: { type: 'kill-pane' }, world: 'panes' },
   // Copy mode — engine support only in v1 (World 3 content adds the levels)
@@ -28,7 +29,14 @@ export const defaultKeymap: Binding[] = [
 ];
 
 export function matchBinding(
-  keymap: Binding[], mode: InputMode, prefixArmed: boolean, key: string,
+  keymap: Binding[], mode: InputMode, prefixArmed: boolean, key: string, code?: string,
 ): Binding | undefined {
-  return keymap.find((b) => b.mode === mode && b.prefixed === prefixArmed && b.key === key);
+  return keymap.find(
+    (b) =>
+      b.mode === mode &&
+      b.prefixed === prefixArmed &&
+      // Match the logical key, or recover a dead key by its physical code
+      // (e.g. '"' on US-International reports key:'Dead', code:'Quote').
+      (b.key === key || (key === 'Dead' && b.code !== undefined && b.code === code)),
+  );
 }
