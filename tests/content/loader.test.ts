@@ -28,6 +28,10 @@ describe('validateLevel', () => {
   it('rejects an unknown objective type', () => {
     expect(() => validateLevel({ ...good, objective: { type: 'nope' } })).toThrow(/objective type/);
   });
+
+  it('rejects a non-object initialLayout', () => {
+    expect(() => validateLevel({ ...good, initialLayout: null })).toThrow(/initialLayout/);
+  });
 });
 
 describe('world-01-panes content', () => {

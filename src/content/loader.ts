@@ -15,6 +15,7 @@ export function validateLevel(raw: unknown): LevelDef {
   const objective = o.objective as { type?: unknown };
   if (!objective || !OBJECTIVE_TYPES.has(String(objective.type))) fail(`unknown objective type "${String(objective?.type)}"`);
 
+  if (typeof o.initialLayout !== 'object' || o.initialLayout === null) fail('initialLayout must be an object');
   const layout = o.initialLayout as PaneNode;
   const ids = new Set(listLeaves(layout).map((l) => l.id));
   if (!ids.has(String(o.activePaneId))) fail(`activePaneId "${String(o.activePaneId)}" not found in layout`);
