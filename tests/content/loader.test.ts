@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { validateLevel } from '../../src/content/loader';
+import world1 from '../../src/content/worlds/world-01-panes.json';
 
 const good = {
   id: '1-1', world: 'panes', title: 'Boot the Panes', intro: 'Use Ctrl-b o',
@@ -26,5 +27,17 @@ describe('validateLevel', () => {
 
   it('rejects an unknown objective type', () => {
     expect(() => validateLevel({ ...good, objective: { type: 'nope' } })).toThrow(/objective type/);
+  });
+});
+
+describe('world-01-panes content', () => {
+  it('every level passes validation', () => {
+    for (const level of (world1 as any).levels) {
+      expect(() => validateLevel(level)).not.toThrow();
+    }
+  });
+
+  it('has 6 levels', () => {
+    expect((world1 as any).levels).toHaveLength(6);
   });
 });
