@@ -22,7 +22,7 @@ export function attachKeyboard(
     clear();
     const result = machine.handle(normalizeKey(e));
     if (result.kind === 'prefix-armed') {
-      timer = setTimeout(() => onResult(machine.timeout()), timeoutMs);
+      timer = setTimeout(() => { timer = null; onResult(machine.timeout()); }, timeoutMs);
     }
     onResult(result);
   };

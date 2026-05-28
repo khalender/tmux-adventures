@@ -1,7 +1,6 @@
-import { findLeaf } from '../model/tree';
-import { leaf } from '../model/tree';
+import { findLeaf, leaf } from '../model/tree';
 import { killPane, selectDirection, selectNext, splitPane, toggleZoom, type Direction } from '../model/transforms';
-import { activeWindow, type Rect, type SessionState, type WindowState } from '../model/types';
+import { activeWindow, type LeafPane, type PaneNode, type Rect, type SessionState, type WindowState } from '../model/types';
 
 export type Command =
   | { type: 'select-pane'; dir?: Direction }
@@ -67,10 +66,10 @@ export function applyCommand(session: SessionState, cmd: Command, ctx: ApplyCtx)
 }
 
 function mapLeaf(
-  node: import('../model/types').PaneNode,
+  node: PaneNode,
   id: string,
-  fn: (l: import('../model/types').LeafPane) => import('../model/types').LeafPane,
-): import('../model/types').PaneNode {
+  fn: (l: LeafPane) => LeafPane,
+): PaneNode {
   if (node.type === 'leaf') return node.id === id ? fn(node) : node;
   return { ...node, a: mapLeaf(node.a, id, fn), b: mapLeaf(node.b, id, fn) };
 }
