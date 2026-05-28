@@ -1,0 +1,49 @@
+import { describe, it, expect } from 'vitest';
+import { applyCommand, type ApplyCtx } from '../../src/commands/apply';
+import { leaf, listLeaves, findLeaf } from '../../src/model/tree';
+import { activeWindow } from '../../src/model/types';
+import type { SessionState } from '../../src/model/types';
+
+const session = (): SessionState => ({
+  windows: [{ id: 'w1', name: 'main', root: leaf('p1', { content: ['hello'] }), activePaneId: 'p1', zoomedPaneId: null }],
+  activeWindowId: 'w1',
+  copyBuffer: null,
+});
+
+let counter = 0;
+const ctx = (): ApplyCtx => ({ viewport: { x: 0, y: 0, w: 800, h: 600 }, newId: () => `g${++counter}` });
+
+describe('applyCommand', () => {
+  it('split adds a pane and reports ok', () => {
+    const r = applyCommand(session(), { type: 'split', arrange: 'lr' }, ctx());
+    expect(r.ok).toBe(true);
+    expect(listLeaves(activeWindow(r.session).root)).toHaveLength(2);
+  });
+
+  it('kill-pane on the last pane fails with a reason', () => {
+    const r = applyCommand(session(), { type: 'kill-pane' }, ctx());
+    expect(r.ok).toBe(false);
+    expect(r.error).toMatch(/last pane/i);
+  });
+
+  it('yank copies active pane content into the buffer', () => {
+    const r = applyCommand(session(), { type: 'yank' }, ctx());
+    expect(r.ok).toBe(true);
+    expect(r.session.copyBuffer).toBe('hello');
+  });
+
+  it('paste appends the buffer to the active pane; fails when empty', () => {
+    const empty = applyCommand(session(), { type: 'paste' }, ctx());
+    expect(empty.ok).toBe(false);
+    const s = { ...session(), copyBuffer: 'world' };
+    const r = applyCommand(s, { type: 'paste' }, ctx());
+    expect(r.ok).toBe(true);
+    expect(findLeaf(activeWindow(r.session).root, 'p1')?.content).toContain('world');
+  });
+
+  it('select-pane with no dir cycles, never errors', () => {
+    const split = applyCommand(session(), { type: 'split', arrange: 'lr' }, ctx()).session;
+    const r = applyCommand(split, { type: 'select-pane' }, ctx());
+    expect(r.ok).toBe(true);
+  });
+});
