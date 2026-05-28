@@ -7,7 +7,7 @@
 ## 1. Purpose
 
 An action game that teaches real **tmux keybindings** through muscle memory. The
-defining rule: **the real tmux chord *is* the in-game move.** Pressing `Ctrl-b %`
+defining rule: **the real tmux chord _is_ the in-game move.** Pressing `Ctrl-b %`
 splits the platform the player stands on; `Ctrl-b o` makes the hero leap to the
 next pane. Skill learned in the game transfers 1:1 to a real terminal.
 
@@ -18,7 +18,9 @@ via per-binding mastery (clean, fast, unprompted uses).
 ## 2. Scope
 
 ### In scope (overall game)
+
 Curriculum spans, across multiple worlds:
+
 - Pane navigation & splits (`%`, `"`, `o`, arrows, `z`, `x`)
 - Window management (`c`, `n`, `p`, `0-9`, `,`, `&`)
 - Copy mode / copy-paste (`[`, motion, `Space`, `Enter`/`y`, `]`)
@@ -27,6 +29,7 @@ Curriculum spans, across multiple worlds:
   tmux-yank (system-clipboard yank), catppuccin (theming — also the game's art skin)
 
 ### v1 deliverable (this plan)
+
 - The **full reusable engine** (model, input/chord state machine, commands,
   game-loop systems, Pixi + D3 rendering, content loader, persistence).
 - **One complete, polished World 1 (Panes)** — ~6 levels.
@@ -35,18 +38,19 @@ Curriculum spans, across multiple worlds:
   engine changes to add them.
 
 ### Out of scope (v1)
+
 Worlds 2+ content, accounts, global leaderboard, any backend, mobile/touch input.
 
 ## 3. Pillars (locked decisions)
 
-| Decision | Choice |
-|---|---|
-| Core loop | The real tmux chord is the move (max pedagogical fidelity) |
-| Challenge | Chasing hazard + countdown timer + collapsing panes + combo/accuracy scoring (worlds emphasize different ones; combo scoring is global) |
-| Art direction | **Catppuccin Pixel** — pastel Mocha palette, pixel-art platformer; doubles as a live demo of the catppuccin theme |
-| Architecture | Model-driven, three-layer (input → model → render), one-directional data flow |
-| Delivery | Static client-side site; **localStorage only**, no backend |
-| Stack | Vite + TypeScript, PixiJS (playfield), D3 (minimap + layout transitions), Vitest |
+| Decision      | Choice                                                                                                                                  |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Core loop     | The real tmux chord is the move (max pedagogical fidelity)                                                                              |
+| Challenge     | Chasing hazard + countdown timer + collapsing panes + combo/accuracy scoring (worlds emphasize different ones; combo scoring is global) |
+| Art direction | **Catppuccin Pixel** — pastel Mocha palette, pixel-art platformer; doubles as a live demo of the catppuccin theme                       |
+| Architecture  | Model-driven, three-layer (input → model → render), one-directional data flow                                                           |
+| Delivery      | Static client-side site; **localStorage only**, no backend                                                                              |
+| Stack         | Vite + TypeScript, PixiJS (playfield), D3 (minimap + layout transitions), Vitest                                                        |
 
 ## 4. Architecture
 
@@ -64,16 +68,16 @@ TypeScript with zero rendering dependencies, so it is fully unit-testable headle
 
 ### Modules
 
-| Module | Responsibility | Depends on |
-|---|---|---|
-| `model/` | tmux state tree (sessions→windows→panes), split geometry, copy buffer. Pure data + mutation functions. No rendering/DOM. | — |
-| `input/` | keydown capture, prefix state machine, chord→command mapping, mistake detection. Emits `Command` objects. | keymap config |
-| `commands/` | one handler per tmux action (`split-h`, `select-pane`, `zoom`, `kill-pane`, `yank`, …). Validates against model, applies mutation. | model |
-| `engine/` | game loop (`requestAnimationFrame`); systems: timer, combo/score, enemy, pane-decay, level lifecycle. | model |
-| `render/pixi/` | playfield: panes as platforms, hero, enemy, jump tweens, particles, HUD. | model (read-only) |
-| `render/d3/` | live pane-tree minimap + animated layout transitions. | model (read-only) |
-| `content/` | world/level definitions as JSON + loader/validator. | schema |
-| `persistence/` | localStorage save/load behind a `ScoreStore` interface (swappable for a future backend). | — |
+| Module         | Responsibility                                                                                                                     | Depends on        |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ----------------- |
+| `model/`       | tmux state tree (sessions→windows→panes), split geometry, copy buffer. Pure data + mutation functions. No rendering/DOM.           | —                 |
+| `input/`       | keydown capture, prefix state machine, chord→command mapping, mistake detection. Emits `Command` objects.                          | keymap config     |
+| `commands/`    | one handler per tmux action (`split-h`, `select-pane`, `zoom`, `kill-pane`, `yank`, …). Validates against model, applies mutation. | model             |
+| `engine/`      | game loop (`requestAnimationFrame`); systems: timer, combo/score, enemy, pane-decay, level lifecycle.                              | model             |
+| `render/pixi/` | playfield: panes as platforms, hero, enemy, jump tweens, particles, HUD.                                                           | model (read-only) |
+| `render/d3/`   | live pane-tree minimap + animated layout transitions.                                                                              | model (read-only) |
+| `content/`     | world/level definitions as JSON + loader/validator.                                                                                | schema            |
+| `persistence/` | localStorage save/load behind a `ScoreStore` interface (swappable for a future backend).                                           | —                 |
 
 ### Directory layout
 
@@ -116,16 +120,16 @@ single geometry source.
 
 ### Spatial metaphor
 
-| tmux concept | Game representation |
-|---|---|
-| Pane | A platform/room the hero stands in; rectangle = real split geometry |
-| Pane split (`%`/`"`) | Platform cleaves in two; new platform slides in (used to wall off the hazard) |
-| Active pane | Where the hero currently is |
-| Select pane (`o`/arrows) | Hero leaps along an arc to the target pane |
-| Zoom (`z`) | Active pane fills screen; hero briefly hidden/safe; toggles back |
-| Window (`c`/`n`/`p`/`0-9`) | Separate room/level area; switching = screen transition (World 2) |
-| Session | World map / level select (later) |
-| Copy buffer | A glowing item the hero carries; yank picks up, paste drops (World 3) |
+| tmux concept               | Game representation                                                           |
+| -------------------------- | ----------------------------------------------------------------------------- |
+| Pane                       | A platform/room the hero stands in; rectangle = real split geometry           |
+| Pane split (`%`/`"`)       | Platform cleaves in two; new platform slides in (used to wall off the hazard) |
+| Active pane                | Where the hero currently is                                                   |
+| Select pane (`o`/arrows)   | Hero leaps along an arc to the target pane                                    |
+| Zoom (`z`)                 | Active pane fills screen; hero briefly hidden/safe; toggles back              |
+| Window (`c`/`n`/`p`/`0-9`) | Separate room/level area; switching = screen transition (World 2)             |
+| Session                    | World map / level select (later)                                              |
+| Copy buffer                | A glowing item the hero carries; yank picks up, paste drops (World 3)         |
 
 ### Hero movement rule
 
@@ -173,7 +177,7 @@ _"not yet — you'll learn that in World N."_
 
 Captured at `keydown` on the focused game canvas with
 `preventDefault()`/`stopPropagation()`. Most tmux chords are `prefix` + a plain key
-(safe). The few second-keys browsers grab (`Ctrl-s`, `Ctrl-w`) only matter *after*
+(safe). The few second-keys browsers grab (`Ctrl-s`, `Ctrl-w`) only matter _after_
 the prefix is armed, where the game already owns the event. A one-time
 "click to focus / press keys here" gate ensures capture; a visible "⌨ capturing"
 badge shows it is active.
@@ -210,14 +214,14 @@ no new code.
 Teaches pane navigation & splits over ~6 levels. Each level introduces one or two
 chords, then a final mixed challenge.
 
-| Lvl | Teaches | Objective | Pressure |
-|---|---|---|---|
-| 1‑1 | `Ctrl-b o` / arrows (select pane) | Visit every pane to "boot" it | none (learn safely) |
-| 1‑2 | `Ctrl-b %` / `Ctrl-b "` (split h/v) | Reach a target pane count | gentle timer |
-| 1‑3 | `Ctrl-b z` (zoom) | Inspect zoomed panes to find a token | timer |
-| 1‑4 | select + split combined | Navigate a pane maze to the exit | chasing hazard |
-| 1‑5 | `Ctrl-b x` (kill pane) + split | Prune decaying panes, keep one alive | collapsing panes |
-| 1‑6 | all of World 1 | Survive & reach the goal | hazard + decay + timer, combo scored |
+| Lvl | Teaches                             | Objective                            | Pressure                             |
+| --- | ----------------------------------- | ------------------------------------ | ------------------------------------ |
+| 1‑1 | `Ctrl-b o` / arrows (select pane)   | Visit every pane to "boot" it        | none (learn safely)                  |
+| 1‑2 | `Ctrl-b %` / `Ctrl-b "` (split h/v) | Reach a target pane count            | gentle timer                         |
+| 1‑3 | `Ctrl-b z` (zoom)                   | Inspect zoomed panes to find a token | timer                                |
+| 1‑4 | select + split combined             | Navigate a pane maze to the exit     | chasing hazard                       |
+| 1‑5 | `Ctrl-b x` (kill pane) + split      | Prune decaying panes, keep one alive | collapsing panes                     |
+| 1‑6 | all of World 1                      | Survive & reach the goal             | hazard + decay + timer, combo scored |
 
 **Per-level flow:** intro card (the binding(s) taught) → play → end-of-level report
 (time, best combo, accuracy, per-binding mastery bars) → unlock next.
@@ -239,11 +243,17 @@ during implementation):
   "title": "Escape the Maze",
   "intro": "Combine select (Ctrl-b o) and split (Ctrl-b %) to reach the exit.",
   "enabledBindings": ["select-pane", "split-h", "split-v", "zoom"],
-  "initialLayout": { /* serialized PaneNode tree */ },
-  "systems": { "timer": 60, "enemy": { "startPaneId": "p3", "cadenceMs": 1800 }, "decay": false },
+  "initialLayout": {
+    /* serialized PaneNode tree */
+  },
+  "systems": {
+    "timer": 60,
+    "enemy": { "startPaneId": "p3", "cadenceMs": 1800 },
+    "decay": false,
+  },
   "objective": { "type": "reach-pane", "targetPaneId": "exit" },
   "promptMode": "fade-on-success",
-  "mastery": { "minCleanUses": 3 }
+  "mastery": { "minCleanUses": 3 },
 }
 ```
 
@@ -256,9 +266,9 @@ A `ScoreStore` interface with a localStorage implementation:
 
 ```ts
 interface ScoreStore {
-  getProgress(): Progress;                 // unlocked worlds/levels, mastery
-  saveLevelResult(levelId, result): void;  // time, bestCombo, accuracy, attempts
-  getSettings(): Settings;                 // prefix key, etc.
+  getProgress(): Progress; // unlocked worlds/levels, mastery
+  saveLevelResult(levelId, result): void; // time, bestCombo, accuracy, attempts
+  getSettings(): Settings; // prefix key, etc.
   saveSettings(s): void;
 }
 ```
