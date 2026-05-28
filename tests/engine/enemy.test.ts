@@ -18,7 +18,7 @@ describe('nextEnemyStep', () => {
     const w = row3();
     // enemy far left, hero far right → first step is the middle pane
     const step = nextEnemyStep(w, rect, 'p1', 'p3');
-    expect(['p2', 'p3']).toContain(step); // adjacency may link p1↔p3 edge; either is a valid move closer
+    expect(step).toBe('p2'); // p1 and p3 are not adjacent, so the only first hop is the middle pane
   });
 
   it('returns its own pane when already on the hero', () => {

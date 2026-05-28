@@ -9,7 +9,8 @@ export class DecaySystem {
   active(): PaneId[] { return [...this.timers.keys()]; }
 
   tick(dtMs: number): void {
-    for (const [id, rem] of this.timers) this.timers.set(id, rem - dtMs / 1000);
+    const dt = dtMs / 1000;
+    for (const [id, rem] of this.timers) this.timers.set(id, rem - dt);
   }
 
   // Returns panes that hit zero this call and removes them from tracking.

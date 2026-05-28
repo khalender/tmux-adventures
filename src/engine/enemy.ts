@@ -17,10 +17,12 @@ export function nextEnemyStep(win: WindowState, rect: Rect, from: PaneId, to: Pa
     }
   }
   if (!prev.has(to)) return from; // unreachable
+  // Walk the predecessor chain back to the node whose predecessor is `from`;
+  // that node is the first hop. `prev.get` is defined for every reachable node.
   let node = to;
   while (prev.get(node) !== from) {
     const p = prev.get(node);
-    if (p === undefined) return from;
+    if (p === undefined) return from; // defensive: unreachable if BFS completed
     node = p;
   }
   return node;
