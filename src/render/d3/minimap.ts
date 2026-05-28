@@ -4,9 +4,11 @@ import { activeWindow, type PaneNode, type SessionState } from '../../model/type
 
 interface TreeDatum { id: string; role?: string; children?: TreeDatum[]; }
 
-function toDatum(node: PaneNode): TreeDatum {
+// `path` gives each split node a unique, structurally stable id so the D3
+// join keys don't collide when two splits share the same arrangement.
+function toDatum(node: PaneNode, path = 'root'): TreeDatum {
   if (node.type === 'leaf') return { id: node.id, role: node.role };
-  return { id: `${node.arrange}`, children: [toDatum(node.a), toDatum(node.b)] };
+  return { id: path, children: [toDatum(node.a, `${path}/a`), toDatum(node.b, `${path}/b`)] };
 }
 
 // Renders/updates a small pane-tree minimap into an existing <svg> element.
@@ -22,7 +24,10 @@ export function renderMinimap(svg: SVGSVGElement, session: SessionState): void {
 
   const g = sel.selectAll('g.tree').data([0]).join('g').attr('class', 'tree').attr('transform', 'translate(10,18)');
 
-  g.selectAll('line.link').data(laid.links()).join('line')
+  g.selectAll('line.link')
+    // key by source->target id so transitions track the right link as the tree grows
+    .data(laid.links(), (d: any) => `${d.source.data.id}->${d.target.data.id}`)
+    .join('line')
     .attr('class', 'link')
     .transition().duration(250)
     .attr('x1', (d) => d.source.x).attr('y1', (d) => d.source.y)
