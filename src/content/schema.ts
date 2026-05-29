@@ -7,8 +7,11 @@ export interface LevelDef {
   title: string;
   intro: string;
   enabledCommands: string[];     // Command.type values unlocked this level
-  initialLayout: PaneNode;       // serialized pane tree
-  activePaneId: string;
+  // Single-window levels use initialLayout + activePaneId; multi-window levels
+  // (World 2+) use initialWindows. Exactly one form must be present.
+  initialLayout?: PaneNode;      // serialized pane tree (single window)
+  activePaneId?: string;
+  initialWindows?: { name: string; layout: PaneNode; activePaneId: string }[];
   systems: {
     timer?: number;              // seconds; omit for none
     enemy?: { startPaneId: string; cadenceMs: number };

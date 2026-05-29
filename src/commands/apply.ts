@@ -1,5 +1,6 @@
 import { findLeaf, leaf } from '../model/tree';
 import { killPane, selectDirection, selectNext, splitPane, toggleZoom, type Direction } from '../model/transforms';
+import { killWindow, newWindow, nextWindow, prevWindow, selectWindowIndex } from '../model/windows';
 import { activeWindow, type LeafPane, type PaneNode, type Rect, type SessionState, type WindowState } from '../model/types';
 
 export type Command =
@@ -10,7 +11,12 @@ export type Command =
   | { type: 'yank' }
   | { type: 'paste' }
   | { type: 'enter-copy' }
-  | { type: 'exit-copy' };
+  | { type: 'exit-copy' }
+  | { type: 'new-window' }
+  | { type: 'next-window' }
+  | { type: 'prev-window' }
+  | { type: 'select-window'; index: number }
+  | { type: 'kill-window' };
 
 export interface ApplyCtx {
   viewport: Rect;
@@ -62,6 +68,19 @@ export function applyCommand(session: SessionState, cmd: Command, ctx: ApplyCtx)
     case 'exit-copy':
       // Mode is tracked by the input machine; no model change in v1.
       return { session, ok: true };
+    case 'new-window':
+      return { session: newWindow(session, ctx.newId), ok: true };
+    case 'next-window':
+      return { session: nextWindow(session), ok: true };
+    case 'prev-window':
+      return { session: prevWindow(session), ok: true };
+    case 'select-window':
+      return { session: selectWindowIndex(session, cmd.index), ok: true };
+    case 'kill-window': {
+      const next = killWindow(session);
+      if (next === session) return { session, ok: false, error: 'cannot kill the last window' };
+      return { session: next, ok: true };
+    }
   }
 }
 
