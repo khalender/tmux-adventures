@@ -9,6 +9,7 @@ export interface HudState {
   capturing: boolean;
   promptText: string | null;    // current chord hint, null when faded
   recentKeys: string[];         // last N captured keystrokes (oldest → newest)
+  windows: { index: number; name: string; active: boolean }[]; // tmux-style status bar
 }
 
 const style = (size: number, fill: number) => new TextStyle({ fill, fontSize: size, fontFamily: 'monospace' });
@@ -34,6 +35,18 @@ export function renderHud(root: Container, width: number, height: number, s: Hud
   keys.x = Math.max(16, width - keys.width - 16); keys.y = 34;
 
   root.addChild(top, objective, badge, keys);
+
+  // tmux-style window status bar along the bottom-left. The active window is
+  // highlighted; only shown when there is more than one window.
+  if (s.windows.length > 1) {
+    let wx = 16;
+    for (const w of s.windows) {
+      const t = new Text({ text: `${w.index}:${w.name}${w.active ? '*' : ''}`, style: style(13, w.active ? Theme.yellow : Theme.subtext) });
+      t.x = wx; t.y = height - 22;
+      root.addChild(t);
+      wx += t.width + 14;
+    }
+  }
 
   if (s.promptText) {
     const prompt = new Text({ text: s.promptText, style: style(15, Theme.peach) });

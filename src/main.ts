@@ -1,7 +1,9 @@
 import './styles/theme.css';
+import { Sprite } from 'pixi.js';
 import world1 from './content/worlds/world-01-panes.json';
 import { validateLevel } from './content/loader';
 import type { LevelDef } from './content/schema';
+import { windowIndex } from './model/windows';
 import { createPixiApp } from './render/pixi/app';
 import { renderPlayfield } from './render/pixi/playfield';
 import { renderHud } from './render/pixi/hud';
@@ -69,6 +71,22 @@ function playLevel(
       let promptVisible = level.promptMode === 'always';
       const recentKeys: string[] = [];
 
+      // Animated horizontal slide when the active window changes (World 2).
+      let transition: { sprite: Sprite; dir: number; t: number } | null = null;
+      const endTransition = () => {
+        if (!transition) return;
+        pixi.app.stage.removeChild(transition.sprite);
+        transition.sprite.destroy();
+        pixi.playfield.x = 0;
+        transition = null;
+      };
+      const startSlide = (dir: number) => {
+        endTransition();
+        const sprite = new Sprite(pixi.app.renderer.generateTexture(pixi.playfield));
+        pixi.app.stage.addChildAt(sprite, 1); // above playfield, below HUD
+        transition = { sprite, dir, t: 0 };
+      };
+
       const handle = attachKeyboard(window, machine, (res, token) => {
         if (token) {
           recentKeys.push(keyLabel(token));
@@ -77,7 +95,13 @@ function playLevel(
         if (res.kind === 'prefix-armed') { prefixArmed = true; }
         else { prefixArmed = false; }
         if (res.kind === 'command') {
+          const beforeId = rt.session.activeWindowId;
+          const beforeIdx = windowIndex(rt.session, beforeId);
           rt.dispatch(res.command);
+          if (rt.session.activeWindowId !== beforeId) {
+            const afterIdx = windowIndex(rt.session, rt.session.activeWindowId);
+            startSlide(afterIdx >= beforeIdx ? 1 : -1);
+          }
           if (level.promptMode === 'fade-on-success') promptVisible = false;
         } else if (res.kind === 'mistake') {
           rt.registerMistake();
@@ -102,13 +126,24 @@ function playLevel(
           objectiveText: level.intro, prefixArmed, capturing: true,
           promptText: promptVisible ? level.intro : null,
           recentKeys,
+          windows: rt.session.windows.map((w, i) => ({ index: i, name: w.name, active: w.id === rt.session.activeWindowId })),
         });
         renderMinimap(svg, rt.session);
+
+        // Advance the window-slide animation, if any.
+        if (transition) {
+          transition.t = Math.min(1, transition.t + dt / 250);
+          const w = rect.w;
+          pixi.playfield.x = (1 - transition.t) * w * transition.dir;
+          transition.sprite.x = -transition.t * w * transition.dir;
+          if (transition.t >= 1) endTransition();
+        }
 
         if (rt.status === 'playing') { raf = requestAnimationFrame(tick); return; }
 
         // Level ended.
         handle.detach();
+        endTransition();
         cancelAnimationFrame(raf);
         const result = {
           levelId: level.id, timeMs: rt.elapsedMsValue, bestCombo: rt.combo.best,
