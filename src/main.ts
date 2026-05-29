@@ -1,3 +1,4 @@
+import './styles/theme.css';
 import world1 from './content/worlds/world-01-panes.json';
 import { validateLevel } from './content/loader';
 import type { LevelDef } from './content/schema';
