@@ -15,7 +15,7 @@ import { attachKeyboard } from './input/browserAdapter';
 import type { KeyToken } from './input/keys';
 import { defaultKeymap } from './input/keymap';
 import { LocalScoreStore } from './persistence/scoreStore';
-import { showFocusGate, showIntro, showReport, showLevelSelect } from './ui/screens';
+import { showFocusGate, showIntro, showReport, showLevelSelect, showMainMenu } from './ui/screens';
 
 const gameEl = document.getElementById('game')!;
 const uiEl = document.getElementById('ui')!;
@@ -44,9 +44,23 @@ async function main(): Promise<void> {
   await showFocusGate(uiEl);
 
   // Determine unlocked progress (highest cleared index + 1).
-  const cleared = new Set(Object.keys(store.getProgress().results));
+  const progress = store.getProgress();
+  const cleared = new Set(Object.keys(progress.results));
   let unlocked = 0;
   for (let i = 0; i < levels.length; i++) { if (cleared.has(levels[i].id)) unlocked = Math.min(levels.length - 1, i + 1); }
+
+  // Demo main screen (4 candidate designs, switch via bottom tabs).
+  const bestCombo = Math.max(1, ...Object.values(progress.results).map((r) => r.bestCombo));
+  await showMainMenu(uiEl, {
+    total: levels.length,
+    cleared: cleared.size,
+    bestCombo,
+    mastered: Object.keys(progress.cleanUsesTotal).length,
+    worlds: [
+      { n: 1, name: 'The Pane Yards', tag: 'panes' },
+      { n: 2, name: 'The Window Wing', tag: 'windows' },
+    ],
+  });
 
   for (;;) {
     const choice = await showLevelSelect(uiEl, levels, unlocked);
