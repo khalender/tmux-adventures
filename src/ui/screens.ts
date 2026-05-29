@@ -115,6 +115,105 @@ export function showReport(host: HTMLElement, _level: LevelDef, data: ReportData
   });
 }
 
+// =============================================================================
+// DEMO: 4 candidate main screens. The bottom tabs switch between them (hover or
+// click); "Enter" proceeds to the level select. To ship one design, keep its
+// page builder + entry in PAGES and delete the other three (and their CSS).
+// =============================================================================
+
+export interface MainSummary {
+  total: number;
+  cleared: number;
+  bestCombo: number;
+  mastered: number;
+  worlds: { n: number; name: string; tag: string }[];
+}
+
+function bootPage(s: MainSummary): string {
+  return `<div class="tg-pg tg-boot">
+    <pre class="tg-asci">┌─ tmux: THE PANE YARDS ─┐
+│  a tmux muscle-memory  │
+│        trainer         │
+└────────────────────────┘</pre>
+    <div class="tg-bootlog">
+      <div><span class="ok">[ ok ]</span> mounting panes…</div>
+      <div><span class="ok">[ ok ]</span> opening windows…</div>
+      <div><span class="ok">[ ok ]</span> binding prefix Ctrl-b…</div>
+      <div class="tg-cursor">user@yards:~$ <span>start_</span></div>
+    </div>
+    <p class="tg-label">${s.worlds.length} worlds · ${s.total} levels · ${s.cleared} cleared</p>
+  </div>`;
+}
+
+function dashPage(s: MainSummary): string {
+  const cards = [
+    [`${s.cleared}/${s.total}`, 'levels cleared'],
+    [`×${s.bestCombo}`, 'best combo'],
+    [`${s.mastered}`, 'chords used'],
+    [`${s.worlds.length}`, 'worlds'],
+  ].map(([n, k]) => `<div class="tg-statcard"><div class="n">${n}</div><div class="k">${k}</div></div>`).join('');
+  const worlds = s.worlds
+    .map((w) => `<div class="tg-worldrow">▸ World ${w.n} · ${w.name}<span>${w.tag}</span></div>`)
+    .join('');
+  return `<div class="tg-pg tg-dash">
+    <h2>THE PANE YARDS</h2>
+    <div class="tg-cards">${cards}</div>
+    <div class="tg-worlds">${worlds}</div>
+  </div>`;
+}
+
+function splashPage(_s: MainSummary): string {
+  return `<div class="tg-pg tg-splash">
+    <div class="tg-splash-bg"></div>
+    <h1 class="tg-bigtitle">THE PANE<br>YARDS</h1>
+    <p class="tg-tag">Master tmux without leaving the game</p>
+  </div>`;
+}
+
+function manualPage(_s: MainSummary): string {
+  return `<div class="tg-pg tg-manual">
+    <h2>QUICK REFERENCE</h2>
+    <div class="tg-cheat">
+      <div class="grp"><h4>Prefix</h4><div>every chord starts with <kbd>Ctrl-b</kbd></div></div>
+      <div class="grp"><h4>Panes</h4><div><kbd>C-b %</kbd> split ▏<kbd>C-b o</kbd> move ▏<kbd>C-b z</kbd> zoom ▏<kbd>C-b x</kbd> kill</div></div>
+      <div class="grp"><h4>Windows</h4><div><kbd>C-b c</kbd> new ▏<kbd>C-b n/p</kbd> cycle ▏<kbd>C-b 0-9</kbd> jump ▏<kbd>C-b &</kbd> kill</div></div>
+    </div>
+  </div>`;
+}
+
+export function showMainMenu(host: HTMLElement, summary: MainSummary): Promise<void> {
+  const PAGES = [
+    { label: 'Boot', build: bootPage },
+    { label: 'Dashboard', build: dashPage },
+    { label: 'Splash', build: splashPage },
+    { label: 'Manual', build: manualPage },
+  ];
+  return new Promise((resolve) => {
+    const el = document.createElement('div');
+    el.className = 'tg-overlay';
+    el.innerHTML = `<div class="tg-main">
+      <div class="tg-main-stage" id="tg-stage">${PAGES[0].build(summary)}</div>
+      <div class="tg-main-tabs">
+        ${PAGES.map((p, i) => `<button class="tg-tab${i === 0 ? ' tg-on' : ''}" data-i="${i}">${i + 1}· ${p.label}</button>`).join('')}
+        <button class="tg-btn tg-start">Enter ▶</button>
+      </div>
+    </div>`;
+    host.appendChild(el);
+
+    const stage = el.querySelector('#tg-stage')!;
+    const tabs = [...el.querySelectorAll<HTMLElement>('.tg-tab')];
+    const show = (i: number) => {
+      stage.innerHTML = PAGES[i].build(summary);
+      tabs.forEach((t, j) => t.classList.toggle('tg-on', i === j));
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('mouseenter', () => show(i));
+      t.addEventListener('click', () => show(i));
+    });
+    el.querySelector('.tg-start')!.addEventListener('click', () => { el.remove(); resolve(); });
+  });
+}
+
 export function showLevelSelect(host: HTMLElement, levels: LevelDef[], unlocked: number): Promise<number> {
   return new Promise((resolve) => {
     const items = levels.map((l, i) =>

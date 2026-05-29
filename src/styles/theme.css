@@ -239,3 +239,81 @@ html, body {
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
+
+/* ===========================================================================
+   DEMO: candidate MAIN SCREENS. Four designs switch via the bottom tabs.
+   Keep the chosen one, delete the other three page builders (screens.ts) and
+   their style blocks below.
+   =========================================================================== */
+
+.tg-main {
+  display: flex;
+  flex-direction: column;
+  width: min(94vw, 780px);
+  height: min(82vh, 540px);
+  background: var(--card);
+  color: var(--card-foreground);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+.tg-main-stage { flex: 1; position: relative; overflow: hidden; }
+.tg-main-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid var(--border);
+  background: var(--background);
+}
+.tg-tab {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+  font: inherit;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.04s, box-shadow 0.04s, filter 0.04s;
+}
+.tg-tab:hover, .tg-tab.tg-on { filter: brightness(1.12); transform: translate(2px, 2px); box-shadow: none; }
+.tg-main-tabs .tg-start { flex: 1.4; margin-top: 0; background: var(--primary); color: var(--primary-foreground); }
+
+.tg-pg { position: absolute; inset: 0; padding: 28px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+
+/* --- 1 · Boot --- */
+.tg-boot { font-family: var(--font-mono); }
+.tg-asci { color: var(--primary); font-size: 14px; line-height: 1.3; margin: 0; }
+.tg-bootlog { color: var(--muted-foreground); font-size: 13px; display: flex; flex-direction: column; gap: 3px; }
+.tg-bootlog .ok { color: var(--primary); }
+.tg-cursor span { animation: tg-blink 1s steps(1) infinite; }
+@keyframes tg-blink { 50% { opacity: 0; } }
+
+/* --- 2 · Dashboard --- */
+.tg-dash h2 { letter-spacing: 0.08em; }
+.tg-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.tg-statcard { padding: 14px; border: 1px solid var(--border); background: var(--muted); box-shadow: var(--shadow-sm); text-align: center; }
+.tg-statcard .n { font-size: 26px; color: var(--primary); }
+.tg-statcard .k { font-size: 11px; color: var(--muted-foreground); text-transform: uppercase; letter-spacing: 0.05em; }
+.tg-worlds { display: flex; flex-direction: column; gap: 8px; }
+.tg-worldrow { display: flex; justify-content: space-between; padding: 10px 12px; border: 1px solid var(--border); background: var(--secondary); text-transform: uppercase; letter-spacing: 0.04em; font-size: 13px; }
+.tg-worldrow span { color: var(--accent-foreground); }
+
+/* --- 3 · Splash --- */
+.tg-splash { align-items: center; text-align: center; justify-content: center; }
+.tg-splash-bg { position: absolute; inset: 0; background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px); background-size: 40px 40px; opacity: 0.25; animation: tg-drift 8s linear infinite; }
+@keyframes tg-drift { to { background-position: 40px 40px; } }
+.tg-bigtitle { position: relative; margin: 0; font-size: clamp(40px, 9vw, 86px); line-height: 0.95; letter-spacing: 0.04em; color: var(--primary); text-shadow: var(--shadow-lg); }
+.tg-tag { position: relative; color: var(--muted-foreground); text-transform: uppercase; letter-spacing: 0.18em; font-size: 13px; }
+
+/* --- 4 · Manual --- */
+.tg-manual h2 { letter-spacing: 0.08em; }
+.tg-cheat { display: flex; flex-direction: column; gap: 14px; }
+.tg-cheat .grp h4 { margin: 0 0 6px; color: var(--accent-foreground); text-transform: uppercase; letter-spacing: 0.08em; font-size: 12px; }
+.tg-cheat .grp div { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; color: var(--muted-foreground); }
+.tg-cheat kbd { padding: 2px 7px; background: var(--secondary); color: var(--secondary-foreground); border: 1px solid var(--border); box-shadow: var(--shadow-xs); font-family: var(--font-mono); font-size: 12px; }
