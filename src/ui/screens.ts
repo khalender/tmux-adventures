@@ -1,18 +1,16 @@
-import { css, Mocha } from '../theme/catppuccin';
 import type { LevelDef } from '../content/schema';
 
+// Builds a full-screen modal overlay containing `inner` markup, appended to host.
+// Styling lives in styles/theme.css (.tg-* classes).
 function overlay(host: HTMLElement, inner: string): HTMLElement {
   const el = document.createElement('div');
-  el.style.cssText = `position:absolute;inset:0;display:flex;align-items:center;justify-content:center;`
-    + `background:${css(Mocha.base)}cc;color:${css(Mocha.text)};font-family:monospace;z-index:10`;
-  el.innerHTML = `<div style="max-width:560px;text-align:center;padding:24px">${inner}</div>`;
+  el.className = 'tg-overlay';
+  el.innerHTML = `<div class="tg-card">${inner}</div>`;
   host.appendChild(el);
   return el;
 }
 
-const button = (label: string) =>
-  `<button style="margin-top:18px;padding:10px 20px;border:0;border-radius:6px;`
-  + `background:${css(Mocha.mauve)};color:${css(Mocha.base)};font:inherit;cursor:pointer">${label}</button>`;
+const button = (label: string) => `<button class="tg-btn">${label}</button>`;
 
 export function showFocusGate(host: HTMLElement): Promise<void> {
   return new Promise((resolve) => {
@@ -25,7 +23,7 @@ export function showFocusGate(host: HTMLElement): Promise<void> {
 
 export function showIntro(host: HTMLElement, level: LevelDef): Promise<void> {
   return new Promise((resolve) => {
-    const el = overlay(host, `<div style="color:${css(Mocha.subtext)}">Level ${level.id}</div>
+    const el = overlay(host, `<div class="tg-label">Level ${level.id}</div>
       <h2>${level.title}</h2><p>${level.intro}</p>${button('Begin')}`);
     el.querySelector('button')!.addEventListener('click', () => { el.remove(); resolve(); });
   });
@@ -45,11 +43,9 @@ export function showReport(host: HTMLElement, _level: LevelDef, data: ReportData
 export function showLevelSelect(host: HTMLElement, levels: LevelDef[], unlocked: number): Promise<number> {
   return new Promise((resolve) => {
     const items = levels.map((l, i) =>
-      `<button data-i="${i}" ${i > unlocked ? 'disabled' : ''} style="display:block;width:100%;margin:6px 0;`
-      + `padding:10px;border:0;border-radius:6px;font:inherit;cursor:pointer;`
-      + `background:${i > unlocked ? css(Mocha.surface0) : css(Mocha.surface1)};color:${css(Mocha.text)}">`
+      `<button class="tg-level" data-i="${i}" ${i > unlocked ? 'disabled' : ''}>`
       + `${l.id} — ${l.title}${i > unlocked ? ' 🔒' : ''}</button>`).join('');
-    const el = overlay(host, `<h2>The Pane Yards</h2>${items}`);
+    const el = overlay(host, `<h2>The Pane Yards</h2><div class="tg-list">${items}</div>`);
     el.querySelectorAll('button[data-i]').forEach((b) =>
       b.addEventListener('click', () => { const i = Number((b as HTMLElement).dataset.i); el.remove(); resolve(i); }));
   });

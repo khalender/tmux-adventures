@@ -1,7 +1,7 @@
 import { Container, Graphics, Text, TextStyle } from 'pixi.js';
 import { layout } from '../../model/layout';
 import { listLeaves } from '../../model/tree';
-import { Mocha, roleColor } from '../../theme/catppuccin';
+import { Theme, roleColor } from '../../theme/theme';
 import { activeWindow, type PaneId, type Rect, type SessionState } from '../../model/types';
 
 export interface PlayfieldState {
@@ -12,8 +12,8 @@ export interface PlayfieldState {
   conceal?: boolean; // hide pane titles until zoomed; show contents only on the zoomed pane
 }
 
-const labelStyle = new TextStyle({ fill: Mocha.text, fontSize: 12, fontFamily: 'monospace' });
-const contentStyle = new TextStyle({ fill: Mocha.subtext, fontSize: 12, fontFamily: 'monospace' });
+const labelStyle = new TextStyle({ fill: Theme.text, fontSize: 12, fontFamily: 'monospace' });
+const contentStyle = new TextStyle({ fill: Theme.subtext, fontSize: 12, fontFamily: 'monospace' });
 
 // Re-renders the whole playfield each frame (small scenes; simplicity over diffing).
 export function renderPlayfield(root: Container, rect: Rect, state: PlayfieldState): void {
@@ -26,10 +26,10 @@ export function renderPlayfield(root: Container, rect: Rect, state: PlayfieldSta
     if (!r) continue; // hidden by zoom
     const zoomed = leaf.id === win.zoomedPaneId;
     const revealed = !state.conceal || zoomed;
-    const accent = state.decayPaneIds.has(leaf.id) ? Mocha.red : roleColor(leaf.role);
+    const accent = state.decayPaneIds.has(leaf.id) ? Theme.red : roleColor(leaf.role);
     const g = new Graphics()
       .roundRect(r.x + 4, r.y + 4, r.w - 8, r.h - 8, 6)
-      .fill(Mocha.surface0)
+      .fill(Theme.surface0)
       .stroke({ width: leaf.id === win.activePaneId ? 3 : 2, color: accent });
     const title = new Text({ text: revealed ? leaf.title : '???', style: labelStyle });
     title.x = r.x + 12; title.y = r.y + 10;
@@ -45,8 +45,8 @@ export function renderPlayfield(root: Container, rect: Rect, state: PlayfieldSta
       });
     }
 
-    if (leaf.id === state.heroPaneId) root.addChild(marker(r, '★', Mocha.peach));
-    if (leaf.id === state.enemyPaneId) root.addChild(marker(r, '☠', Mocha.red, 26));
+    if (leaf.id === state.heroPaneId) root.addChild(marker(r, '★', Theme.peach));
+    if (leaf.id === state.enemyPaneId) root.addChild(marker(r, '☠', Theme.red, 26));
   }
 }
 

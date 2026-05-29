@@ -1,0 +1,170 @@
+/* tweakcn "terminal brutalist" theme tokens (https://tweakcn.com). Tailwind-only
+   directives from the original (@import, @custom-variant, @theme inline, @layer
+   @apply) are omitted — this project has no Tailwind; the raw custom properties
+   below feed the DOM overlays, and src/theme/theme.ts mirrors the dark palette
+   for the PixiJS canvas. */
+
+:root {
+  --background: oklch(0.8893 0.0052 106.5041);
+  --foreground: oklch(0.2697 0 0);
+  --card: oklch(0.8517 0.0070 106.5464);
+  --card-foreground: oklch(0.2156 0 0);
+  --popover: oklch(0.8893 0.0052 106.5041);
+  --popover-foreground: oklch(0.2697 0 0);
+  --primary: oklch(0.3211 0 0);
+  --primary-foreground: oklch(0.9635 0.0017 106.4309);
+  --secondary: oklch(0.5132 0.0198 229.3153);
+  --secondary-foreground: oklch(0.9635 0.0017 106.4309);
+  --muted: oklch(0.8087 0.0035 106.4781);
+  --muted-foreground: oklch(0.5103 0 0);
+  --accent: oklch(0.6242 0.0496 75.9290);
+  --accent-foreground: oklch(0.2202 0.0049 106.7921);
+  --destructive: oklch(0.4708 0.1367 24.0033);
+  --destructive-foreground: oklch(1.0000 0 0);
+  --border: oklch(0.6830 0 0);
+  --input: oklch(0.8136 0.0088 106.5934);
+  --ring: oklch(0.3211 0 0);
+  --sidebar: oklch(0.8668 0.0062 106.5290);
+  --sidebar-foreground: oklch(0.3211 0 0);
+  --font-sans: ui-monospace, 'Cascadia Mono', 'Source Code Pro', Menlo, monospace;
+  --font-serif: Georgia, serif;
+  --font-mono: 'Fira Code', 'Courier New', monospace;
+  --radius: 0rem;
+  --shadow-2xs: 4px 4px 0px 0px hsl(0 0% 0% / 0.25);
+  --shadow-xs: 4px 4px 0px 0px hsl(0 0% 0% / 0.25);
+  --shadow-sm: 4px 4px 0px 0px hsl(0 0% 0% / 0.50), 4px 1px 2px -1px hsl(0 0% 0% / 0.50);
+  --shadow: 4px 4px 0px 0px hsl(0 0% 0% / 0.50), 4px 1px 2px -1px hsl(0 0% 0% / 0.50);
+  --shadow-md: 4px 4px 0px 0px hsl(0 0% 0% / 0.50), 4px 2px 4px -1px hsl(0 0% 0% / 0.50);
+  --shadow-lg: 4px 4px 0px 0px hsl(0 0% 0% / 0.50), 4px 4px 6px -1px hsl(0 0% 0% / 0.50);
+  --shadow-xl: 4px 4px 0px 0px hsl(0 0% 0% / 0.50), 4px 8px 10px -1px hsl(0 0% 0% / 0.50);
+  --shadow-2xl: 4px 4px 0px 0px hsl(0 0% 0% / 1.25);
+  --tracking-normal: 0.02em;
+}
+
+.dark {
+  --background: oklch(0.1641 0.0064 285.6767);
+  --foreground: oklch(0.7713 0.0086 196.9785);
+  --card: oklch(0.1857 0.0082 285.5695);
+  --card-foreground: oklch(0.8491 0.0056 197.0509);
+  --popover: oklch(0.1531 0.0054 285.7444);
+  --popover-foreground: oklch(0.8104 0.0071 197.0168);
+  --primary: oklch(0.7193 0.0439 196.2166);
+  --primary-foreground: oklch(0.1483 0.0109 284.9903);
+  --secondary: oklch(0.2550 0.0220 300.0943);
+  --secondary-foreground: oklch(0.8874 0.0042 197.0816);
+  --muted: oklch(0.2272 0.0118 285.4252);
+  --muted-foreground: oklch(0.5388 0.0177 285.7895);
+  --accent: oklch(0.3045 0.0403 314.1719);
+  --accent-foreground: oklch(0.8114 0.0793 314.3502);
+  --destructive: oklch(0.3890 0.1264 25.2711);
+  --destructive-foreground: oklch(0.9619 0 0);
+  --border: oklch(0.2633 0.0071 285.9047);
+  --input: oklch(0.2067 0.0100 285.4885);
+  --ring: oklch(0.7193 0.0439 196.2166);
+  --sidebar: oklch(0.1417 0.0044 285.8192);
+  --sidebar-foreground: oklch(0.6914 0.0117 196.8866);
+  --font-sans: 'IBM Plex Mono', 'Ubuntu Mono', 'Consolas', monospace;
+  --font-serif: serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --radius: 0rem;
+  --shadow-2xs: 2px 2px 0px 1px hsl(0 0% 0% / 0.50);
+  --shadow-xs: 2px 2px 0px 1px hsl(0 0% 0% / 0.50);
+  --shadow-sm: 2px 2px 0px 1px hsl(0 0% 0% / 1.00), 2px 1px 2px 0px hsl(0 0% 0% / 1.00);
+  --shadow: 2px 2px 0px 1px hsl(0 0% 0% / 1.00), 2px 1px 2px 0px hsl(0 0% 0% / 1.00);
+  --shadow-md: 2px 2px 0px 1px hsl(0 0% 0% / 1.00), 2px 2px 4px 0px hsl(0 0% 0% / 1.00);
+  --shadow-lg: 2px 2px 0px 1px hsl(0 0% 0% / 1.00), 2px 4px 6px 0px hsl(0 0% 0% / 1.00);
+  --shadow-xl: 2px 2px 0px 1px hsl(0 0% 0% / 1.00), 2px 8px 10px 0px hsl(0 0% 0% / 1.00);
+  --shadow-2xl: 2px 2px 0px 1px hsl(0 0% 0% / 2.50);
+}
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-mono);
+  letter-spacing: var(--tracking-normal);
+}
+
+/* ---- Brutalist overlay components (used by src/ui/screens.ts) ---- */
+
+.tg-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in oklab, var(--background) 86%, transparent);
+  color: var(--foreground);
+  font-family: var(--font-mono);
+  z-index: 10;
+}
+
+.tg-card {
+  width: min(90vw, 560px);
+  text-align: center;
+  padding: 28px;
+  background: var(--card);
+  color: var(--card-foreground);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+}
+
+.tg-card h2 {
+  margin: 0 0 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.tg-label {
+  color: var(--muted-foreground);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.tg-btn {
+  margin-top: 18px;
+  padding: 10px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font: inherit;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: transform 0.04s ease, box-shadow 0.04s ease, filter 0.04s ease;
+}
+.tg-btn:hover { filter: brightness(1.08); }
+.tg-btn:active { transform: translate(2px, 2px); box-shadow: none; }
+.tg-btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+
+.tg-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.tg-level {
+  width: 100%;
+  text-align: left;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+  font: inherit;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.04s ease, box-shadow 0.04s ease, filter 0.04s ease;
+}
+.tg-level:hover:not(:disabled) { filter: brightness(1.1); }
+.tg-level:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: none; }
+.tg-level:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }

@@ -1,5 +1,5 @@
 import { Application, Container } from 'pixi.js';
-import { Mocha } from '../../theme/catppuccin';
+import { Theme } from '../../theme/theme';
 
 export interface PixiApp {
   app: Application;
@@ -10,7 +10,7 @@ export interface PixiApp {
 export async function createPixiApp(mount: HTMLElement): Promise<PixiApp> {
   const app = new Application();
   await app.init({
-    background: Mocha.base,
+    background: Theme.base,
     resizeTo: mount,
     antialias: false, // crisp pixel look
   });
