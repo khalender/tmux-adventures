@@ -27,6 +27,7 @@ export function validateLevel(raw: unknown): LevelDef {
 
   // Exactly one window form: initialWindows (multi) or initialLayout+activePaneId (single).
   if (Array.isArray(o.initialWindows)) {
+    if ('initialLayout' in o) fail('provide either initialWindows or initialLayout, not both');
     if (o.initialWindows.length === 0) fail('initialWindows must not be empty');
     o.initialWindows.forEach((w, i) => {
       const win = w as Record<string, unknown>;

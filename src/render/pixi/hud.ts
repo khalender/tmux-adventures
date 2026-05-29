@@ -50,7 +50,8 @@ export function renderHud(root: Container, width: number, height: number, s: Hud
 
   if (s.promptText) {
     const prompt = new Text({ text: s.promptText, style: style(15, Theme.peach) });
-    prompt.x = width / 2 - prompt.width / 2; prompt.y = height - 40;
+    // Sit above the status bar when one is shown, to avoid overlap.
+    prompt.x = width / 2 - prompt.width / 2; prompt.y = height - (s.windows.length > 1 ? 62 : 40);
     root.addChild(prompt);
   }
 }
