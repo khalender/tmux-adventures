@@ -52,6 +52,11 @@ describe('evaluateObjective', () => {
     expect(evaluateObjective({ type: 'window-count', count: 4 }, multiWindow('a'), prog())).toBe(false);
   });
 
+  it('windows-at-most is met when the count is at or below the target', () => {
+    expect(evaluateObjective({ type: 'windows-at-most', count: 3 }, multiWindow('a'), prog())).toBe(true);
+    expect(evaluateObjective({ type: 'windows-at-most', count: 2 }, multiWindow('a'), prog())).toBe(false);
+  });
+
   it('reach-window is met when the active window is at that index', () => {
     expect(evaluateObjective({ type: 'reach-window', index: 2 }, multiWindow('c'), prog())).toBe(true);
     expect(evaluateObjective({ type: 'reach-window', index: 2 }, multiWindow('a'), prog())).toBe(false);

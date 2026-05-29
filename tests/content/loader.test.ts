@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { validateLevel } from '../../src/content/loader';
 import world1 from '../../src/content/worlds/world-01-panes.json';
+import world2 from '../../src/content/worlds/world-02-windows.json';
 
 const good = {
   id: '1-1', world: 'panes', title: 'Boot the Panes', intro: 'Use Ctrl-b o',
@@ -43,5 +44,17 @@ describe('world-01-panes content', () => {
 
   it('has 6 levels', () => {
     expect((world1 as any).levels).toHaveLength(6);
+  });
+});
+
+describe('world-02-windows content', () => {
+  it('every level passes validation', () => {
+    for (const level of (world2 as any).levels) {
+      expect(() => validateLevel(level)).not.toThrow();
+    }
+  });
+
+  it('has 6 levels', () => {
+    expect((world2 as any).levels).toHaveLength(6);
   });
 });

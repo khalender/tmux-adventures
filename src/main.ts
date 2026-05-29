@@ -1,6 +1,7 @@
 import './styles/theme.css';
 import { Sprite } from 'pixi.js';
 import world1 from './content/worlds/world-01-panes.json';
+import world2 from './content/worlds/world-02-windows.json';
 import { validateLevel } from './content/loader';
 import type { LevelDef } from './content/schema';
 import { windowIndex } from './model/windows';
@@ -18,7 +19,7 @@ import { showFocusGate, showIntro, showReport, showLevelSelect } from './ui/scre
 
 const gameEl = document.getElementById('game')!;
 const uiEl = document.getElementById('ui')!;
-const levels: LevelDef[] = (world1 as any).levels.map(validateLevel);
+const levels: LevelDef[] = [...(world1 as any).levels, ...(world2 as any).levels].map(validateLevel);
 const store = new LocalScoreStore();
 
 let idCounter = 0;

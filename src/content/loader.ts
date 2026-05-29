@@ -4,7 +4,7 @@ import type { LevelDef } from './schema';
 
 const OBJECTIVE_TYPES = new Set([
   'visit-all', 'pane-count', 'reach-pane', 'zoom-pane', 'survive',
-  'window-count', 'reach-window', 'visit-windows',
+  'window-count', 'windows-at-most', 'reach-window', 'visit-windows',
 ]);
 
 function fail(msg: string): never { throw new Error(`invalid level: ${msg}`); }

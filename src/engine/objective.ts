@@ -8,6 +8,7 @@ export type Objective =
   | { type: 'zoom-pane'; targetPaneId: PaneId }
   | { type: 'survive'; seconds: number }
   | { type: 'window-count'; count: number }
+  | { type: 'windows-at-most'; count: number }
   | { type: 'reach-window'; index: number }
   | { type: 'visit-windows' };
 
@@ -34,6 +35,8 @@ export function evaluateObjective(obj: Objective, session: SessionState, prog: O
       return prog.elapsed >= obj.seconds;
     case 'window-count':
       return session.windows.length >= obj.count;
+    case 'windows-at-most':
+      return session.windows.length <= obj.count;
     case 'reach-window':
       return session.windows.findIndex((w) => w.id === session.activeWindowId) === obj.index;
     case 'visit-windows':
