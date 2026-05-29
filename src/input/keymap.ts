@@ -22,6 +22,15 @@ export const defaultKeymap: Binding[] = [
   { mode: 'normal', prefixed: true, key: '"', code: 'Quote', command: { type: 'split', arrange: 'tb' }, world: 'panes' },
   { mode: 'normal', prefixed: true, key: 'z', command: { type: 'zoom' }, world: 'panes' },
   { mode: 'normal', prefixed: true, key: 'x', command: { type: 'kill-pane' }, world: 'panes' },
+  // World 2 — windows
+  { mode: 'normal', prefixed: true, key: 'c', command: { type: 'new-window' }, world: 'windows' },
+  { mode: 'normal', prefixed: true, key: 'n', command: { type: 'next-window' }, world: 'windows' },
+  { mode: 'normal', prefixed: true, key: 'p', command: { type: 'prev-window' }, world: 'windows' },
+  { mode: 'normal', prefixed: true, key: '&', command: { type: 'kill-window' }, world: 'windows' },
+  ...Array.from({ length: 10 }, (_, n) => ({
+    mode: 'normal' as const, prefixed: true, key: String(n),
+    command: { type: 'select-window' as const, index: n }, world: 'windows',
+  })),
   // Copy mode — engine support only in v1 (World 3 content adds the levels)
   { mode: 'normal', prefixed: true, key: '[', command: { type: 'enter-copy' }, world: 'copy' },
   { mode: 'copy', prefixed: false, key: 'q', command: { type: 'exit-copy' }, world: 'copy' },

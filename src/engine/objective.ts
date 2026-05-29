@@ -6,10 +6,15 @@ export type Objective =
   | { type: 'pane-count'; count: number }
   | { type: 'reach-pane'; targetPaneId: PaneId }
   | { type: 'zoom-pane'; targetPaneId: PaneId }
-  | { type: 'survive'; seconds: number };
+  | { type: 'survive'; seconds: number }
+  | { type: 'window-count'; count: number }
+  | { type: 'windows-at-most'; count: number }
+  | { type: 'reach-window'; index: number }
+  | { type: 'visit-windows' };
 
 export interface ObjectiveProgress {
   visited: Set<PaneId>;
+  visitedWindows: Set<string>;
   elapsed: number; // seconds since level start
 }
 
@@ -28,5 +33,13 @@ export function evaluateObjective(obj: Objective, session: SessionState, prog: O
       return win.zoomedPaneId === obj.targetPaneId;
     case 'survive':
       return prog.elapsed >= obj.seconds;
+    case 'window-count':
+      return session.windows.length >= obj.count;
+    case 'windows-at-most':
+      return session.windows.length <= obj.count;
+    case 'reach-window':
+      return session.windows.findIndex((w) => w.id === session.activeWindowId) === obj.index;
+    case 'visit-windows':
+      return session.windows.every((w) => prog.visitedWindows.has(w.id));
   }
 }

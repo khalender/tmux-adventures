@@ -46,4 +46,23 @@ describe('applyCommand', () => {
     const r = applyCommand(split, { type: 'select-pane' }, ctx());
     expect(r.ok).toBe(true);
   });
+
+  it('new-window appends a window and activates it', () => {
+    const r = applyCommand(session(), { type: 'new-window' }, ctx());
+    expect(r.ok).toBe(true);
+    expect(r.session.windows).toHaveLength(2);
+    expect(r.session.activeWindowId).toBe(r.session.windows[1].id);
+  });
+
+  it('next-window / select-window move the active window', () => {
+    const two = applyCommand(session(), { type: 'new-window' }, ctx()).session; // active = window[1]
+    expect(applyCommand(two, { type: 'select-window', index: 0 }, ctx()).session.activeWindowId).toBe('w1');
+    expect(applyCommand(two, { type: 'next-window' }, ctx()).session.activeWindowId).toBe('w1'); // wraps from index 1
+  });
+
+  it('kill-window on the last window fails', () => {
+    const r = applyCommand(session(), { type: 'kill-window' }, ctx());
+    expect(r.ok).toBe(false);
+    expect(r.error).toMatch(/last window/i);
+  });
 });

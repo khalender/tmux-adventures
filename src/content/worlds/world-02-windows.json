@@ -1,0 +1,86 @@
+{
+  "id": "windows",
+  "name": "The Window Wing",
+  "levels": [
+    {
+      "id": "2-1", "world": "windows", "title": "Open the Wing",
+      "intro": "Press Ctrl-b c to create a new window. Open windows until you have 3.",
+      "enabledCommands": ["new-window"],
+      "initialLayout": { "type": "leaf", "id": "w0p", "title": "shell", "role": "shell", "content": ["$"] },
+      "activePaneId": "w0p",
+      "systems": { "timer": 45 },
+      "objective": { "type": "window-count", "count": 3 },
+      "promptMode": "always", "masteryMinCleanUses": 2
+    },
+    {
+      "id": "2-2", "world": "windows", "title": "Window Walk",
+      "intro": "Move between windows with Ctrl-b n (next) and Ctrl-b p (prev). Reach window 2.",
+      "enabledCommands": ["next-window", "prev-window"],
+      "initialWindows": [
+        { "name": "editor", "layout": { "type": "leaf", "id": "e0", "title": "editor", "role": "editor", "content": ["vim"] }, "activePaneId": "e0" },
+        { "name": "server", "layout": { "type": "leaf", "id": "s0", "title": "server", "role": "server", "content": ["npm run dev"] }, "activePaneId": "s0" },
+        { "name": "logs", "layout": { "type": "leaf", "id": "l0", "title": "logs", "role": "tests", "content": ["tail -f"] }, "activePaneId": "l0" }
+      ],
+      "systems": { "timer": 30 },
+      "objective": { "type": "reach-window", "index": 2 },
+      "promptMode": "always", "masteryMinCleanUses": 2
+    },
+    {
+      "id": "2-3", "world": "windows", "title": "Jump Cut",
+      "intro": "Jump straight to a window with Ctrl-b <number>. Go to window 3.",
+      "enabledCommands": ["select-window"],
+      "initialWindows": [
+        { "name": "home", "layout": { "type": "leaf", "id": "h0", "title": "home", "role": "shell", "content": ["$"] }, "activePaneId": "h0" },
+        { "name": "edit", "layout": { "type": "leaf", "id": "ed0", "title": "edit", "role": "editor", "content": ["vim"] }, "activePaneId": "ed0" },
+        { "name": "test", "layout": { "type": "leaf", "id": "t0", "title": "test", "role": "tests", "content": ["vitest"] }, "activePaneId": "t0" },
+        { "name": "deploy", "layout": { "type": "leaf", "id": "d0", "title": "deploy", "role": "server", "content": ["ship it"] }, "activePaneId": "d0" }
+      ],
+      "systems": { "timer": 25 },
+      "objective": { "type": "reach-window", "index": 3 },
+      "promptMode": "fade-on-success", "masteryMinCleanUses": 2
+    },
+    {
+      "id": "2-4", "world": "windows", "title": "Prune the Wing",
+      "intro": "Close the focused window with Ctrl-b &. Prune down to 2 windows.",
+      "enabledCommands": ["kill-window", "next-window", "prev-window"],
+      "initialWindows": [
+        { "name": "one", "layout": { "type": "leaf", "id": "o1", "title": "one", "role": "shell", "content": ["$"] }, "activePaneId": "o1" },
+        { "name": "two", "layout": { "type": "leaf", "id": "o2", "title": "two", "role": "editor", "content": ["x"] }, "activePaneId": "o2" },
+        { "name": "three", "layout": { "type": "leaf", "id": "o3", "title": "three", "role": "server", "content": ["x"] }, "activePaneId": "o3" },
+        { "name": "four", "layout": { "type": "leaf", "id": "o4", "title": "four", "role": "tests", "content": ["x"] }, "activePaneId": "o4" },
+        { "name": "five", "layout": { "type": "leaf", "id": "o5", "title": "five", "role": "shell", "content": ["x"] }, "activePaneId": "o5" }
+      ],
+      "systems": { "timer": 35 },
+      "objective": { "type": "windows-at-most", "count": 2 },
+      "promptMode": "fade-on-success", "masteryMinCleanUses": 3
+    },
+    {
+      "id": "2-5", "world": "windows", "title": "Grand Tour",
+      "intro": "Visit every window. Use Ctrl-b n / p or Ctrl-b <number>. Tour them all before time runs out.",
+      "enabledCommands": ["next-window", "prev-window", "select-window"],
+      "initialWindows": [
+        { "name": "alpha", "layout": { "type": "leaf", "id": "ta", "title": "alpha", "role": "shell", "content": ["$"] }, "activePaneId": "ta" },
+        { "name": "bravo", "layout": { "type": "leaf", "id": "tb", "title": "bravo", "role": "editor", "content": ["x"] }, "activePaneId": "tb" },
+        { "name": "charlie", "layout": { "type": "leaf", "id": "tc", "title": "charlie", "role": "server", "content": ["x"] }, "activePaneId": "tc" },
+        { "name": "delta", "layout": { "type": "leaf", "id": "td", "title": "delta", "role": "tests", "content": ["x"] }, "activePaneId": "td" }
+      ],
+      "systems": { "timer": 30 },
+      "objective": { "type": "visit-windows" },
+      "promptMode": "fade-on-success", "masteryMinCleanUses": 3
+    },
+    {
+      "id": "2-6", "world": "windows", "title": "The Window Wing",
+      "intro": "Everything you learned: create (c), cycle (n/p), jump (0-9), kill (&). Reach window 3 before time runs out.",
+      "enabledCommands": ["new-window", "next-window", "prev-window", "select-window", "kill-window"],
+      "initialWindows": [
+        { "name": "home", "layout": { "type": "leaf", "id": "g0", "title": "home", "role": "shell", "content": ["$"] }, "activePaneId": "g0" },
+        { "name": "build", "layout": { "type": "split", "arrange": "tb", "ratio": 0.5, "a": { "type": "leaf", "id": "g1a", "title": "build", "role": "editor", "content": ["make"] }, "b": { "type": "leaf", "id": "g1b", "title": "watch", "role": "tests", "content": ["watch"] } }, "activePaneId": "g1a" },
+        { "name": "net", "layout": { "type": "leaf", "id": "g2", "title": "net", "role": "server", "content": ["curl"] }, "activePaneId": "g2" },
+        { "name": "goal", "layout": { "type": "leaf", "id": "g3", "title": "GOAL", "role": "server", "content": ["GOAL"] }, "activePaneId": "g3" }
+      ],
+      "systems": { "timer": 22 },
+      "objective": { "type": "reach-window", "index": 3 },
+      "promptMode": "fade-on-success", "masteryMinCleanUses": 3
+    }
+  ]
+}
