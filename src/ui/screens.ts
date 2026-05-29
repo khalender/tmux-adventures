@@ -1,4 +1,69 @@
 import type { LevelDef } from '../content/schema';
+import type { Objective } from '../engine/objective';
+import type { PaneNode } from '../model/types';
+
+// Human-readable chord + label for each command, shown in the intro key legend.
+const CHORDS: Record<string, { keys: string; label: string }> = {
+  'select-pane': { keys: 'C-b o / ←↑↓→', label: 'move between panes' },
+  split: { keys: 'C-b % / "', label: 'split pane' },
+  zoom: { keys: 'C-b z', label: 'zoom pane' },
+  'kill-pane': { keys: 'C-b x', label: 'close pane' },
+  yank: { keys: 'y / Enter', label: 'copy' },
+  paste: { keys: 'C-b ]', label: 'paste' },
+  'enter-copy': { keys: 'C-b [', label: 'copy mode' },
+  'exit-copy': { keys: 'q', label: 'exit copy mode' },
+  'new-window': { keys: 'C-b c', label: 'new window' },
+  'next-window': { keys: 'C-b n', label: 'next window' },
+  'prev-window': { keys: 'C-b p', label: 'prev window' },
+  'select-window': { keys: 'C-b 0-9', label: 'jump to window' },
+  'kill-window': { keys: 'C-b &', label: 'close window' },
+};
+
+function objectiveText(o: Objective): string {
+  switch (o.type) {
+    case 'visit-all': return 'Visit every pane';
+    case 'pane-count': return `Reach ${o.count} panes`;
+    case 'reach-pane': return 'Reach the target pane';
+    case 'zoom-pane': return 'Zoom the pane holding the token';
+    case 'survive': return `Survive ${o.seconds}s`;
+    case 'window-count': return `Open ${o.count} windows`;
+    case 'windows-at-most': return `Prune to ${o.count} windows`;
+    case 'reach-window': return `Reach window ${o.index}`;
+    case 'visit-windows': return 'Visit every window';
+  }
+}
+
+function pressures(level: LevelDef): string {
+  const out: string[] = [];
+  if (level.systems.timer) out.push(`⏱ ${level.systems.timer}s`);
+  if (level.systems.enemy) out.push('☠ hazard');
+  if (level.systems.decay) out.push('⌧ decay');
+  return out.join(' · ');
+}
+
+// Recursively render a pane tree as nested flex boxes; the active pane pulses.
+function paneThumb(node: PaneNode, activeId: string | undefined): string {
+  if (node.type === 'leaf') {
+    const active = node.id === activeId;
+    return `<div class="tg-tpane${active ? ' tg-active' : ''}">${active ? '★ ' : ''}${node.title}</div>`;
+  }
+  const dir = node.arrange === 'lr' ? 'row' : 'column';
+  return `<div class="tg-tsplit" style="flex-direction:${dir}">${paneThumb(node.a, activeId)}${paneThumb(node.b, activeId)}</div>`;
+}
+
+// An animated mini-preview of the level's starting layout (panes or windows).
+function thumbnail(level: LevelDef): string {
+  if (level.initialWindows) {
+    const boxes = level.initialWindows
+      .map((w, i) => `<div class="tg-twin${i === 0 ? ' tg-active' : ''}">${i}:${w.name}${i === 0 ? ' ★' : ''}</div>`)
+      .join('');
+    return `<div class="tg-thumb tg-winrow">${boxes}</div>`;
+  }
+  if (level.initialLayout) {
+    return `<div class="tg-thumb">${paneThumb(level.initialLayout, level.activePaneId)}</div>`;
+  }
+  return '';
+}
 
 // Builds a full-screen modal overlay containing `inner` markup, appended to host.
 // Styling lives in styles/theme.css (.tg-* classes).
@@ -23,8 +88,18 @@ export function showFocusGate(host: HTMLElement): Promise<void> {
 
 export function showIntro(host: HTMLElement, level: LevelDef): Promise<void> {
   return new Promise((resolve) => {
+    const legend = level.enabledCommands
+      .filter((c) => CHORDS[c])
+      .map((c) => `<div class="tg-keyrow"><kbd>${CHORDS[c].keys}</kbd><span>${CHORDS[c].label}</span></div>`)
+      .join('');
+    const press = pressures(level);
     const el = overlay(host, `<div class="tg-label">Level ${level.id}</div>
-      <h2>${level.title}</h2><p>${level.intro}</p>${button('Begin')}`);
+      <h2>${level.title}</h2>
+      ${thumbnail(level)}
+      <p>${level.intro}</p>
+      <div class="tg-keys">${legend}</div>
+      <div class="tg-meta">Goal: ${objectiveText(level.objective)}${press ? `  ·  ${press}` : ''}</div>
+      ${button('Begin')}`);
     el.querySelector('button')!.addEventListener('click', () => { el.remove(); resolve(); });
   });
 }
