@@ -31,6 +31,12 @@ describe('evaluateObjective', () => {
     expect(evaluateObjective({ type: 'reach-pane', targetPaneId: 'p9' }, sessionFrom(w), prog())).toBe(false);
   });
 
+  it('zoom-pane is met when that pane is the zoomed one', () => {
+    expect(evaluateObjective({ type: 'zoom-pane', targetPaneId: 'p1' }, sessionFrom({ ...base, zoomedPaneId: 'p1' }), prog())).toBe(true);
+    expect(evaluateObjective({ type: 'zoom-pane', targetPaneId: 'p1' }, sessionFrom({ ...base, zoomedPaneId: null }), prog())).toBe(false);
+    expect(evaluateObjective({ type: 'zoom-pane', targetPaneId: 'p1' }, sessionFrom({ ...base, zoomedPaneId: 'p2' }), prog())).toBe(false);
+  });
+
   it('survive is met once elapsed seconds reach the target', () => {
     expect(evaluateObjective({ type: 'survive', seconds: 30 }, sessionFrom(base), prog({ elapsed: 31 }))).toBe(true);
     expect(evaluateObjective({ type: 'survive', seconds: 30 }, sessionFrom(base), prog({ elapsed: 10 }))).toBe(false);

@@ -94,6 +94,7 @@ function playLevel(
 
         renderPlayfield(pixi.playfield, rect, {
           session: rt.session, heroPaneId: rt.heroPaneId, enemyPaneId: rt.enemyPaneId, decayPaneIds: rt.decayPaneIds,
+          conceal: level.conceal,
         });
         renderHud(pixi.hud, rect.w, rect.h, {
           timeRemaining: rt.timeRemaining, combo: rt.combo.multiplier,
