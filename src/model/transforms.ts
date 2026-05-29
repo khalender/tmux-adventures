@@ -44,13 +44,15 @@ export function selectNext(win: WindowState): WindowState {
   const leaves = listLeaves(win.root);
   const i = leaves.findIndex((l) => l.id === win.activePaneId);
   const next = leaves[(i + 1) % leaves.length];
-  return { ...win, activePaneId: next.id };
+  // Selecting a pane exits zoom, matching tmux behavior.
+  return { ...win, activePaneId: next.id, zoomedPaneId: null };
 }
 
 export type Direction = 'left' | 'right' | 'up' | 'down';
 
 export function selectDirection(win: WindowState, dir: Direction, rect: Rect): WindowState {
-  const rects = layout(win, rect);
+  // Use the un-zoomed geometry so direction works even while a pane is zoomed.
+  const rects = layout({ ...win, zoomedPaneId: null }, rect);
   const active = rects.get(win.activePaneId);
   if (!active) return win;
   const ac = { x: active.x + active.w / 2, y: active.y + active.h / 2 };
@@ -70,7 +72,8 @@ export function selectDirection(win: WindowState, dir: Direction, rect: Rect): W
     const dist = Math.hypot(c.x - ac.x, c.y - ac.y);
     if (!best || dist < best.dist) best = { id, dist };
   }
-  return best ? { ...win, activePaneId: best.id } : win;
+  // Selecting a pane exits zoom, matching tmux behavior.
+  return best ? { ...win, activePaneId: best.id, zoomedPaneId: null } : win;
 }
 
 export function toggleZoom(win: WindowState, paneId?: PaneId): WindowState {

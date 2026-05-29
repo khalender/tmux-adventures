@@ -2,7 +2,7 @@ import { listLeaves } from '../model/tree';
 import type { PaneNode } from '../model/types';
 import type { LevelDef } from './schema';
 
-const OBJECTIVE_TYPES = new Set(['visit-all', 'pane-count', 'reach-pane', 'survive']);
+const OBJECTIVE_TYPES = new Set(['visit-all', 'pane-count', 'reach-pane', 'zoom-pane', 'survive']);
 
 function fail(msg: string): never { throw new Error(`invalid level: ${msg}`); }
 

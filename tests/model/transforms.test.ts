@@ -73,4 +73,13 @@ describe('toggleZoom', () => {
     expect(z.zoomedPaneId).toBe('p1');
     expect(toggleZoom(z).zoomedPaneId).toBeNull();
   });
+
+  it('selecting a pane clears the zoom (tmux behavior)', () => {
+    const split = splitPane(base(), 'p1', 'lr', leaf('p2'));
+    const rect = { x: 0, y: 0, w: 800, h: 600 };
+    const zoomed = toggleZoom({ ...split, activePaneId: 'p1' }); // zoom p1
+    expect(zoomed.zoomedPaneId).toBe('p1');
+    expect(selectNext(zoomed).zoomedPaneId).toBeNull();
+    expect(selectDirection(zoomed, 'right', rect).zoomedPaneId).toBeNull();
+  });
 });

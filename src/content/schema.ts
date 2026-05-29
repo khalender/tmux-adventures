@@ -17,4 +17,5 @@ export interface LevelDef {
   objective: Objective;
   promptMode: 'always' | 'fade-on-success';
   masteryMinCleanUses: number;
+  conceal?: boolean;             // hide pane titles until a pane is zoomed (forces inspect-by-zoom)
 }
