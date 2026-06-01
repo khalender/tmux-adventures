@@ -5,6 +5,7 @@ import type { LevelDef } from './schema';
 const OBJECTIVE_TYPES = new Set([
   'visit-all', 'pane-count', 'reach-pane', 'zoom-pane', 'survive',
   'window-count', 'windows-at-most', 'reach-window', 'visit-windows',
+  'reach-exit', 'flappy-distance',
 ]);
 
 function fail(msg: string): never { throw new Error(`invalid level: ${msg}`); }
@@ -24,6 +25,28 @@ export function validateLevel(raw: unknown): LevelDef {
   }
   const objective = o.objective as { type?: unknown };
   if (!objective || !OBJECTIVE_TYPES.has(String(objective.type))) fail(`unknown objective type "${String(objective?.type)}"`);
+
+  // Arcade kinds carry their own spec instead of a pane layout.
+  const kind = (o.kind as string | undefined) ?? 'panes';
+  if (kind === 'maze') {
+    const m = o.maze as { grid?: unknown } | undefined;
+    if (!m || !Array.isArray(m.grid) || m.grid.length === 0 || !m.grid.every((r) => typeof r === 'string')) {
+      fail('maze level must have a non-empty string[] `maze.grid`');
+    }
+    const grid = m.grid as string[];
+    const joined = grid.join('');
+    if ((joined.match(/S/g) ?? []).length !== 1) fail('maze.grid must contain exactly one start "S"');
+    if ((joined.match(/E/g) ?? []).length !== 1) fail('maze.grid must contain exactly one exit "E"');
+    return o as unknown as LevelDef;
+  }
+  if (kind === 'flappy') {
+    const f = o.flappy as Record<string, unknown> | undefined;
+    if (!f) fail('flappy level must have a `flappy` spec');
+    for (const k of ['gravity', 'flapImpulse', 'diveImpulse', 'scrollStart', 'scrollMax', 'rampPerSec', 'gapStart', 'gapMin', 'spawnEvery', 'goalDistance']) {
+      if (typeof f[k] !== 'number') fail(`flappy.${k} must be a number`);
+    }
+    return o as unknown as LevelDef;
+  }
 
   // Exactly one window form: initialWindows (multi) or initialLayout+activePaneId (single).
   if (Array.isArray(o.initialWindows)) {

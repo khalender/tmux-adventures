@@ -1,5 +1,6 @@
 export interface LevelResult {
   levelId: string;
+  won: boolean;                       // whether this level was cleared (not just attempted)
   timeMs: number;
   bestCombo: number;
   accuracy: number;
@@ -38,7 +39,7 @@ export class LocalScoreStore implements ScoreStore {
     const p = this.getProgress();
     const prev = p.results[r.levelId];
     p.results[r.levelId] = prev
-      ? { ...r, bestCombo: Math.max(prev.bestCombo, r.bestCombo), accuracy: Math.max(prev.accuracy, r.accuracy), timeMs: Math.min(prev.timeMs, r.timeMs) }
+      ? { ...r, won: prev.won || r.won, bestCombo: Math.max(prev.bestCombo, r.bestCombo), accuracy: Math.max(prev.accuracy, r.accuracy), timeMs: Math.min(prev.timeMs, r.timeMs) }
       : r;
     for (const [cmd, n] of Object.entries(r.cleanUses)) {
       p.cleanUsesTotal[cmd] = (p.cleanUsesTotal[cmd] ?? 0) + n;

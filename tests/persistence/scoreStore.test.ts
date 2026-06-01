@@ -13,7 +13,7 @@ class MemStorage {
 }
 
 const result = (over: Partial<LevelResult> = {}): LevelResult =>
-  ({ levelId: '1-1', timeMs: 12000, bestCombo: 7, accuracy: 0.9, cleanUses: { 'select-pane': 4 }, ...over });
+  ({ levelId: '1-1', won: true, timeMs: 12000, bestCombo: 7, accuracy: 0.9, cleanUses: { 'select-pane': 4 }, ...over });
 
 describe('LocalScoreStore', () => {
   it('persists and reloads level results', () => {
@@ -36,6 +36,13 @@ describe('LocalScoreStore', () => {
     s.saveLevelResult(result({ cleanUses: { 'split': 3 } }));
     expect(s.isMastered('split', 5)).toBe(true); // 2 + 3 >= 5
     expect(s.isMastered('zoom', 1)).toBe(false);
+  });
+
+  it('keeps a level cleared once won, even after a later losing attempt', () => {
+    const s = new LocalScoreStore(new MemStorage() as unknown as Storage);
+    s.saveLevelResult(result({ won: true }));
+    s.saveLevelResult(result({ won: false }));
+    expect(s.getProgress().results['1-1'].won).toBe(true);
   });
 
   it('round-trips settings (prefix key)', () => {

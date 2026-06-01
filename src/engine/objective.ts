@@ -10,7 +10,11 @@ export type Objective =
   | { type: 'window-count'; count: number }
   | { type: 'windows-at-most'; count: number }
   | { type: 'reach-window'; index: number }
-  | { type: 'visit-windows' };
+  | { type: 'visit-windows' }
+  // Arcade-mode goals. These are decided inside MazeRuntime / FlappyRuntime, not
+  // by evaluateObjective — they exist here so levels can carry/describe a goal.
+  | { type: 'reach-exit' }
+  | { type: 'flappy-distance'; distance: number };
 
 export interface ObjectiveProgress {
   visited: Set<PaneId>;
@@ -41,5 +45,9 @@ export function evaluateObjective(obj: Objective, session: SessionState, prog: O
       return session.windows.findIndex((w) => w.id === session.activeWindowId) === obj.index;
     case 'visit-windows':
       return session.windows.every((w) => prog.visitedWindows.has(w.id));
+    // Arcade goals are owned by their dedicated runtimes; never met via session.
+    case 'reach-exit':
+    case 'flappy-distance':
+      return false;
   }
 }

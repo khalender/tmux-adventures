@@ -1,0 +1,121 @@
+{
+  "id": "maze",
+  "name": "The Catacombs",
+  "levels": [
+    {
+      "id": "3-1", "world": "maze", "kind": "maze", "title": "First Steps",
+      "intro": "Walk the ghost from S to E with C-b ↑ ↓ ← →. One or two turns, no traps yet — just learn the chords and never touch a wall.",
+      "enabledCommands": ["select-pane"],
+      "maze": {
+        "grid": [
+          "#########",
+          "#S  #   #",
+          "### ### #",
+          "# #     #",
+          "# ##### #",
+          "#      E#",
+          "#########"
+        ]
+      },
+      "systems": {},
+      "objective": { "type": "reach-exit" },
+      "promptMode": "always", "masteryMinCleanUses": 2
+    },
+    {
+      "id": "3-2", "world": "maze", "kind": "maze", "title": "Dead Ends",
+      "intro": "Branches beckon, but most lead nowhere. Read before you press C-b ↑ ↓ ← →. Step into a dead-end wall and you respawn at S — never touch a wall.",
+      "enabledCommands": ["select-pane"],
+      "maze": {
+        "grid": [
+          "###########",
+          "#S      # #",
+          "####### # #",
+          "#     # # #",
+          "# ##### # #",
+          "#     # # #",
+          "# ### # # #",
+          "#   #    E#",
+          "###########"
+        ]
+      },
+      "systems": {},
+      "objective": { "type": "reach-exit" },
+      "promptMode": "always", "masteryMinCleanUses": 2
+    },
+    {
+      "id": "3-3", "world": "maze", "kind": "maze", "title": "Crossroads",
+      "intro": "Long corridors and forks in every direction. Pick your turns with C-b ↑ ↓ ← → and keep your nerve — one wrong cell into a wall sends you home. Never touch a wall.",
+      "enabledCommands": ["select-pane"],
+      "maze": {
+        "grid": [
+          "###############",
+          "#S  #         #",
+          "### ### # ### #",
+          "# #   # # #   #",
+          "# ### # # ### #",
+          "#   # # #   # #",
+          "# # # # ### # #",
+          "# #   # #   # #",
+          "# ####### ### #",
+          "#         #  E#",
+          "###############"
+        ]
+      },
+      "systems": {},
+      "objective": { "type": "reach-exit" },
+      "promptMode": "fade-on-success", "masteryMinCleanUses": 2
+    },
+    {
+      "id": "3-4", "world": "maze", "kind": "maze", "title": "The Comb",
+      "intro": "A dense comb of false paths. Trace the route in your head before each C-b ↑ ↓ ← →. The walls are live wires — never touch a wall.",
+      "enabledCommands": ["select-pane"],
+      "maze": {
+        "grid": [
+          "#################",
+          "#S# #     #   # #",
+          "# # # # # # # # #",
+          "# # # # #   # # #",
+          "# # # # ##### # #",
+          "# # # # #     # #",
+          "# # # # ### ### #",
+          "# #   #   #     #",
+          "# # ##### ##### #",
+          "# #   #   #     #",
+          "# ##### ### #####",
+          "#       #      E#",
+          "#################"
+        ]
+      },
+      "systems": {},
+      "objective": { "type": "reach-exit" },
+      "promptMode": "fade-on-success", "masteryMinCleanUses": 2
+    },
+    {
+      "id": "3-5", "world": "maze", "kind": "maze", "title": "The Labyrinth",
+      "intro": "The full labyrinth. No prompts, no timer, no mercy — just you, C-b ↑ ↓ ← →, and a long path to E. Sustained precision: never touch a wall.",
+      "enabledCommands": ["select-pane"],
+      "maze": {
+        "grid": [
+          "#####################",
+          "#S  # #             #",
+          "### # # ##### # ### #",
+          "#   #   #   # # # # #",
+          "# ####### # # # # # #",
+          "# #       # # # #   #",
+          "# ### ##### # # ### #",
+          "#   # #   # # #   # #",
+          "### # ### # ##### ###",
+          "# #   #   #     #   #",
+          "# ##### ####### ### #",
+          "#     #   #   #     #",
+          "# ### # # # # ##### #",
+          "#   #   #   #      E#",
+          "#####################"
+        ]
+      },
+      "systems": {},
+      "objective": { "type": "reach-exit" },
+      "promptMode": "fade-on-success", "masteryMinCleanUses": 2
+    }
+  ]
+}

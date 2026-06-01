@@ -30,6 +30,8 @@ function objectiveText(o: Objective): string {
     case 'windows-at-most': return `Prune to ${o.count} windows`;
     case 'reach-window': return `Reach window ${o.index}`;
     case 'visit-windows': return 'Visit every window';
+    case 'reach-exit': return 'Reach the exit — never touch a wall';
+    case 'flappy-distance': return `Fly ${o.distance} m`;
   }
 }
 
@@ -51,8 +53,36 @@ function paneThumb(node: PaneNode, activeId: string | undefined): string {
   return `<div class="tg-tsplit" style="flex-direction:${dir}">${paneThumb(node.a, activeId)}${paneThumb(node.b, activeId)}</div>`;
 }
 
-// An animated mini-preview of the level's starting layout (panes or windows).
+// A static ASCII preview of a maze grid, for the intro popup.
+function mazeThumb(grid: string[]): string {
+  const rows = grid
+    .map((r) => [...r].map((ch) =>
+      ch === '#' ? '<i class="w"></i>'
+      : ch === 'S' ? '<i class="s">S</i>'
+      : ch === 'E' ? '<i class="e">E</i>'
+      : '<i class="f"></i>').join(''))
+    .join('\n');
+  return `<pre class="tg-maze-thumb">${rows}</pre>`;
+}
+
+// A small static sketch of the flappy layout: 4 sidebar screens + ghost + pillars.
+function flappyThumb(): string {
+  return `<pre class="tg-flappy-thumb">┌──┬─────────────┐
+│▒▒│  ▓     ▓    │
+├──┤  ▓  .· ▓    │
+│▒▒│     (👻      │  ◀ pillars
+├──┤  ▓  ·  ▓    │
+│▒▒│  ▓     ▓    │
+├──┤            ▓│
+│▒▒│  ▓     ▓   ▓│
+└──┴─────────────┘</pre>`;
+}
+
+// An animated mini-preview of the level's starting layout (panes or windows),
+// or a static sketch for arcade kinds.
 function thumbnail(level: LevelDef): string {
+  if (level.kind === 'maze' && level.maze) return mazeThumb(level.maze.grid);
+  if (level.kind === 'flappy') return flappyThumb();
   if (level.initialWindows) {
     const boxes = level.initialWindows
       .map((w, i) => `<div class="tg-twin${i === 0 ? ' tg-active' : ''}">${i}:${w.name}${i === 0 ? ' ★' : ''}</div>`)
@@ -86,30 +116,49 @@ export function showFocusGate(host: HTMLElement): Promise<void> {
   });
 }
 
-export function showIntro(host: HTMLElement, level: LevelDef): Promise<void> {
+// The "Begin" popup. Resolves 'begin' to start the level, or 'back' to return to
+// the level picker (Back button or the Escape key).
+export function showIntro(host: HTMLElement, level: LevelDef): Promise<'begin' | 'back'> {
   return new Promise((resolve) => {
     const legend = level.enabledCommands
       .filter((c) => CHORDS[c])
       .map((c) => `<div class="tg-keyrow"><kbd>${CHORDS[c].keys}</kbd><span>${CHORDS[c].label}</span></div>`)
       .join('');
     const press = pressures(level);
-    const el = overlay(host, `<div class="tg-label">Level ${level.id}</div>
+    const el = overlay(host, `<button class="tg-back" data-back>← Back</button>
+      <div class="tg-label">Level ${level.id}</div>
       <h2>${level.title}</h2>
       ${thumbnail(level)}
       <p>${level.intro}</p>
       <div class="tg-keys">${legend}</div>
       <div class="tg-meta">Goal: ${objectiveText(level.objective)}${press ? `  ·  ${press}` : ''}</div>
       ${button('Begin')}`);
-    el.querySelector('button')!.addEventListener('click', () => { el.remove(); resolve(); });
+    const done = (r: 'begin' | 'back') => {
+      document.removeEventListener('keydown', onKey);
+      el.remove();
+      resolve(r);
+    };
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.preventDefault(); done('back'); } };
+    document.addEventListener('keydown', onKey);
+    el.querySelector('[data-back]')!.addEventListener('click', () => done('back'));
+    el.querySelector('.tg-btn')!.addEventListener('click', () => done('begin'));
   });
 }
 
-export interface ReportData { won: boolean; timeMs: number; bestCombo: number; accuracy: number; }
+export interface ReportData {
+  won: boolean;
+  timeMs: number;
+  bestCombo: number;
+  accuracy: number;
+  detail?: string; // overrides the default stats line (used by arcade modes)
+}
 
 export function showReport(host: HTMLElement, _level: LevelDef, data: ReportData): Promise<'next' | 'retry'> {
   return new Promise((resolve) => {
+    const stats = data.detail
+      ?? `Time ${(data.timeMs / 1000).toFixed(1)}s · Best combo ×${data.bestCombo} · Accuracy ${(data.accuracy * 100).toFixed(0)}%`;
     const el = overlay(host, `<h2>${data.won ? 'Level clear!' : 'Try again'}</h2>
-      <p>Time ${(data.timeMs / 1000).toFixed(1)}s · Best combo ×${data.bestCombo} · Accuracy ${(data.accuracy * 100).toFixed(0)}%</p>
+      <p>${stats}</p>
       ${button(data.won ? 'Next level' : 'Retry')}`);
     el.querySelector('button')!.addEventListener('click', () => { el.remove(); resolve(data.won ? 'next' : 'retry'); });
   });
@@ -214,12 +263,53 @@ export function showMainMenu(host: HTMLElement, summary: MainSummary): Promise<v
   });
 }
 
-export function showLevelSelect(host: HTMLElement, levels: LevelDef[], unlocked: number): Promise<number> {
+// A single selectable level within a world section.
+export interface SelectLevel {
+  index: number;    // global index into the flat levels array (what playLevel uses)
+  ordinal: number;  // 1-based position within its world
+  title: string;
+  cleared: boolean; // won at least once
+  unlocked: boolean; // playable now (its world's easy→hard gate is open)
+}
+
+// A world section. Every world is always reachable; only the levels inside it
+// gate easy→hard.
+export interface SelectWorld {
+  n: number;
+  name: string;
+  tag: string;
+  levels: SelectLevel[];
+}
+
+// Renders the level picker as one section per world. Worlds carry no cross-world
+// lock — you may dip into any of them — but within a world a level only unlocks
+// once the previous one is cleared.
+export function showLevelSelect(host: HTMLElement, worlds: SelectWorld[]): Promise<number | 'back'> {
   return new Promise((resolve) => {
-    const items = levels.map((l, i) =>
-      `<button class="tg-level" data-i="${i}" ${i > unlocked ? 'disabled' : ''}>`
-      + `${l.id} — ${l.title}${i > unlocked ? ' 🔒' : ''}</button>`).join('');
-    const el = overlay(host, `<h2>The Pane Yards</h2><div class="tg-list">${items}</div>`);
+    const sections = worlds.map((w) => {
+      const chips = w.levels.map((l) => {
+        const state = l.cleared ? 'tg-done' : l.unlocked ? '' : 'tg-locked';
+        const badge = l.cleared ? '✓' : l.unlocked ? '' : '🔒';
+        return `<button class="tg-chip ${state}" data-i="${l.index}" ${l.unlocked ? '' : 'disabled'}>`
+          + `<span class="tg-chip-n">${l.ordinal}${badge ? ` <em>${badge}</em>` : ''}</span>`
+          + `<span class="tg-chip-t">${l.title}</span></button>`;
+      }).join('');
+      return `<section class="tg-sel-world">
+        <h3>World ${w.n} · ${w.name} <span class="tg-sel-tag">${w.tag}</span></h3>
+        <div class="tg-sel-levels">${chips}</div>
+      </section>`;
+    }).join('');
+
+    const el = document.createElement('div');
+    el.className = 'tg-overlay';
+    el.innerHTML = `<div class="tg-card tg-sel-card">
+      <button class="tg-back" data-back>← Back</button>
+      <h2>Choose a level</h2>
+      <div class="tg-sel-grid">${sections}</div>
+    </div>`;
+    host.appendChild(el);
+
+    el.querySelector('[data-back]')!.addEventListener('click', () => { el.remove(); resolve('back'); });
     el.querySelectorAll('button[data-i]').forEach((b) =>
       b.addEventListener('click', () => { const i = Number((b as HTMLElement).dataset.i); el.remove(); resolve(i); }));
   });

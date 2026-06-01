@@ -1,0 +1,78 @@
+{
+  "id": "flappy",
+  "name": "The Ghost Flap",
+  "levels": [
+    {
+      "id": "4-1",
+      "world": "flappy",
+      "kind": "flappy",
+      "title": "Warm-up Drift",
+      "intro": "Gravity never stops. Tap C-b ↑ to flap upward, C-b ↓ to dive. Pillars drift in slowly — thread the gaps and reach the goal.",
+      "enabledCommands": ["select-pane"],
+      "flappy": {
+        "gravity": 16,
+        "flapImpulse": 22,
+        "diveImpulse": 12,
+        "scrollStart": 10,
+        "scrollMax": 24,
+        "rampPerSec": 0.8,
+        "gapStart": 40,
+        "gapMin": 30,
+        "spawnEvery": 60,
+        "goalDistance": 300
+      },
+      "systems": {},
+      "objective": { "type": "flappy-distance", "distance": 300 },
+      "promptMode": "always",
+      "masteryMinCleanUses": 1
+    },
+    {
+      "id": "4-2",
+      "world": "flappy",
+      "kind": "flappy",
+      "title": "Cruise Altitude",
+      "intro": "Faster now, tighter gaps. Keep a steady rhythm: C-b ↑ to flap, C-b ↓ to dive into the low gaps.",
+      "enabledCommands": ["select-pane"],
+      "flappy": {
+        "gravity": 24,
+        "flapImpulse": 28,
+        "diveImpulse": 16,
+        "scrollStart": 13,
+        "scrollMax": 32,
+        "rampPerSec": 1.2,
+        "gapStart": 32,
+        "gapMin": 23,
+        "spawnEvery": 52,
+        "goalDistance": 400
+      },
+      "systems": {},
+      "objective": { "type": "flappy-distance", "distance": 400 },
+      "promptMode": "always",
+      "masteryMinCleanUses": 1
+    },
+    {
+      "id": "4-3",
+      "world": "flappy",
+      "kind": "flappy",
+      "title": "The Gauntlet",
+      "intro": "No mercy: fast scroll, narrow gaps, packed close. Master the chord — C-b ↑ to flap, C-b ↓ to dive — and survive to the end.",
+      "enabledCommands": ["select-pane"],
+      "flappy": {
+        "gravity": 34,
+        "flapImpulse": 34,
+        "diveImpulse": 20,
+        "scrollStart": 16,
+        "scrollMax": 42,
+        "rampPerSec": 1.8,
+        "gapStart": 28,
+        "gapMin": 19,
+        "spawnEvery": 46,
+        "goalDistance": 520
+      },
+      "systems": {},
+      "objective": { "type": "flappy-distance", "distance": 520 },
+      "promptMode": "always",
+      "masteryMinCleanUses": 1
+    }
+  ]
+}
