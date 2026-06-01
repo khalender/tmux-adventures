@@ -87,6 +87,18 @@ html, body {
   letter-spacing: var(--tracking-normal);
 }
 
+/* The PixiJS canvas fills the whole viewport so the play area is height-fitted
+   (resizeTo reads #game's box). UI overlays sit above via .tg-overlay. */
+#game {
+  position: fixed;
+  inset: 0;
+}
+#game > canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 /* ---- Brutalist overlay components (used by src/ui/screens.ts) ---- */
 
 .tg-overlay {
@@ -266,6 +278,17 @@ html, body {
 }
 .tg-back:hover { filter: brightness(1.1); }
 .tg-back:active { transform: translate(2px, 2px); box-shadow: none; }
+
+/* ---- Pause menu (Esc) ---- */
+.tg-pause {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 0 6px;
+}
+.tg-pause .tg-btn { margin-top: 0; width: 240px; }
+.tg-pause-alt { background: var(--secondary); color: var(--secondary-foreground); }
 
 /* ---- Arcade intro thumbnails (maze grid + flappy sketch) ---- */
 .tg-maze-thumb {

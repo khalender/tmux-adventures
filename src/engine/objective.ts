@@ -14,7 +14,8 @@ export type Objective =
   // Arcade-mode goals. These are decided inside MazeRuntime / FlappyRuntime, not
   // by evaluateObjective — they exist here so levels can carry/describe a goal.
   | { type: 'reach-exit' }
-  | { type: 'flappy-distance'; distance: number };
+  | { type: 'flappy-distance'; distance: number }
+  | { type: 'clear-invaders' };
 
 export interface ObjectiveProgress {
   visited: Set<PaneId>;
@@ -48,6 +49,7 @@ export function evaluateObjective(obj: Objective, session: SessionState, prog: O
     // Arcade goals are owned by their dedicated runtimes; never met via session.
     case 'reach-exit':
     case 'flappy-distance':
+    case 'clear-invaders':
       return false;
   }
 }

@@ -4,6 +4,7 @@ export interface LevelResult {
   timeMs: number;
   bestCombo: number;
   accuracy: number;
+  score?: number;                     // arcade score (e.g. space invaders); best is kept
   cleanUses: Record<string, number>; // command.type -> clean uses this play
 }
 
@@ -39,7 +40,7 @@ export class LocalScoreStore implements ScoreStore {
     const p = this.getProgress();
     const prev = p.results[r.levelId];
     p.results[r.levelId] = prev
-      ? { ...r, won: prev.won || r.won, bestCombo: Math.max(prev.bestCombo, r.bestCombo), accuracy: Math.max(prev.accuracy, r.accuracy), timeMs: Math.min(prev.timeMs, r.timeMs) }
+      ? { ...r, won: prev.won || r.won, bestCombo: Math.max(prev.bestCombo, r.bestCombo), accuracy: Math.max(prev.accuracy, r.accuracy), timeMs: Math.min(prev.timeMs, r.timeMs), score: Math.max(prev.score ?? 0, r.score ?? 0) }
       : r;
     for (const [cmd, n] of Object.entries(r.cleanUses)) {
       p.cleanUsesTotal[cmd] = (p.cleanUsesTotal[cmd] ?? 0) + n;

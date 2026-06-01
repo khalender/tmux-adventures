@@ -32,6 +32,7 @@ function objectiveText(o: Objective): string {
     case 'visit-windows': return 'Visit every window';
     case 'reach-exit': return 'Reach the exit — never touch a wall';
     case 'flappy-distance': return `Fly ${o.distance} m`;
+    case 'clear-invaders': return 'Destroy every invader';
   }
 }
 
@@ -78,11 +79,21 @@ function flappyThumb(): string {
 └──┴─────────────┘</pre>`;
 }
 
+// A small static sketch of the space-invaders layout: swarm + lanes + ship.
+function invadersThumb(): string {
+  return `<pre class="tg-flappy-thumb">👾  👾  👾  👾
+   👾   👽   👾
+─────────────────
+[ ][ ][ 🚀 ][ ][ ]
+C-b ←/→ move · Space fire</pre>`;
+}
+
 // An animated mini-preview of the level's starting layout (panes or windows),
 // or a static sketch for arcade kinds.
 function thumbnail(level: LevelDef): string {
   if (level.kind === 'maze' && level.maze) return mazeThumb(level.maze.grid);
   if (level.kind === 'flappy') return flappyThumb();
+  if (level.kind === 'invaders') return invadersThumb();
   if (level.initialWindows) {
     const boxes = level.initialWindows
       .map((w, i) => `<div class="tg-twin${i === 0 ? ' tg-active' : ''}">${i}:${w.name}${i === 0 ? ' ★' : ''}</div>`)
@@ -143,6 +154,28 @@ export function showIntro(host: HTMLElement, level: LevelDef): Promise<'begin' |
     el.querySelector('[data-back]')!.addEventListener('click', () => done('back'));
     el.querySelector('.tg-btn')!.addEventListener('click', () => done('begin'));
   });
+}
+
+export interface PauseHandlers {
+  onResume: () => void;
+  onRestart: () => void;
+  onQuit: () => void;
+}
+
+// The in-game pause menu (opened with Escape). Returns the overlay element so
+// the caller can remove it (e.g. when Escape resumes from the keyboard handler).
+export function showPauseMenu(host: HTMLElement, h: PauseHandlers): HTMLElement {
+  const el = overlay(host, `<h2>Paused</h2>
+    <div class="tg-pause">
+      <button class="tg-btn" data-act="resume">Resume</button>
+      <button class="tg-btn tg-pause-alt" data-act="restart">Restart level</button>
+      <button class="tg-btn tg-pause-alt" data-act="quit">Quit to levels</button>
+    </div>
+    <p class="tg-label">press Esc to resume</p>`);
+  el.querySelector('[data-act="resume"]')!.addEventListener('click', h.onResume);
+  el.querySelector('[data-act="restart"]')!.addEventListener('click', h.onRestart);
+  el.querySelector('[data-act="quit"]')!.addEventListener('click', h.onQuit);
+  return el;
 }
 
 export interface ReportData {

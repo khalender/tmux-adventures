@@ -5,7 +5,7 @@ import type { LevelDef } from './schema';
 const OBJECTIVE_TYPES = new Set([
   'visit-all', 'pane-count', 'reach-pane', 'zoom-pane', 'survive',
   'window-count', 'windows-at-most', 'reach-window', 'visit-windows',
-  'reach-exit', 'flappy-distance',
+  'reach-exit', 'flappy-distance', 'clear-invaders',
 ]);
 
 function fail(msg: string): never { throw new Error(`invalid level: ${msg}`); }
@@ -45,6 +45,22 @@ export function validateLevel(raw: unknown): LevelDef {
     for (const k of ['gravity', 'flapImpulse', 'diveImpulse', 'scrollStart', 'scrollMax', 'rampPerSec', 'gapStart', 'gapMin', 'spawnEvery', 'goalDistance']) {
       if (typeof f[k] !== 'number') fail(`flappy.${k} must be a number`);
     }
+    return o as unknown as LevelDef;
+  }
+  if (kind === 'invaders') {
+    const iv = o.invaders as Record<string, unknown> | undefined;
+    if (!iv) fail('invaders level must have an `invaders` spec');
+    if (typeof iv.lanes !== 'number' || iv.lanes < 1) fail('invaders.lanes must be a positive number');
+    if (typeof iv.startLane !== 'number') fail('invaders.startLane must be a number');
+    if (!Array.isArray(iv.formation) || iv.formation.length === 0 || !iv.formation.every((r) => typeof r === 'string')) {
+      fail('invaders.formation must be a non-empty string[]');
+    }
+    if (!Array.isArray(iv.weapons) || iv.weapons.length === 0) fail('invaders.weapons must be a non-empty array');
+    const ok = new Set(['dispersed', 'parallel', 'single']);
+    if (!(iv.weapons as unknown[]).every((w) => ok.has(String(w)))) fail('invaders.weapons must be dispersed|parallel|single');
+    if (typeof iv.descendEvery !== 'number') fail('invaders.descendEvery must be a number');
+    if (typeof iv.enemyFire !== 'boolean') fail('invaders.enemyFire must be a boolean');
+    if ((iv.formation as string[]).join('').replace(/[.\sxoA]/g, '') !== '') fail('invaders.formation may only contain . x o A and spaces');
     return o as unknown as LevelDef;
   }
 

@@ -1,0 +1,113 @@
+{
+  "id": "invaders",
+  "name": "The Invader Yards",
+  "levels": [
+    {
+      "id": "5-1",
+      "world": "invaders",
+      "kind": "invaders",
+      "title": "First Contact",
+      "intro": "Defend the yard. Move your ship between lanes with C-b ← / C-b →, and press Space to fire. Clear every invader.",
+      "enabledCommands": ["select-pane"],
+      "invaders": {
+        "lanes": 7,
+        "startLane": 3,
+        "formation": ["x.x.x.x", ".x.x.x."],
+        "weapons": ["parallel"],
+        "descendEvery": 0,
+        "enemyFire": false,
+        "ship": 0, "grunt": 0, "tough": 1
+      },
+      "systems": {},
+      "objective": { "type": "clear-invaders" },
+      "promptMode": "always",
+      "masteryMinCleanUses": 2
+    },
+    {
+      "id": "5-2",
+      "world": "invaders",
+      "kind": "invaders",
+      "title": "The Armory",
+      "intro": "New: a weapon menu lives in a second window. Press C-b n to open it, C-b ← / → to pick dispersed / parallel / single, C-b z to equip, C-b p to return. Tougher invaders take two hits — choose your shot. The swarm is creeping down.",
+      "enabledCommands": ["select-pane", "next-window", "prev-window", "zoom"],
+      "invaders": {
+        "lanes": 7,
+        "startLane": 3,
+        "formation": ["o.o.o.o", "x.x.x.x", ".x.x.x."],
+        "weapons": ["dispersed", "parallel", "single"],
+        "descendEvery": 5000,
+        "enemyFire": false,
+        "ship": 1, "grunt": 2, "tough": 3
+      },
+      "systems": {},
+      "objective": { "type": "clear-invaders" },
+      "promptMode": "always",
+      "masteryMinCleanUses": 2
+    },
+    {
+      "id": "5-3",
+      "world": "invaders",
+      "kind": "invaders",
+      "title": "The Overlord",
+      "intro": "The Overlord shrugs off ordinary fire — only the single-strong weapon can wound it. Now the invaders shoot back: dodge between lanes. Open the armory (C-b n), equip single (C-b z), return (C-b p), and end this.",
+      "enabledCommands": ["select-pane", "next-window", "prev-window", "zoom"],
+      "invaders": {
+        "lanes": 7,
+        "startLane": 3,
+        "formation": ["x.x.x.x", "o.o.o.o", "...A..."],
+        "weapons": ["dispersed", "parallel", "single"],
+        "descendEvery": 4200,
+        "enemyFire": true,
+        "enemyFireEvery": 1700,
+        "ship": 2, "grunt": 4, "tough": 5
+      },
+      "systems": {},
+      "objective": { "type": "clear-invaders" },
+      "promptMode": "fade-on-success",
+      "masteryMinCleanUses": 3
+    },
+    {
+      "id": "5-4",
+      "world": "invaders",
+      "kind": "invaders",
+      "title": "The Swarm",
+      "intro": "A full swarm descends — new ship, new foes. Switch weapons on the fly (C-b n / z / p): dispersed to sweep wide rows, single to punch the tough ones. Don't let them land.",
+      "enabledCommands": ["select-pane", "next-window", "prev-window", "zoom"],
+      "invaders": {
+        "lanes": 7,
+        "startLane": 3,
+        "formation": ["x.x.x.x", "o.o.o.o", "x.x.x.x", ".o.o.o."],
+        "weapons": ["dispersed", "parallel", "single"],
+        "descendEvery": 3800,
+        "enemyFire": false,
+        "ship": 3, "grunt": 6, "tough": 7
+      },
+      "systems": {},
+      "objective": { "type": "clear-invaders" },
+      "promptMode": "fade-on-success",
+      "masteryMinCleanUses": 3
+    },
+    {
+      "id": "5-5",
+      "world": "invaders",
+      "kind": "invaders",
+      "title": "Last Stand",
+      "intro": "Two Overlords flank the swarm and everything is shooting back. Equip single for the bosses, weave between lanes, and hold the line. This is the last stand.",
+      "enabledCommands": ["select-pane", "next-window", "prev-window", "zoom"],
+      "invaders": {
+        "lanes": 7,
+        "startLane": 3,
+        "formation": ["A.x.x.A", "o.o.o.o", "x.x.x.x"],
+        "weapons": ["dispersed", "parallel", "single"],
+        "descendEvery": 4500,
+        "enemyFire": true,
+        "enemyFireEvery": 1500,
+        "ship": 4, "grunt": 8, "tough": 9
+      },
+      "systems": {},
+      "objective": { "type": "clear-invaders" },
+      "promptMode": "fade-on-success",
+      "masteryMinCleanUses": 3
+    }
+  ]
+}

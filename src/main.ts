@@ -2,12 +2,18 @@ import './styles/theme.css';
 import { Assets, Sprite, type Texture } from 'pixi.js';
 import ghostUrl from './assets/ghost.png';
 import doodlerUrl from './assets/doodler.png';
+import bossUrl from './assets/alien.png';
+import weaponParallelUrl from './assets/space-invaders/weapon-parallel.png';
+import weaponDispersedUrl from './assets/space-invaders/weapon-dispersed.png';
+import weaponSingleUrl from './assets/space-invaders/weapon-single.png';
+import weaponEnemyUrl from './assets/space-invaders/weapon-enemy.png';
 import world1 from './content/worlds/world-01-panes.json';
 import world2 from './content/worlds/world-02-windows.json';
 import world3 from './content/worlds/world-03-maze.json';
 import world4 from './content/worlds/world-04-flappy.json';
+import world5 from './content/worlds/world-05-invaders.json';
 import { validateLevel } from './content/loader';
-import type { LevelDef } from './content/schema';
+import type { LevelDef, InvadersSpec } from './content/schema';
 import { windowIndex } from './model/windows';
 import { createPixiApp } from './render/pixi/app';
 import { renderPlayfield } from './render/pixi/playfield';
@@ -15,19 +21,21 @@ import { renderHud } from './render/pixi/hud';
 import { renderMinimap } from './render/d3/minimap';
 import { renderMaze } from './render/pixi/maze';
 import { renderFlappy } from './render/pixi/flappy';
+import { renderInvaders, type InvaderTextures } from './render/pixi/invaders';
 import { LevelRuntime } from './engine/levelRuntime';
 import { MazeRuntime, type MazeDir } from './engine/maze';
 import { FlappyRuntime } from './engine/flappy';
+import { InvadersRuntime } from './engine/invaders';
 import { InputMachine } from './input/machine';
 import { attachKeyboard } from './input/browserAdapter';
 import type { KeyToken } from './input/keys';
 import { defaultKeymap } from './input/keymap';
 import { LocalScoreStore } from './persistence/scoreStore';
-import { showFocusGate, showIntro, showReport, showLevelSelect, showMainMenu, type SelectWorld } from './ui/screens';
+import { showFocusGate, showIntro, showReport, showLevelSelect, showMainMenu, showPauseMenu, type SelectWorld } from './ui/screens';
 
 // World definitions in display order; the flat `levels` array follows the same
 // order, so a level's global index = its world's offset + its local position.
-const WORLD_DEFS = [world1, world2, world3, world4] as { id: string; name: string; levels: { id: string; title: string }[] }[];
+const WORLD_DEFS = [world1, world2, world3, world4, world5] as { id: string; name: string; levels: { id: string; title: string }[] }[];
 
 // Builds the per-world sections for the level picker. Every world is reachable;
 // within a world, a level unlocks only once the previous one has been cleared
@@ -60,8 +68,20 @@ const uiEl = document.getElementById('ui')!;
 const levels: LevelDef[] = [
   ...(world1 as any).levels, ...(world2 as any).levels,
   ...(world3 as any).levels, ...(world4 as any).levels,
+  ...(world5 as any).levels,
 ].map(validateLevel);
 const store = new LocalScoreStore();
+
+// World 5 sprite pools, loaded from src/assets/space-invaders/ (ship-N / enemy-N),
+// sorted by their numeric suffix so indices match the filenames.
+function poolUrls(glob: Record<string, string>): string[] {
+  return Object.keys(glob)
+    .sort((a, b) => Number(a.match(/-(\d+)\.png$/)?.[1] ?? 0) - Number(b.match(/-(\d+)\.png$/)?.[1] ?? 0))
+    .map((k) => glob[k]);
+}
+const SHIP_URLS = poolUrls(import.meta.glob('./assets/space-invaders/ship-*.png', { eager: true, query: '?url', import: 'default' }) as Record<string, string>);
+const ENEMY_URLS = poolUrls(import.meta.glob('./assets/space-invaders/enemy-*.png', { eager: true, query: '?url', import: 'default' }) as Record<string, string>);
+const EXPLOSION_URLS = poolUrls(import.meta.glob('./assets/space-invaders/explosion-*.png', { eager: true, query: '?url', import: 'default' }) as Record<string, string>);
 
 let idCounter = 0;
 const newId = () => `g${++idCounter}`;
@@ -80,6 +100,28 @@ async function main(): Promise<void> {
   const pixi = await createPixiApp(gameEl);
   const ghostTex = await Assets.load<Texture>(ghostUrl);
   const doodlerTex = await Assets.load<Texture>(doodlerUrl);
+  const shipTexs = await Promise.all(SHIP_URLS.map((u) => Assets.load<Texture>(u)));
+  const enemyTexs = await Promise.all(ENEMY_URLS.map((u) => Assets.load<Texture>(u)));
+  const explosionTexs = await Promise.all(EXPLOSION_URLS.map((u) => Assets.load<Texture>(u)));
+  const bossTex = await Assets.load<Texture>(bossUrl);
+  const weaponTex = {
+    parallel: await Assets.load<Texture>(weaponParallelUrl),
+    dispersed: await Assets.load<Texture>(weaponDispersedUrl),
+    single: await Assets.load<Texture>(weaponSingleUrl),
+    enemy: await Assets.load<Texture>(weaponEnemyUrl),
+  };
+  // Pick the ship/enemy sprites for a level so chapters can switch their look.
+  const resolveInvaderTex = (spec: InvadersSpec): InvaderTextures => ({
+    ship: shipTexs[(spec.ship ?? 0) % shipTexs.length],
+    grunt: enemyTexs[(spec.grunt ?? 0) % enemyTexs.length],
+    tough: enemyTexs[(spec.tough ?? 1) % enemyTexs.length],
+    boss: spec.boss != null ? enemyTexs[spec.boss % enemyTexs.length] : bossTex,
+    shotParallel: weaponTex.parallel,
+    shotDispersed: weaponTex.dispersed,
+    shotSingle: weaponTex.single,
+    shotEnemy: weaponTex.enemy,
+    explosion: explosionTexs,
+  });
   const minimapSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   minimapSvg.style.cssText = 'position:absolute;right:12px;bottom:12px;z-index:5';
   gameEl.appendChild(minimapSvg);
@@ -100,6 +142,7 @@ async function main(): Promise<void> {
       { n: 2, name: 'The Window Wing', tag: 'windows' },
       { n: 3, name: 'The Catacombs', tag: 'maze' },
       { n: 4, name: 'The Ghost Flap', tag: 'flappy' },
+      { n: 5, name: 'The Invader Yards', tag: 'invaders' },
     ],
   };
   await showMainMenu(uiEl, summary);
@@ -108,9 +151,10 @@ async function main(): Promise<void> {
     const choice = await showLevelSelect(uiEl, buildSelectWorlds(clearedLevels()));
     if (choice === 'back') { await showMainMenu(uiEl, summary); continue; }
     const level = levels[choice];
-    minimapSvg.style.display = level.kind === 'maze' || level.kind === 'flappy' ? 'none' : '';
+    minimapSvg.style.display = level.kind && level.kind !== 'panes' ? 'none' : '';
     if (level.kind === 'maze') await playMazeLevel(pixi, ghostTex, level);
     else if (level.kind === 'flappy') await playFlappyLevel(pixi, doodlerTex, level);
+    else if (level.kind === 'invaders') await playInvadersLevel(pixi, resolveInvaderTex(level.invaders!), level);
     else await playLevel(pixi, minimapSvg, level);
     // Progression is persisted via store.saveLevelResult({ won }); the next
     // showLevelSelect recomputes unlocks from clearedLevels().
@@ -149,7 +193,10 @@ function playLevel(
         transition = { sprite, dir, t: 0 };
       };
 
+      let pauseCtl: PauseController;
       const handle = attachKeyboard(window, machine, (res, token) => {
+        if (token && token.key === 'Escape') { pauseCtl.onEscape(); return; }
+        if (pauseCtl.isPaused()) return;
         if (token) {
           recentKeys.push(keyLabel(token));
           if (recentKeys.length > RECENT_KEYS_MAX) recentKeys.shift();
@@ -176,6 +223,7 @@ function playLevel(
 
       let last = performance.now();
       let raf = requestAnimationFrame(function tick(now: number) {
+        if (pauseCtl.isPaused()) { last = now; raf = requestAnimationFrame(tick); return; }
         const dt = now - last; last = now;
         rt.update(dt);
 
@@ -215,8 +263,41 @@ function playLevel(
         showReport(uiEl, level, { won: rt.status === 'won', timeMs: result.timeMs, bestCombo: result.bestCombo, accuracy: result.accuracy })
           .then(() => resolve(rt.status === 'won' ? 'won' : 'lost'));
       });
+
+      pauseCtl = attachPause({
+        isPlaying: () => rt.status === 'playing',
+        resync: () => { last = performance.now(); },
+        cleanup: () => { handle.detach(); endTransition(); cancelAnimationFrame(raf); },
+        replay: () => playLevel(pixi, svg, level),
+        resolve,
+      });
     });
   });
+}
+
+// Shared Esc-to-pause controller for every play loop. `onEscape` opens the pause
+// menu (freezing the loop via `isPaused`) or resumes; Resume re-syncs the clock,
+// Restart replays the level, Quit returns to the level picker.
+interface PauseController { onEscape: () => void; isPaused: () => boolean; }
+function attachPause(opts: {
+  isPlaying: () => boolean;
+  resync: () => void;            // re-sync frame clock so time doesn't jump on resume
+  cleanup: () => void;           // detach keyboard + cancel rAF (+ any per-loop teardown)
+  replay: () => Promise<'won' | 'lost'>;
+  resolve: (r: 'won' | 'lost') => void;
+}): PauseController {
+  let paused = false;
+  let el: HTMLElement | null = null;
+  const close = () => { el?.remove(); el = null; };
+  const resume = () => { if (!paused) return; paused = false; close(); opts.resync(); };
+  const restart = () => { paused = false; close(); opts.cleanup(); opts.replay().then(opts.resolve); };
+  const quit = () => { paused = false; close(); opts.cleanup(); opts.resolve('lost'); };
+  const pause = () => {
+    if (paused || !opts.isPlaying()) return;
+    paused = true;
+    el = showPauseMenu(uiEl, { onResume: resume, onRestart: restart, onQuit: quit });
+  };
+  return { onEscape: () => (paused ? resume() : pause()), isPaused: () => paused };
 }
 
 // Maps a select-pane command (the chord the player pressed) to a maze direction.
@@ -239,7 +320,10 @@ function playMazeLevel(
       let flashMs = 0; // brief red flash after a wall death
       const recentKeys: string[] = [];
 
+      let pauseCtl: PauseController;
       const handle = attachKeyboard(window, machine, (res, token) => {
+        if (token && token.key === 'Escape') { pauseCtl.onEscape(); return; }
+        if (pauseCtl.isPaused()) return;
         if (token) {
           recentKeys.push(keyLabel(token));
           if (recentKeys.length > RECENT_KEYS_MAX) recentKeys.shift();
@@ -253,6 +337,7 @@ function playMazeLevel(
 
       let last = performance.now();
       let raf = requestAnimationFrame(function tick(now: number) {
+        if (pauseCtl.isPaused()) { last = now; raf = requestAnimationFrame(tick); return; }
         const dt = now - last; last = now;
         if (flashMs > 0) flashMs = Math.max(0, flashMs - dt);
         const rect = { x: 0, y: 0, w: pixi.app.screen.width, h: pixi.app.screen.height };
@@ -277,6 +362,14 @@ function playMazeLevel(
           detail: `Reached the exit in ${rt.steps} steps · ${rt.deaths} death${rt.deaths === 1 ? '' : 's'} · best clean run ${rt.bestStreak}`,
         }).then(() => resolve('won'));
       });
+
+      pauseCtl = attachPause({
+        isPlaying: () => rt.status === 'playing',
+        resync: () => { last = performance.now(); },
+        cleanup: () => { handle.detach(); cancelAnimationFrame(raf); },
+        replay: () => playMazeLevel(pixi, ghost, level),
+        resolve,
+      });
     });
   });
 }
@@ -298,7 +391,10 @@ function playFlappyLevel(
       let prefixArmed = false;
       const recentKeys: string[] = [];
 
+      let pauseCtl: PauseController;
       const handle = attachKeyboard(window, machine, (res, token) => {
+        if (token && token.key === 'Escape') { pauseCtl.onEscape(); return; }
+        if (pauseCtl.isPaused()) return;
         if (token) {
           recentKeys.push(keyLabel(token));
           if (recentKeys.length > RECENT_KEYS_MAX) recentKeys.shift();
@@ -312,6 +408,7 @@ function playFlappyLevel(
 
       let last = performance.now();
       let raf = requestAnimationFrame(function tick(now: number) {
+        if (pauseCtl.isPaused()) { last = now; raf = requestAnimationFrame(tick); return; }
         const dt = now - last; last = now;
         rt.update(dt);
         const rect = { x: 0, y: 0, w: pixi.app.screen.width, h: pixi.app.screen.height };
@@ -338,6 +435,102 @@ function playFlappyLevel(
           won, timeMs: 0, bestCombo: rt.bestStreak, accuracy: 1,
           detail: `Flew ${Math.floor(rt.distance)} m · ${rt.passed} pillars cleared · best streak ${rt.bestStreak}`,
         }).then(() => resolve(won ? 'won' : 'lost'));
+      });
+
+      pauseCtl = attachPause({
+        isPlaying: () => rt.status === 'playing',
+        resync: () => { last = performance.now(); },
+        cleanup: () => { handle.detach(); cancelAnimationFrame(raf); },
+        replay: () => playFlappyLevel(pixi, ghost, level),
+        resolve,
+      });
+    });
+  });
+}
+
+// World 5 — space invaders. Move the ship with C-b ←/→, fire with Space. Open
+// the weapon menu with C-b n, pick a weapon with C-b ←/→, equip with C-b z, and
+// return with C-b p. Clear every invader to win.
+function playInvadersLevel(
+  pixi: Awaited<ReturnType<typeof createPixiApp>>, tex: InvaderTextures, level: LevelDef,
+): Promise<'won' | 'lost'> {
+  return new Promise((resolve) => {
+    showIntro(uiEl, level).then((choice) => {
+      if (choice === 'back') { resolve('lost'); return; }
+      const rt = new InvadersRuntime(level.invaders!);
+      const enabled = new Set(level.enabledCommands);
+      const prefix = { key: store.getSettings().prefixKey, ctrl: true };
+      const machine = new InputMachine(defaultKeymap, { prefix, enabled });
+
+      let prefixArmed = false;
+      const recentKeys: string[] = [];
+
+      let pauseCtl: PauseController;
+      const handle = attachKeyboard(window, machine, (res, token) => {
+        if (token && token.key === 'Escape') { pauseCtl.onEscape(); return; }
+        if (pauseCtl.isPaused()) return;
+        if (token) {
+          recentKeys.push(keyLabel(token));
+          if (recentKeys.length > RECENT_KEYS_MAX) recentKeys.shift();
+        }
+        prefixArmed = res.kind === 'prefix-armed';
+        // Fire on a bare Space — "space to simplify" from the design sketch.
+        if (token && token.key === ' ') rt.fire();
+        if (res.kind === 'command') {
+          const c = res.command;
+          if (c.type === 'select-pane' && c.dir === 'left') { if (rt.mode === 'battle') rt.moveShip(-1); else rt.menuMove(-1); }
+          else if (c.type === 'select-pane' && c.dir === 'right') { if (rt.mode === 'battle') rt.moveShip(1); else rt.menuMove(1); }
+          else if (c.type === 'next-window') rt.openMenu();
+          else if (c.type === 'prev-window') rt.closeMenu();
+          else if (c.type === 'zoom') rt.equip();
+        }
+      });
+
+      let last = performance.now();
+      let raf = requestAnimationFrame(function tick(now: number) {
+        if (pauseCtl.isPaused()) { last = now; raf = requestAnimationFrame(tick); return; }
+        const dt = now - last; last = now;
+        rt.update(dt);
+        const rect = { x: 0, y: 0, w: pixi.app.screen.width, h: pixi.app.screen.height };
+
+        const hint = rt.mode === 'menu' ? undefined
+          : level.promptMode === 'always' ? 'C-b ←/→ move · Space fire · C-b n weapons · Esc pause'
+          : undefined;
+        renderInvaders(pixi.playfield, rect, rt, tex, hint);
+        renderHud(pixi.hud, rect.w, rect.h, {
+          timeRemaining: null, combo: rt.destroyed,
+          objectiveText: rt.mode === 'menu'
+            ? 'WEAPON MENU — pick a weapon, then C-b p to return'
+            : `SCORE ${rt.score}  ·  Invaders left: ${rt.remaining()}  ·  weapon: ${rt.equipped}`,
+          prefixArmed, capturing: true,
+          promptText: null, // the control hint is drawn in the playfield header, clear of the ship
+          recentKeys, windows: [],
+        });
+
+        // Keep running while a final explosion finishes animating.
+        if (rt.status === 'playing' || rt.explosions.length > 0) { raf = requestAnimationFrame(tick); return; }
+
+        handle.detach();
+        cancelAnimationFrame(raf);
+        const won = rt.status === 'won';
+        const best = store.getProgress().results[level.id]?.score ?? 0;
+        store.saveLevelResult({
+          levelId: level.id, won, timeMs: 0, bestCombo: rt.destroyed, accuracy: 1, score: rt.score,
+          cleanUses: { 'select-pane': rt.shots },
+        });
+        const bestLine = rt.score >= best ? '  ·  new best!' : `  ·  best ${best}`;
+        showReport(uiEl, level, {
+          won, timeMs: 0, bestCombo: rt.destroyed, accuracy: 1,
+          detail: `Score ${rt.score}${bestLine}  ·  ${rt.destroyed} destroyed · ${rt.shots} shots`,
+        }).then(() => resolve(won ? 'won' : 'lost'));
+      });
+
+      pauseCtl = attachPause({
+        isPlaying: () => rt.status === 'playing',
+        resync: () => { last = performance.now(); },
+        cleanup: () => { handle.detach(); cancelAnimationFrame(raf); },
+        replay: () => playInvadersLevel(pixi, tex, level),
+        resolve,
       });
     });
   });

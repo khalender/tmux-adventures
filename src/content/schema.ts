@@ -2,9 +2,32 @@ import type { Objective } from '../engine/objective';
 import type { PaneNode } from '../model/types';
 
 // Which game mode a level runs in. Default 'panes' (Worlds 1–2). Arcade modes
-// ('maze', 'flappy') swap in their own runtime + renderer and ignore the pane
-// model — they carry a MazeSpec / FlappySpec instead of a layout.
-export type LevelKind = 'panes' | 'maze' | 'flappy';
+// ('maze', 'flappy', 'invaders') swap in their own runtime + renderer and ignore
+// the pane model — they carry a MazeSpec / FlappySpec / InvadersSpec instead.
+export type LevelKind = 'panes' | 'maze' | 'flappy' | 'invaders';
+
+export type InvaderWeapon = 'dispersed' | 'parallel' | 'single';
+
+// A space-invaders level (World 5). The ship moves between `lanes` bottom panes
+// (C-b ←/→), fires with Space, switches to the weapon menu with C-b n / back
+// with C-b p, and equips a highlighted weapon with C-b z.
+export interface InvadersSpec {
+  lanes: number;          // number of bottom lanes/panes the ship moves between
+  startLane: number;      // ship's starting lane (0-based)
+  // Invader formation, one string per row. Chars: '.'/' ' empty, 'x' grunt,
+  // 'o' tough (2 hp), 'A' boss/alien (only the 'single' weapon can hurt it).
+  formation: string[];
+  weapons: InvaderWeapon[]; // weapons available in the menu, in display order
+  descendEvery: number;   // ms for invaders to descend one row; 0 = no descent
+  enemyFire: boolean;     // do invaders shoot back (World 5 level 3)
+  enemyFireEvery?: number; // ms between enemy shots (default 1600)
+  // Sprite selection — switch ships/enemies per chapter. Indices into the
+  // space-invaders ship/enemy sprite pools (see src/assets/space-invaders/).
+  ship?: number;          // player ship sprite (default 0)
+  grunt?: number;         // 'x' enemy sprite (default 0)
+  tough?: number;         // 'o' enemy sprite (default 1)
+  boss?: number;          // 'A' enemy sprite; omitted → the alien boss sprite
+}
 
 // A maze level: a rectangular ASCII grid. '#' = deadly wall, ' ' = floor,
 // 'S' = start (ghost spawn), 'E' = exit. Walking into a wall sends you back to S.
@@ -42,6 +65,7 @@ export interface LevelDef {
   initialWindows?: { name: string; layout: PaneNode; activePaneId: string }[];
   maze?: MazeSpec;
   flappy?: FlappySpec;
+  invaders?: InvadersSpec;
   systems: {
     timer?: number;              // seconds; omit for none
     enemy?: { startPaneId: string; cadenceMs: number };
