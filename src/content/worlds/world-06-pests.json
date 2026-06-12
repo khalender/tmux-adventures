@@ -1,0 +1,4212 @@
+{
+  "id": "pests",
+  "name": "The Orchard",
+  "levels": [
+    {
+      "id": "6-1",
+      "world": "pests",
+      "title": "First Harvest",
+      "intro": "Fruit is good, bugs are bad. Zoom a fruit pane with Ctrl-b z to harvest it; kill a bug pane with Ctrl-b x. Never x a fruit — destroying it costs its full value.",
+      "enabledCommands": [
+        "select-pane",
+        "zoom",
+        "kill-pane",
+        "next-window",
+        "prev-window"
+      ],
+      "initialWindows": [
+        {
+          "name": "oak",
+          "layout": {
+            "type": "split",
+            "arrange": "lr",
+            "ratio": 0.6,
+            "a": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.667,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w0p0",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w0p1",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "leaf",
+                "id": "w0p2",
+                "title": "branch",
+                "role": "editor",
+                "content": [
+                  "~"
+                ]
+              }
+            },
+            "b": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.5,
+              "a": {
+                "type": "leaf",
+                "id": "w0p3",
+                "title": "branch",
+                "role": "editor",
+                "content": [
+                  "~"
+                ]
+              },
+              "b": {
+                "type": "leaf",
+                "id": "w0p4",
+                "title": "branch",
+                "role": "editor",
+                "content": [
+                  "~"
+                ]
+              }
+            }
+          },
+          "activePaneId": "w0p0"
+        },
+        {
+          "name": "fig",
+          "layout": {
+            "type": "split",
+            "arrange": "lr",
+            "ratio": 0.6,
+            "a": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.667,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w1p0",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w1p1",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "leaf",
+                "id": "w1p2",
+                "title": "branch",
+                "role": "editor",
+                "content": [
+                  "~"
+                ]
+              }
+            },
+            "b": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.5,
+              "a": {
+                "type": "leaf",
+                "id": "w1p3",
+                "title": "branch",
+                "role": "editor",
+                "content": [
+                  "~"
+                ]
+              },
+              "b": {
+                "type": "leaf",
+                "id": "w1p4",
+                "title": "branch",
+                "role": "editor",
+                "content": [
+                  "~"
+                ]
+              }
+            }
+          },
+          "activePaneId": "w1p0"
+        },
+        {
+          "name": "plum",
+          "layout": {
+            "type": "split",
+            "arrange": "lr",
+            "ratio": 0.6,
+            "a": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.667,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w2p0",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w2p1",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "leaf",
+                "id": "w2p2",
+                "title": "branch",
+                "role": "editor",
+                "content": [
+                  "~"
+                ]
+              }
+            },
+            "b": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.5,
+              "a": {
+                "type": "leaf",
+                "id": "w2p3",
+                "title": "branch",
+                "role": "editor",
+                "content": [
+                  "~"
+                ]
+              },
+              "b": {
+                "type": "leaf",
+                "id": "w2p4",
+                "title": "branch",
+                "role": "editor",
+                "content": [
+                  "~"
+                ]
+              }
+            }
+          },
+          "activePaneId": "w2p0"
+        },
+        {
+          "name": "elm",
+          "layout": {
+            "type": "split",
+            "arrange": "lr",
+            "ratio": 0.6,
+            "a": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.667,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w3p0",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w3p1",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "leaf",
+                "id": "w3p2",
+                "title": "branch",
+                "role": "editor",
+                "content": [
+                  "~"
+                ]
+              }
+            },
+            "b": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.5,
+              "a": {
+                "type": "leaf",
+                "id": "w3p3",
+                "title": "branch",
+                "role": "editor",
+                "content": [
+                  "~"
+                ]
+              },
+              "b": {
+                "type": "leaf",
+                "id": "w3p4",
+                "title": "branch",
+                "role": "editor",
+                "content": [
+                  "~"
+                ]
+              }
+            }
+          },
+          "activePaneId": "w3p0"
+        },
+        {
+          "name": "ash",
+          "layout": {
+            "type": "split",
+            "arrange": "lr",
+            "ratio": 0.6,
+            "a": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.667,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w4p0",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w4p1",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "leaf",
+                "id": "w4p2",
+                "title": "branch",
+                "role": "editor",
+                "content": [
+                  "~"
+                ]
+              }
+            },
+            "b": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.5,
+              "a": {
+                "type": "leaf",
+                "id": "w4p3",
+                "title": "branch",
+                "role": "editor",
+                "content": [
+                  "~"
+                ]
+              },
+              "b": {
+                "type": "leaf",
+                "id": "w4p4",
+                "title": "branch",
+                "role": "editor",
+                "content": [
+                  "~"
+                ]
+              }
+            }
+          },
+          "activePaneId": "w4p0"
+        }
+      ],
+      "systems": {
+        "timer": 150,
+        "orchard": {
+          "fruits": [
+            {
+              "paneId": "w1p2",
+              "kind": "apple"
+            },
+            {
+              "paneId": "w4p0",
+              "kind": "pear"
+            },
+            {
+              "paneId": "w2p4",
+              "kind": "banana"
+            },
+            {
+              "paneId": "w4p3",
+              "kind": "apple"
+            },
+            {
+              "paneId": "w0p1",
+              "kind": "pear"
+            },
+            {
+              "paneId": "w1p1",
+              "kind": "banana"
+            }
+          ],
+          "insects": [
+            {
+              "paneId": "w3p1",
+              "kind": "bee"
+            },
+            {
+              "paneId": "w2p2",
+              "kind": "cockroach"
+            },
+            {
+              "paneId": "w2p3",
+              "kind": "fly"
+            }
+          ],
+          "maxInsects": 6
+        }
+      },
+      "objective": {
+        "type": "harvest-all"
+      },
+      "promptMode": "always",
+      "masteryMinCleanUses": 2
+    },
+    {
+      "id": "6-2",
+      "world": "pests",
+      "title": "Prune the Branch",
+      "intro": "A cleared branch should be pruned: Ctrl-b & kills the window — but only once nothing lives in it. Clear every pane, then prune the orchard down to one empty window.",
+      "enabledCommands": [
+        "select-pane",
+        "zoom",
+        "kill-pane",
+        "next-window",
+        "prev-window",
+        "kill-window"
+      ],
+      "initialWindows": [
+        {
+          "name": "oak",
+          "layout": {
+            "type": "split",
+            "arrange": "lr",
+            "ratio": 0.6,
+            "a": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.667,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w0p0",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w0p1",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "leaf",
+                "id": "w0p2",
+                "title": "branch",
+                "role": "editor",
+                "content": [
+                  "~"
+                ]
+              }
+            },
+            "b": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.5,
+              "a": {
+                "type": "leaf",
+                "id": "w0p3",
+                "title": "branch",
+                "role": "editor",
+                "content": [
+                  "~"
+                ]
+              },
+              "b": {
+                "type": "leaf",
+                "id": "w0p4",
+                "title": "branch",
+                "role": "editor",
+                "content": [
+                  "~"
+                ]
+              }
+            }
+          },
+          "activePaneId": "w0p0"
+        },
+        {
+          "name": "fig",
+          "layout": {
+            "type": "split",
+            "arrange": "lr",
+            "ratio": 0.5,
+            "a": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.667,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w1p0",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w1p1",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "leaf",
+                "id": "w1p2",
+                "title": "branch",
+                "role": "editor",
+                "content": [
+                  "~"
+                ]
+              }
+            },
+            "b": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.667,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w1p3",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w1p4",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "leaf",
+                "id": "w1p5",
+                "title": "branch",
+                "role": "editor",
+                "content": [
+                  "~"
+                ]
+              }
+            }
+          },
+          "activePaneId": "w1p0"
+        },
+        {
+          "name": "plum",
+          "layout": {
+            "type": "split",
+            "arrange": "lr",
+            "ratio": 0.6,
+            "a": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.667,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w2p0",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w2p1",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "leaf",
+                "id": "w2p2",
+                "title": "branch",
+                "role": "editor",
+                "content": [
+                  "~"
+                ]
+              }
+            },
+            "b": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.5,
+              "a": {
+                "type": "leaf",
+                "id": "w2p3",
+                "title": "branch",
+                "role": "editor",
+                "content": [
+                  "~"
+                ]
+              },
+              "b": {
+                "type": "leaf",
+                "id": "w2p4",
+                "title": "branch",
+                "role": "editor",
+                "content": [
+                  "~"
+                ]
+              }
+            }
+          },
+          "activePaneId": "w2p0"
+        },
+        {
+          "name": "elm",
+          "layout": {
+            "type": "split",
+            "arrange": "lr",
+            "ratio": 0.5,
+            "a": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.667,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w3p0",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w3p1",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "leaf",
+                "id": "w3p2",
+                "title": "branch",
+                "role": "editor",
+                "content": [
+                  "~"
+                ]
+              }
+            },
+            "b": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.667,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w3p3",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w3p4",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "leaf",
+                "id": "w3p5",
+                "title": "branch",
+                "role": "editor",
+                "content": [
+                  "~"
+                ]
+              }
+            }
+          },
+          "activePaneId": "w3p0"
+        },
+        {
+          "name": "ash",
+          "layout": {
+            "type": "split",
+            "arrange": "lr",
+            "ratio": 0.6,
+            "a": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.667,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w4p0",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w4p1",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "leaf",
+                "id": "w4p2",
+                "title": "branch",
+                "role": "editor",
+                "content": [
+                  "~"
+                ]
+              }
+            },
+            "b": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.5,
+              "a": {
+                "type": "leaf",
+                "id": "w4p3",
+                "title": "branch",
+                "role": "editor",
+                "content": [
+                  "~"
+                ]
+              },
+              "b": {
+                "type": "leaf",
+                "id": "w4p4",
+                "title": "branch",
+                "role": "editor",
+                "content": [
+                  "~"
+                ]
+              }
+            }
+          },
+          "activePaneId": "w4p0"
+        },
+        {
+          "name": "yew",
+          "layout": {
+            "type": "split",
+            "arrange": "lr",
+            "ratio": 0.5,
+            "a": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.667,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w5p0",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w5p1",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "leaf",
+                "id": "w5p2",
+                "title": "branch",
+                "role": "editor",
+                "content": [
+                  "~"
+                ]
+              }
+            },
+            "b": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.667,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w5p3",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w5p4",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "leaf",
+                "id": "w5p5",
+                "title": "branch",
+                "role": "editor",
+                "content": [
+                  "~"
+                ]
+              }
+            }
+          },
+          "activePaneId": "w5p0"
+        }
+      ],
+      "systems": {
+        "timer": 240,
+        "orchard": {
+          "fruits": [
+            {
+              "paneId": "w1p4",
+              "kind": "apple"
+            },
+            {
+              "paneId": "w5p2",
+              "kind": "pear"
+            },
+            {
+              "paneId": "w1p5",
+              "kind": "banana"
+            },
+            {
+              "paneId": "w5p4",
+              "kind": "apple"
+            },
+            {
+              "paneId": "w4p0",
+              "kind": "pear"
+            },
+            {
+              "paneId": "w5p5",
+              "kind": "banana"
+            },
+            {
+              "paneId": "w0p2",
+              "kind": "apple"
+            },
+            {
+              "paneId": "w2p4",
+              "kind": "pear"
+            }
+          ],
+          "insects": [
+            {
+              "paneId": "w0p3",
+              "kind": "bee"
+            },
+            {
+              "paneId": "w1p1",
+              "kind": "cockroach"
+            },
+            {
+              "paneId": "w5p1",
+              "kind": "fly"
+            },
+            {
+              "paneId": "w1p3",
+              "kind": "bee"
+            },
+            {
+              "paneId": "w1p2",
+              "kind": "cockroach"
+            }
+          ],
+          "maxInsects": 8
+        }
+      },
+      "objective": {
+        "type": "harvest-all",
+        "prune": true
+      },
+      "promptMode": "fade-on-success",
+      "masteryMinCleanUses": 2
+    },
+    {
+      "id": "6-3",
+      "world": "pests",
+      "title": "The Joker Arrives",
+      "intro": "The Joker 🃏 hops between panes seeding insects — and he dodges Ctrl-b x. Empty a window, wait for him to hop in, then spring the trap with Ctrl-b &.",
+      "enabledCommands": [
+        "select-pane",
+        "zoom",
+        "kill-pane",
+        "next-window",
+        "prev-window",
+        "kill-window",
+        "select-window"
+      ],
+      "initialWindows": [
+        {
+          "name": "oak",
+          "layout": {
+            "type": "split",
+            "arrange": "lr",
+            "ratio": 0.5,
+            "a": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.667,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w0p0",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w0p1",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "leaf",
+                "id": "w0p2",
+                "title": "branch",
+                "role": "editor",
+                "content": [
+                  "~"
+                ]
+              }
+            },
+            "b": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.667,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w0p3",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w0p4",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "leaf",
+                "id": "w0p5",
+                "title": "branch",
+                "role": "editor",
+                "content": [
+                  "~"
+                ]
+              }
+            }
+          },
+          "activePaneId": "w0p0"
+        },
+        {
+          "name": "fig",
+          "layout": {
+            "type": "split",
+            "arrange": "lr",
+            "ratio": 0.571,
+            "a": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.5,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w1p0",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w1p1",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w1p2",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w1p3",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              }
+            },
+            "b": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.667,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w1p4",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w1p5",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "leaf",
+                "id": "w1p6",
+                "title": "branch",
+                "role": "editor",
+                "content": [
+                  "~"
+                ]
+              }
+            }
+          },
+          "activePaneId": "w1p0"
+        },
+        {
+          "name": "plum",
+          "layout": {
+            "type": "split",
+            "arrange": "lr",
+            "ratio": 0.5,
+            "a": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.667,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w2p0",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w2p1",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "leaf",
+                "id": "w2p2",
+                "title": "branch",
+                "role": "editor",
+                "content": [
+                  "~"
+                ]
+              }
+            },
+            "b": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.667,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w2p3",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w2p4",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "leaf",
+                "id": "w2p5",
+                "title": "branch",
+                "role": "editor",
+                "content": [
+                  "~"
+                ]
+              }
+            }
+          },
+          "activePaneId": "w2p0"
+        },
+        {
+          "name": "elm",
+          "layout": {
+            "type": "split",
+            "arrange": "lr",
+            "ratio": 0.571,
+            "a": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.5,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w3p0",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w3p1",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w3p2",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w3p3",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              }
+            },
+            "b": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.667,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w3p4",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w3p5",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "leaf",
+                "id": "w3p6",
+                "title": "branch",
+                "role": "editor",
+                "content": [
+                  "~"
+                ]
+              }
+            }
+          },
+          "activePaneId": "w3p0"
+        },
+        {
+          "name": "ash",
+          "layout": {
+            "type": "split",
+            "arrange": "lr",
+            "ratio": 0.5,
+            "a": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.667,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w4p0",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w4p1",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "leaf",
+                "id": "w4p2",
+                "title": "branch",
+                "role": "editor",
+                "content": [
+                  "~"
+                ]
+              }
+            },
+            "b": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.667,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w4p3",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w4p4",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "leaf",
+                "id": "w4p5",
+                "title": "branch",
+                "role": "editor",
+                "content": [
+                  "~"
+                ]
+              }
+            }
+          },
+          "activePaneId": "w4p0"
+        },
+        {
+          "name": "yew",
+          "layout": {
+            "type": "split",
+            "arrange": "lr",
+            "ratio": 0.571,
+            "a": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.5,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w5p0",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w5p1",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w5p2",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w5p3",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              }
+            },
+            "b": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.667,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w5p4",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w5p5",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "leaf",
+                "id": "w5p6",
+                "title": "branch",
+                "role": "editor",
+                "content": [
+                  "~"
+                ]
+              }
+            }
+          },
+          "activePaneId": "w5p0"
+        },
+        {
+          "name": "pine",
+          "layout": {
+            "type": "split",
+            "arrange": "lr",
+            "ratio": 0.5,
+            "a": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.667,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w6p0",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w6p1",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "leaf",
+                "id": "w6p2",
+                "title": "branch",
+                "role": "editor",
+                "content": [
+                  "~"
+                ]
+              }
+            },
+            "b": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.667,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w6p3",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w6p4",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "leaf",
+                "id": "w6p5",
+                "title": "branch",
+                "role": "editor",
+                "content": [
+                  "~"
+                ]
+              }
+            }
+          },
+          "activePaneId": "w6p0"
+        }
+      ],
+      "systems": {
+        "timer": 300,
+        "orchard": {
+          "fruits": [
+            {
+              "paneId": "w1p6",
+              "kind": "apple"
+            },
+            {
+              "paneId": "w6p5",
+              "kind": "pear"
+            },
+            {
+              "paneId": "w6p3",
+              "kind": "banana"
+            },
+            {
+              "paneId": "w6p4",
+              "kind": "apple"
+            },
+            {
+              "paneId": "w2p3",
+              "kind": "pear"
+            },
+            {
+              "paneId": "w4p5",
+              "kind": "banana"
+            },
+            {
+              "paneId": "w3p2",
+              "kind": "apple"
+            },
+            {
+              "paneId": "w2p2",
+              "kind": "pear"
+            },
+            {
+              "paneId": "w3p6",
+              "kind": "banana"
+            },
+            {
+              "paneId": "w1p2",
+              "kind": "apple"
+            }
+          ],
+          "insects": [
+            {
+              "paneId": "w2p4",
+              "kind": "bee"
+            },
+            {
+              "paneId": "w5p6",
+              "kind": "cockroach"
+            },
+            {
+              "paneId": "w0p5",
+              "kind": "fly"
+            },
+            {
+              "paneId": "w5p4",
+              "kind": "bee"
+            },
+            {
+              "paneId": "w2p5",
+              "kind": "cockroach"
+            }
+          ],
+          "maxInsects": 10,
+          "joker": {
+            "startPaneId": "w5p5",
+            "jumpEveryMs": 10000,
+            "seedsEveryMs": 14000
+          }
+        }
+      },
+      "objective": {
+        "type": "harvest-all",
+        "prune": true
+      },
+      "promptMode": "fade-on-success",
+      "masteryMinCleanUses": 3
+    },
+    {
+      "id": "6-4",
+      "world": "pests",
+      "title": "Orchard Under Siege",
+      "intro": "The orchard is crawling. Jump straight to a window with Ctrl-b <number>, triage fruit from bug, and trap the Joker before the insects overrun you.",
+      "enabledCommands": [
+        "select-pane",
+        "zoom",
+        "kill-pane",
+        "next-window",
+        "prev-window",
+        "kill-window",
+        "select-window"
+      ],
+      "initialWindows": [
+        {
+          "name": "oak",
+          "layout": {
+            "type": "split",
+            "arrange": "lr",
+            "ratio": 0.5,
+            "a": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.5,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w0p0",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w0p1",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w0p2",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w0p3",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              }
+            },
+            "b": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.5,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w0p4",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w0p5",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w0p6",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w0p7",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              }
+            }
+          },
+          "activePaneId": "w0p0"
+        },
+        {
+          "name": "fig",
+          "layout": {
+            "type": "split",
+            "arrange": "lr",
+            "ratio": 0.5,
+            "a": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.5,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w1p0",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w1p1",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w1p2",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w1p3",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              }
+            },
+            "b": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.5,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w1p4",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w1p5",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w1p6",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w1p7",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              }
+            }
+          },
+          "activePaneId": "w1p0"
+        },
+        {
+          "name": "plum",
+          "layout": {
+            "type": "split",
+            "arrange": "lr",
+            "ratio": 0.5,
+            "a": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.5,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w2p0",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w2p1",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w2p2",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w2p3",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              }
+            },
+            "b": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.5,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w2p4",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w2p5",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w2p6",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w2p7",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              }
+            }
+          },
+          "activePaneId": "w2p0"
+        },
+        {
+          "name": "elm",
+          "layout": {
+            "type": "split",
+            "arrange": "lr",
+            "ratio": 0.5,
+            "a": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.5,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w3p0",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w3p1",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w3p2",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w3p3",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              }
+            },
+            "b": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.5,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w3p4",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w3p5",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w3p6",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w3p7",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              }
+            }
+          },
+          "activePaneId": "w3p0"
+        },
+        {
+          "name": "ash",
+          "layout": {
+            "type": "split",
+            "arrange": "lr",
+            "ratio": 0.5,
+            "a": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.5,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w4p0",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w4p1",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w4p2",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w4p3",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              }
+            },
+            "b": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.5,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w4p4",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w4p5",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w4p6",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w4p7",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              }
+            }
+          },
+          "activePaneId": "w4p0"
+        },
+        {
+          "name": "yew",
+          "layout": {
+            "type": "split",
+            "arrange": "lr",
+            "ratio": 0.5,
+            "a": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.5,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w5p0",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w5p1",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w5p2",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w5p3",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              }
+            },
+            "b": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.5,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w5p4",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w5p5",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w5p6",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w5p7",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              }
+            }
+          },
+          "activePaneId": "w5p0"
+        },
+        {
+          "name": "pine",
+          "layout": {
+            "type": "split",
+            "arrange": "lr",
+            "ratio": 0.5,
+            "a": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.5,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w6p0",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w6p1",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w6p2",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w6p3",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              }
+            },
+            "b": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.5,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w6p4",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w6p5",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w6p6",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w6p7",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              }
+            }
+          },
+          "activePaneId": "w6p0"
+        },
+        {
+          "name": "birch",
+          "layout": {
+            "type": "split",
+            "arrange": "lr",
+            "ratio": 0.5,
+            "a": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.5,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w7p0",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w7p1",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w7p2",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w7p3",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              }
+            },
+            "b": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.5,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w7p4",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w7p5",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w7p6",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w7p7",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              }
+            }
+          },
+          "activePaneId": "w7p0"
+        }
+      ],
+      "systems": {
+        "timer": 330,
+        "orchard": {
+          "fruits": [
+            {
+              "paneId": "w2p1",
+              "kind": "apple"
+            },
+            {
+              "paneId": "w0p6",
+              "kind": "pear"
+            },
+            {
+              "paneId": "w5p2",
+              "kind": "banana"
+            },
+            {
+              "paneId": "w0p3",
+              "kind": "apple"
+            },
+            {
+              "paneId": "w0p4",
+              "kind": "pear"
+            },
+            {
+              "paneId": "w4p0",
+              "kind": "banana"
+            },
+            {
+              "paneId": "w7p4",
+              "kind": "apple"
+            },
+            {
+              "paneId": "w2p4",
+              "kind": "pear"
+            },
+            {
+              "paneId": "w0p7",
+              "kind": "banana"
+            },
+            {
+              "paneId": "w2p3",
+              "kind": "apple"
+            },
+            {
+              "paneId": "w6p6",
+              "kind": "pear"
+            },
+            {
+              "paneId": "w4p6",
+              "kind": "banana"
+            }
+          ],
+          "insects": [
+            {
+              "paneId": "w1p3",
+              "kind": "bee"
+            },
+            {
+              "paneId": "w6p4",
+              "kind": "cockroach"
+            },
+            {
+              "paneId": "w5p1",
+              "kind": "fly"
+            },
+            {
+              "paneId": "w3p1",
+              "kind": "bee"
+            },
+            {
+              "paneId": "w4p2",
+              "kind": "cockroach"
+            },
+            {
+              "paneId": "w2p6",
+              "kind": "fly"
+            },
+            {
+              "paneId": "w4p3",
+              "kind": "bee"
+            },
+            {
+              "paneId": "w3p4",
+              "kind": "cockroach"
+            }
+          ],
+          "maxInsects": 14,
+          "joker": {
+            "startPaneId": "w6p2",
+            "jumpEveryMs": 7000,
+            "seedsEveryMs": 10000
+          }
+        }
+      },
+      "objective": {
+        "type": "harvest-all",
+        "prune": true
+      },
+      "promptMode": "fade-on-success",
+      "masteryMinCleanUses": 3
+    },
+    {
+      "id": "6-5",
+      "world": "pests",
+      "title": "The Last Orchard",
+      "intro": "Ten windows, one Joker, a tight clock. Harvest everything, exterminate everything, and prune it all down to a single empty branch.",
+      "enabledCommands": [
+        "select-pane",
+        "zoom",
+        "kill-pane",
+        "next-window",
+        "prev-window",
+        "kill-window",
+        "select-window"
+      ],
+      "initialWindows": [
+        {
+          "name": "oak",
+          "layout": {
+            "type": "split",
+            "arrange": "lr",
+            "ratio": 0.5,
+            "a": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.6,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.667,
+                "a": {
+                  "type": "split",
+                  "arrange": "tb",
+                  "ratio": 0.5,
+                  "a": {
+                    "type": "leaf",
+                    "id": "w0p0",
+                    "title": "branch",
+                    "role": "editor",
+                    "content": [
+                      "~"
+                    ]
+                  },
+                  "b": {
+                    "type": "leaf",
+                    "id": "w0p1",
+                    "title": "branch",
+                    "role": "editor",
+                    "content": [
+                      "~"
+                    ]
+                  }
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w0p2",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w0p3",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w0p4",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              }
+            },
+            "b": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.6,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.667,
+                "a": {
+                  "type": "split",
+                  "arrange": "tb",
+                  "ratio": 0.5,
+                  "a": {
+                    "type": "leaf",
+                    "id": "w0p5",
+                    "title": "branch",
+                    "role": "editor",
+                    "content": [
+                      "~"
+                    ]
+                  },
+                  "b": {
+                    "type": "leaf",
+                    "id": "w0p6",
+                    "title": "branch",
+                    "role": "editor",
+                    "content": [
+                      "~"
+                    ]
+                  }
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w0p7",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w0p8",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w0p9",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              }
+            }
+          },
+          "activePaneId": "w0p0"
+        },
+        {
+          "name": "fig",
+          "layout": {
+            "type": "split",
+            "arrange": "lr",
+            "ratio": 0.5,
+            "a": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.6,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.667,
+                "a": {
+                  "type": "split",
+                  "arrange": "tb",
+                  "ratio": 0.5,
+                  "a": {
+                    "type": "leaf",
+                    "id": "w1p0",
+                    "title": "branch",
+                    "role": "editor",
+                    "content": [
+                      "~"
+                    ]
+                  },
+                  "b": {
+                    "type": "leaf",
+                    "id": "w1p1",
+                    "title": "branch",
+                    "role": "editor",
+                    "content": [
+                      "~"
+                    ]
+                  }
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w1p2",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w1p3",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w1p4",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              }
+            },
+            "b": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.6,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.667,
+                "a": {
+                  "type": "split",
+                  "arrange": "tb",
+                  "ratio": 0.5,
+                  "a": {
+                    "type": "leaf",
+                    "id": "w1p5",
+                    "title": "branch",
+                    "role": "editor",
+                    "content": [
+                      "~"
+                    ]
+                  },
+                  "b": {
+                    "type": "leaf",
+                    "id": "w1p6",
+                    "title": "branch",
+                    "role": "editor",
+                    "content": [
+                      "~"
+                    ]
+                  }
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w1p7",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w1p8",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w1p9",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              }
+            }
+          },
+          "activePaneId": "w1p0"
+        },
+        {
+          "name": "plum",
+          "layout": {
+            "type": "split",
+            "arrange": "lr",
+            "ratio": 0.5,
+            "a": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.6,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.667,
+                "a": {
+                  "type": "split",
+                  "arrange": "tb",
+                  "ratio": 0.5,
+                  "a": {
+                    "type": "leaf",
+                    "id": "w2p0",
+                    "title": "branch",
+                    "role": "editor",
+                    "content": [
+                      "~"
+                    ]
+                  },
+                  "b": {
+                    "type": "leaf",
+                    "id": "w2p1",
+                    "title": "branch",
+                    "role": "editor",
+                    "content": [
+                      "~"
+                    ]
+                  }
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w2p2",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w2p3",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w2p4",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              }
+            },
+            "b": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.6,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.667,
+                "a": {
+                  "type": "split",
+                  "arrange": "tb",
+                  "ratio": 0.5,
+                  "a": {
+                    "type": "leaf",
+                    "id": "w2p5",
+                    "title": "branch",
+                    "role": "editor",
+                    "content": [
+                      "~"
+                    ]
+                  },
+                  "b": {
+                    "type": "leaf",
+                    "id": "w2p6",
+                    "title": "branch",
+                    "role": "editor",
+                    "content": [
+                      "~"
+                    ]
+                  }
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w2p7",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w2p8",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w2p9",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              }
+            }
+          },
+          "activePaneId": "w2p0"
+        },
+        {
+          "name": "elm",
+          "layout": {
+            "type": "split",
+            "arrange": "lr",
+            "ratio": 0.5,
+            "a": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.6,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.667,
+                "a": {
+                  "type": "split",
+                  "arrange": "tb",
+                  "ratio": 0.5,
+                  "a": {
+                    "type": "leaf",
+                    "id": "w3p0",
+                    "title": "branch",
+                    "role": "editor",
+                    "content": [
+                      "~"
+                    ]
+                  },
+                  "b": {
+                    "type": "leaf",
+                    "id": "w3p1",
+                    "title": "branch",
+                    "role": "editor",
+                    "content": [
+                      "~"
+                    ]
+                  }
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w3p2",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w3p3",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w3p4",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              }
+            },
+            "b": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.6,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.667,
+                "a": {
+                  "type": "split",
+                  "arrange": "tb",
+                  "ratio": 0.5,
+                  "a": {
+                    "type": "leaf",
+                    "id": "w3p5",
+                    "title": "branch",
+                    "role": "editor",
+                    "content": [
+                      "~"
+                    ]
+                  },
+                  "b": {
+                    "type": "leaf",
+                    "id": "w3p6",
+                    "title": "branch",
+                    "role": "editor",
+                    "content": [
+                      "~"
+                    ]
+                  }
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w3p7",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w3p8",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w3p9",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              }
+            }
+          },
+          "activePaneId": "w3p0"
+        },
+        {
+          "name": "ash",
+          "layout": {
+            "type": "split",
+            "arrange": "lr",
+            "ratio": 0.5,
+            "a": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.6,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.667,
+                "a": {
+                  "type": "split",
+                  "arrange": "tb",
+                  "ratio": 0.5,
+                  "a": {
+                    "type": "leaf",
+                    "id": "w4p0",
+                    "title": "branch",
+                    "role": "editor",
+                    "content": [
+                      "~"
+                    ]
+                  },
+                  "b": {
+                    "type": "leaf",
+                    "id": "w4p1",
+                    "title": "branch",
+                    "role": "editor",
+                    "content": [
+                      "~"
+                    ]
+                  }
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w4p2",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w4p3",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w4p4",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              }
+            },
+            "b": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.6,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.667,
+                "a": {
+                  "type": "split",
+                  "arrange": "tb",
+                  "ratio": 0.5,
+                  "a": {
+                    "type": "leaf",
+                    "id": "w4p5",
+                    "title": "branch",
+                    "role": "editor",
+                    "content": [
+                      "~"
+                    ]
+                  },
+                  "b": {
+                    "type": "leaf",
+                    "id": "w4p6",
+                    "title": "branch",
+                    "role": "editor",
+                    "content": [
+                      "~"
+                    ]
+                  }
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w4p7",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w4p8",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w4p9",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              }
+            }
+          },
+          "activePaneId": "w4p0"
+        },
+        {
+          "name": "yew",
+          "layout": {
+            "type": "split",
+            "arrange": "lr",
+            "ratio": 0.5,
+            "a": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.6,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.667,
+                "a": {
+                  "type": "split",
+                  "arrange": "tb",
+                  "ratio": 0.5,
+                  "a": {
+                    "type": "leaf",
+                    "id": "w5p0",
+                    "title": "branch",
+                    "role": "editor",
+                    "content": [
+                      "~"
+                    ]
+                  },
+                  "b": {
+                    "type": "leaf",
+                    "id": "w5p1",
+                    "title": "branch",
+                    "role": "editor",
+                    "content": [
+                      "~"
+                    ]
+                  }
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w5p2",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w5p3",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w5p4",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              }
+            },
+            "b": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.6,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.667,
+                "a": {
+                  "type": "split",
+                  "arrange": "tb",
+                  "ratio": 0.5,
+                  "a": {
+                    "type": "leaf",
+                    "id": "w5p5",
+                    "title": "branch",
+                    "role": "editor",
+                    "content": [
+                      "~"
+                    ]
+                  },
+                  "b": {
+                    "type": "leaf",
+                    "id": "w5p6",
+                    "title": "branch",
+                    "role": "editor",
+                    "content": [
+                      "~"
+                    ]
+                  }
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w5p7",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w5p8",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w5p9",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              }
+            }
+          },
+          "activePaneId": "w5p0"
+        },
+        {
+          "name": "pine",
+          "layout": {
+            "type": "split",
+            "arrange": "lr",
+            "ratio": 0.5,
+            "a": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.6,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.667,
+                "a": {
+                  "type": "split",
+                  "arrange": "tb",
+                  "ratio": 0.5,
+                  "a": {
+                    "type": "leaf",
+                    "id": "w6p0",
+                    "title": "branch",
+                    "role": "editor",
+                    "content": [
+                      "~"
+                    ]
+                  },
+                  "b": {
+                    "type": "leaf",
+                    "id": "w6p1",
+                    "title": "branch",
+                    "role": "editor",
+                    "content": [
+                      "~"
+                    ]
+                  }
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w6p2",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w6p3",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w6p4",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              }
+            },
+            "b": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.6,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.667,
+                "a": {
+                  "type": "split",
+                  "arrange": "tb",
+                  "ratio": 0.5,
+                  "a": {
+                    "type": "leaf",
+                    "id": "w6p5",
+                    "title": "branch",
+                    "role": "editor",
+                    "content": [
+                      "~"
+                    ]
+                  },
+                  "b": {
+                    "type": "leaf",
+                    "id": "w6p6",
+                    "title": "branch",
+                    "role": "editor",
+                    "content": [
+                      "~"
+                    ]
+                  }
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w6p7",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w6p8",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w6p9",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              }
+            }
+          },
+          "activePaneId": "w6p0"
+        },
+        {
+          "name": "birch",
+          "layout": {
+            "type": "split",
+            "arrange": "lr",
+            "ratio": 0.5,
+            "a": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.6,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.667,
+                "a": {
+                  "type": "split",
+                  "arrange": "tb",
+                  "ratio": 0.5,
+                  "a": {
+                    "type": "leaf",
+                    "id": "w7p0",
+                    "title": "branch",
+                    "role": "editor",
+                    "content": [
+                      "~"
+                    ]
+                  },
+                  "b": {
+                    "type": "leaf",
+                    "id": "w7p1",
+                    "title": "branch",
+                    "role": "editor",
+                    "content": [
+                      "~"
+                    ]
+                  }
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w7p2",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w7p3",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w7p4",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              }
+            },
+            "b": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.6,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.667,
+                "a": {
+                  "type": "split",
+                  "arrange": "tb",
+                  "ratio": 0.5,
+                  "a": {
+                    "type": "leaf",
+                    "id": "w7p5",
+                    "title": "branch",
+                    "role": "editor",
+                    "content": [
+                      "~"
+                    ]
+                  },
+                  "b": {
+                    "type": "leaf",
+                    "id": "w7p6",
+                    "title": "branch",
+                    "role": "editor",
+                    "content": [
+                      "~"
+                    ]
+                  }
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w7p7",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w7p8",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w7p9",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              }
+            }
+          },
+          "activePaneId": "w7p0"
+        },
+        {
+          "name": "cedar",
+          "layout": {
+            "type": "split",
+            "arrange": "lr",
+            "ratio": 0.5,
+            "a": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.6,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.667,
+                "a": {
+                  "type": "split",
+                  "arrange": "tb",
+                  "ratio": 0.5,
+                  "a": {
+                    "type": "leaf",
+                    "id": "w8p0",
+                    "title": "branch",
+                    "role": "editor",
+                    "content": [
+                      "~"
+                    ]
+                  },
+                  "b": {
+                    "type": "leaf",
+                    "id": "w8p1",
+                    "title": "branch",
+                    "role": "editor",
+                    "content": [
+                      "~"
+                    ]
+                  }
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w8p2",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w8p3",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w8p4",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              }
+            },
+            "b": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.6,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.667,
+                "a": {
+                  "type": "split",
+                  "arrange": "tb",
+                  "ratio": 0.5,
+                  "a": {
+                    "type": "leaf",
+                    "id": "w8p5",
+                    "title": "branch",
+                    "role": "editor",
+                    "content": [
+                      "~"
+                    ]
+                  },
+                  "b": {
+                    "type": "leaf",
+                    "id": "w8p6",
+                    "title": "branch",
+                    "role": "editor",
+                    "content": [
+                      "~"
+                    ]
+                  }
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w8p7",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w8p8",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w8p9",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              }
+            }
+          },
+          "activePaneId": "w8p0"
+        },
+        {
+          "name": "maple",
+          "layout": {
+            "type": "split",
+            "arrange": "lr",
+            "ratio": 0.5,
+            "a": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.6,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.667,
+                "a": {
+                  "type": "split",
+                  "arrange": "tb",
+                  "ratio": 0.5,
+                  "a": {
+                    "type": "leaf",
+                    "id": "w9p0",
+                    "title": "branch",
+                    "role": "editor",
+                    "content": [
+                      "~"
+                    ]
+                  },
+                  "b": {
+                    "type": "leaf",
+                    "id": "w9p1",
+                    "title": "branch",
+                    "role": "editor",
+                    "content": [
+                      "~"
+                    ]
+                  }
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w9p2",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w9p3",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w9p4",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              }
+            },
+            "b": {
+              "type": "split",
+              "arrange": "tb",
+              "ratio": 0.6,
+              "a": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.667,
+                "a": {
+                  "type": "split",
+                  "arrange": "tb",
+                  "ratio": 0.5,
+                  "a": {
+                    "type": "leaf",
+                    "id": "w9p5",
+                    "title": "branch",
+                    "role": "editor",
+                    "content": [
+                      "~"
+                    ]
+                  },
+                  "b": {
+                    "type": "leaf",
+                    "id": "w9p6",
+                    "title": "branch",
+                    "role": "editor",
+                    "content": [
+                      "~"
+                    ]
+                  }
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w9p7",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              },
+              "b": {
+                "type": "split",
+                "arrange": "lr",
+                "ratio": 0.5,
+                "a": {
+                  "type": "leaf",
+                  "id": "w9p8",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                },
+                "b": {
+                  "type": "leaf",
+                  "id": "w9p9",
+                  "title": "branch",
+                  "role": "editor",
+                  "content": [
+                    "~"
+                  ]
+                }
+              }
+            }
+          },
+          "activePaneId": "w9p0"
+        }
+      ],
+      "systems": {
+        "timer": 360,
+        "orchard": {
+          "fruits": [
+            {
+              "paneId": "w2p6",
+              "kind": "apple"
+            },
+            {
+              "paneId": "w1p8",
+              "kind": "pear"
+            },
+            {
+              "paneId": "w3p4",
+              "kind": "banana"
+            },
+            {
+              "paneId": "w0p8",
+              "kind": "apple"
+            },
+            {
+              "paneId": "w7p1",
+              "kind": "pear"
+            },
+            {
+              "paneId": "w2p3",
+              "kind": "banana"
+            },
+            {
+              "paneId": "w3p9",
+              "kind": "apple"
+            },
+            {
+              "paneId": "w2p0",
+              "kind": "pear"
+            },
+            {
+              "paneId": "w6p0",
+              "kind": "banana"
+            },
+            {
+              "paneId": "w3p5",
+              "kind": "apple"
+            },
+            {
+              "paneId": "w3p1",
+              "kind": "pear"
+            },
+            {
+              "paneId": "w2p8",
+              "kind": "banana"
+            },
+            {
+              "paneId": "w1p1",
+              "kind": "apple"
+            },
+            {
+              "paneId": "w7p8",
+              "kind": "pear"
+            },
+            {
+              "paneId": "w8p7",
+              "kind": "banana"
+            }
+          ],
+          "insects": [
+            {
+              "paneId": "w8p3",
+              "kind": "bee"
+            },
+            {
+              "paneId": "w6p8",
+              "kind": "cockroach"
+            },
+            {
+              "paneId": "w3p3",
+              "kind": "fly"
+            },
+            {
+              "paneId": "w8p1",
+              "kind": "bee"
+            },
+            {
+              "paneId": "w3p0",
+              "kind": "cockroach"
+            },
+            {
+              "paneId": "w4p9",
+              "kind": "fly"
+            },
+            {
+              "paneId": "w1p2",
+              "kind": "bee"
+            },
+            {
+              "paneId": "w9p7",
+              "kind": "cockroach"
+            },
+            {
+              "paneId": "w9p2",
+              "kind": "fly"
+            },
+            {
+              "paneId": "w6p5",
+              "kind": "bee"
+            }
+          ],
+          "maxInsects": 16,
+          "joker": {
+            "startPaneId": "w9p8",
+            "jumpEveryMs": 5000,
+            "seedsEveryMs": 7000
+          }
+        }
+      },
+      "objective": {
+        "type": "harvest-all",
+        "prune": true
+      },
+      "promptMode": "fade-on-success",
+      "masteryMinCleanUses": 3
+    }
+  ]
+}

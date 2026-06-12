@@ -48,8 +48,12 @@ export function applyCommand(session: SessionState, cmd: Command, ctx: ApplyCtx)
       return { session: withWindow(session, toggleZoom(win)), ok: true };
     case 'kill-pane': {
       const next = killPane(win, win.activePaneId);
-      if (next === win) return { session, ok: false, error: 'cannot kill the last pane' };
-      return { session: withWindow(session, next), ok: true };
+      if (next !== win) return { session: withWindow(session, next), ok: true };
+      // Killing a window's only pane kills the window itself — real tmux
+      // behavior — unless it is also the session's last window.
+      const collapsed = killWindow(session);
+      if (collapsed === session) return { session, ok: false, error: 'cannot kill the last pane' };
+      return { session: collapsed, ok: true };
     }
     case 'yank': {
       const pane = findLeaf(win.root, win.activePaneId);

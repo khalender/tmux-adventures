@@ -33,6 +33,9 @@ function objectiveText(o: Objective): string {
     case 'reach-exit': return 'Reach the exit — never touch a wall';
     case 'flappy-distance': return `Fly ${o.distance} m`;
     case 'clear-invaders': return 'Destroy every invader';
+    case 'harvest-all': return o.prune
+      ? 'Clear the orchard, then prune it to a single empty window'
+      : 'Harvest every fruit, exterminate every insect';
   }
 }
 
@@ -41,6 +44,7 @@ function pressures(level: LevelDef): string {
   if (level.systems.timer) out.push(`⏱ ${level.systems.timer}s`);
   if (level.systems.enemy) out.push('☠ hazard');
   if (level.systems.decay) out.push('⌧ decay');
+  if (level.systems.orchard) out.push(level.systems.orchard.joker ? '🃏 the Joker' : '🐝 infestation');
   return out.join(' · ');
 }
 

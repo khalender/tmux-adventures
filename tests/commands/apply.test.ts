@@ -60,6 +60,22 @@ describe('applyCommand', () => {
     expect(applyCommand(two, { type: 'next-window' }, ctx()).session.activeWindowId).toBe('w1'); // wraps from index 1
   });
 
+  it('zoom toggles the active pane in and out (real tmux semantics)', () => {
+    const split = applyCommand(session(), { type: 'split', arrange: 'lr' }, ctx()).session;
+    const zoomed = applyCommand(split, { type: 'zoom' }, ctx());
+    expect(zoomed.ok).toBe(true);
+    expect(activeWindow(zoomed.session).zoomedPaneId).toBe(activeWindow(zoomed.session).activePaneId);
+    const unzoomed = applyCommand(zoomed.session, { type: 'zoom' }, ctx());
+    expect(activeWindow(unzoomed.session).zoomedPaneId).toBeNull();
+  });
+
+  it('selecting another pane exits zoom, like real tmux', () => {
+    const split = applyCommand(session(), { type: 'split', arrange: 'lr' }, ctx()).session;
+    const zoomed = applyCommand(split, { type: 'zoom' }, ctx()).session;
+    const moved = applyCommand(zoomed, { type: 'select-pane' }, ctx());
+    expect(activeWindow(moved.session).zoomedPaneId).toBeNull();
+  });
+
   it('kill-window on the last window fails', () => {
     const r = applyCommand(session(), { type: 'kill-window' }, ctx());
     expect(r.ok).toBe(false);

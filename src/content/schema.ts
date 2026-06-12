@@ -50,16 +50,23 @@ export interface FlappySpec {
   goalDistance: number; // win once `distance` reaches this, units
 }
 
-// Pest infestation system (World 6). Pests live inside regular panes across the
-// session's windows; the player scouts with window/pane navigation and squashes
-// them with kill-pane (C-b x). The optional Joker drops a new pest into a random
-// clean pane on a cadence until his own pane is killed.
-export type PestKind = 'bee' | 'sprout' | 'apple';
+// Orchard infestation system (World 6). Fruits (good) and insects (bad) occupy
+// regular panes across the session's windows. Zoom a fruit pane (C-b z) to
+// harvest it; kill an insect pane (C-b x) to exterminate it — killing a fruit
+// pane destroys the fruit at minus its value. A window can only be pruned
+// (C-b &) once it holds no fruit and no insect. The mobile Joker hops between
+// panes seeding insects; he dodges kill-pane, and dies only when the empty
+// window he's standing in is pruned.
+export type FruitKind = 'apple' | 'pear' | 'banana';
+export type InsectKind = 'bee' | 'cockroach' | 'fly';
 
-export interface PestsSpec {
-  infested: { paneId: string; kind?: PestKind }[]; // panes infested at level start
-  joker?: { paneId: string; pollutesEveryMs: number }; // his pane; kill it to stop pollution
-  maxPests: number; // lose when this many panes are infested at once
+export interface OrchardSpec {
+  fruits: { paneId: string; kind: FruitKind }[];    // fruit panes at level start
+  insects: { paneId: string; kind?: InsectKind }[]; // insect panes at level start
+  // The Joker hops to a random pane every jumpEveryMs and seeds one insect into
+  // an empty pane of his current window every seedsEveryMs (none empty → none).
+  joker?: { startPaneId: string; jumpEveryMs: number; seedsEveryMs: number };
+  maxInsects: number; // lose when this many insects are alive at once
 }
 
 export interface LevelDef {
@@ -82,7 +89,7 @@ export interface LevelDef {
     timer?: number;              // seconds; omit for none
     enemy?: { startPaneId: string; cadenceMs: number };
     decay?: { paneIds: string[]; seconds: number };
-    pests?: PestsSpec;
+    orchard?: OrchardSpec;
   };
   objective: Objective;
   promptMode: 'always' | 'fade-on-success';

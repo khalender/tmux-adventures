@@ -12,9 +12,11 @@ import world2 from './content/worlds/world-02-windows.json';
 import world3 from './content/worlds/world-03-maze.json';
 import world4 from './content/worlds/world-04-flappy.json';
 import world5 from './content/worlds/world-05-invaders.json';
+import world6 from './content/worlds/world-06-pests.json';
 import { validateLevel } from './content/loader';
 import type { LevelDef, InvadersSpec } from './content/schema';
 import { windowIndex } from './model/windows';
+import { listLeaves } from './model/tree';
 import { createPixiApp } from './render/pixi/app';
 import { renderPlayfield } from './render/pixi/playfield';
 import { renderHud } from './render/pixi/hud';
@@ -35,7 +37,7 @@ import { showFocusGate, showIntro, showReport, showLevelSelect, showMainMenu, sh
 
 // World definitions in display order; the flat `levels` array follows the same
 // order, so a level's global index = its world's offset + its local position.
-const WORLD_DEFS = [world1, world2, world3, world4, world5] as { id: string; name: string; levels: { id: string; title: string }[] }[];
+const WORLD_DEFS = [world1, world2, world3, world4, world5, world6] as { id: string; name: string; levels: { id: string; title: string }[] }[];
 
 // Builds the per-world sections for the level picker. Every world is reachable;
 // within a world, a level unlocks only once the previous one has been cleared
@@ -68,7 +70,7 @@ const uiEl = document.getElementById('ui')!;
 const levels: LevelDef[] = [
   ...(world1 as any).levels, ...(world2 as any).levels,
   ...(world3 as any).levels, ...(world4 as any).levels,
-  ...(world5 as any).levels,
+  ...(world5 as any).levels, ...(world6 as any).levels,
 ].map(validateLevel);
 const store = new LocalScoreStore();
 
@@ -143,6 +145,7 @@ async function main(): Promise<void> {
       { n: 3, name: 'The Catacombs', tag: 'maze' },
       { n: 4, name: 'The Ghost Flap', tag: 'flappy' },
       { n: 5, name: 'The Invader Yards', tag: 'invaders' },
+      { n: 6, name: 'The Orchard', tag: 'pests' },
     ],
   };
   await showMainMenu(uiEl, summary);
@@ -176,6 +179,13 @@ function playLevel(
       let prefixArmed = false;
       let promptVisible = level.promptMode === 'always';
       const recentKeys: string[] = [];
+
+      // Orchard FX state (World 6) — timers the renderer reads each frame.
+      const isOrchard = !!level.systems.orchard;
+      let animMs = 0;                              // Joker bob clock
+      let mockMs = 0;                              // Joker dodge-taunt remaining
+      let toast: { msg: string; ms: number } | null = null;
+      const flashPanes = new Map<string, number>(); // paneId → seed-flash ms left
 
       // Animated horizontal slide when the active window changes (World 2).
       let transition: { sprite: Sprite; dir: number; t: number } | null = null;
@@ -227,8 +237,33 @@ function playLevel(
         const dt = now - last; last = now;
         rt.update(dt);
 
+        // Drain orchard events into transient FX timers, then advance them.
+        if (isOrchard) {
+          for (const ev of rt.drainOrchardEvents()) {
+            if (ev.type === 'prune-blocked') {
+              toast = { msg: ev.reason === 'last-window' ? 'the last branch holds the session — clear it, don\'t cut it!' : 'this branch isn\'t clear!', ms: 1800 };
+            } else if (ev.type === 'joker-dodged') {
+              mockMs = 700;
+              toast = { msg: '🃏 dodged — you can\'t x the Joker!', ms: 1400 };
+            } else if (ev.type === 'joker-killed') {
+              toast = { msg: '🃏 trapped — the Joker is down!', ms: 1800 };
+            } else if (ev.type === 'seeded') {
+              flashPanes.set(ev.paneId, 500);
+            }
+          }
+          animMs += dt;
+          mockMs = Math.max(0, mockMs - dt);
+          if (toast && (toast.ms -= dt) <= 0) toast = null;
+          for (const [id, ms] of flashPanes) (ms - dt <= 0) ? flashPanes.delete(id) : flashPanes.set(id, ms - dt);
+        }
+        const fruits = rt.fruitPanes, insects = rt.insectPanes;
+        const orchardView = isOrchard && fruits && insects
+          ? { fruits, insects, jokerPaneId: rt.jokerPaneId, animMs, mockMs, flashPanes }
+          : null;
+
         renderPlayfield(pixi.playfield, rect, {
           session: rt.session, heroPaneId: rt.heroPaneId, enemyPaneId: rt.enemyPaneId, decayPaneIds: rt.decayPaneIds,
+          orchard: orchardView,
           conceal: level.conceal,
         });
         renderHud(pixi.hud, rect.w, rect.h, {
@@ -237,8 +272,25 @@ function playLevel(
           promptText: promptVisible ? level.intro : null,
           recentKeys,
           windows: rt.session.windows.map((w, i) => ({ index: i, name: w.name, active: w.id === rt.session.activeWindowId })),
+          score: rt.score,
+          insects: rt.insectCount !== null ? { count: rt.insectCount, max: rt.maxInsects! } : null,
+          joker: rt.jokerAlive === null ? null : rt.jokerAlive ? 'alive' : 'dead',
+          alert: toast?.msg ?? null,
         });
-        renderMinimap(svg, rt.session);
+        renderMinimap(svg, rt.session, orchardView ? {
+          fruits: new Set(orchardView.fruits.keys()),
+          insects: new Set(orchardView.insects.keys()),
+          jokerPaneId: orchardView.jokerPaneId,
+          windows: rt.session.windows.map((w, i) => {
+            const ids = listLeaves(w.root).map((l) => l.id);
+            return {
+              index: i, active: w.id === rt.session.activeWindowId,
+              fruits: ids.filter((id) => orchardView.fruits.has(id)).length,
+              insects: ids.filter((id) => orchardView.insects.has(id)).length,
+              joker: orchardView.jokerPaneId !== null && ids.includes(orchardView.jokerPaneId),
+            };
+          }),
+        } : undefined);
 
         // Advance the window-slide animation, if any.
         if (transition) {
@@ -255,12 +307,17 @@ function playLevel(
         handle.detach();
         endTransition();
         cancelAnimationFrame(raf);
+        const stats = rt.orchardStats;
         const result = {
           levelId: level.id, won: rt.status === 'won', timeMs: rt.elapsedMsValue, bestCombo: rt.combo.best,
           accuracy: rt.combo.accuracy(), cleanUses: rt.cleanUses,
+          ...(stats ? { score: stats.score } : {}),
         };
         store.saveLevelResult(result);
-        showReport(uiEl, level, { won: rt.status === 'won', timeMs: result.timeMs, bestCombo: result.bestCombo, accuracy: result.accuracy })
+        const detail = stats
+          ? `Score ${stats.score}  ·  ${stats.harvested} harvested · ${stats.exterminated} exterminated${stats.destroyed ? ` · ${stats.destroyed} fruit destroyed` : ''}`
+          : undefined;
+        showReport(uiEl, level, { won: rt.status === 'won', timeMs: result.timeMs, bestCombo: result.bestCombo, accuracy: result.accuracy, detail })
           .then(() => resolve(rt.status === 'won' ? 'won' : 'lost'));
       });
 
