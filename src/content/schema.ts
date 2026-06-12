@@ -50,6 +50,18 @@ export interface FlappySpec {
   goalDistance: number; // win once `distance` reaches this, units
 }
 
+// Pest infestation system (World 6). Pests live inside regular panes across the
+// session's windows; the player scouts with window/pane navigation and squashes
+// them with kill-pane (C-b x). The optional Joker drops a new pest into a random
+// clean pane on a cadence until his own pane is killed.
+export type PestKind = 'bee' | 'sprout' | 'apple';
+
+export interface PestsSpec {
+  infested: { paneId: string; kind?: PestKind }[]; // panes infested at level start
+  joker?: { paneId: string; pollutesEveryMs: number }; // his pane; kill it to stop pollution
+  maxPests: number; // lose when this many panes are infested at once
+}
+
 export interface LevelDef {
   id: string;
   world: string;
@@ -70,6 +82,7 @@ export interface LevelDef {
     timer?: number;              // seconds; omit for none
     enemy?: { startPaneId: string; cadenceMs: number };
     decay?: { paneIds: string[]; seconds: number };
+    pests?: PestsSpec;
   };
   objective: Objective;
   promptMode: 'always' | 'fade-on-success';
