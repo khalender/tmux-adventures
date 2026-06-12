@@ -171,3 +171,23 @@ strip with a 1px bottom border:
 - Changes to other worlds' renderers (the persistent-scene pattern may be
   adopted there later, separately).
 - Gameplay tuning (speeds, cooldowns, scoring values).
+
+## Implementation deviations (review-approved, post-spec)
+
+- **HUD strip is bottom-anchored**, not a top bar: the global HUD overlay
+  (COMBO counter, capture badge, key log) owns the top rows, so the strip
+  moved to the bottom edge — also more tmux-like. The duplicated
+  score/remaining text was dropped from the global `objectiveText`.
+- **FX pools are bounded by reuse-oldest** (live glows ≤ 40, popups ≤ 16)
+  rather than fixed-size pre-allocation; `FxLayer.destroy()` disposes live and
+  pooled objects.
+- **Single shake decay constant** (τ = 130ms); per-event feel comes from
+  amplitude (3 vs 10), not separate decay rates.
+- **March mirror is set via `scale.x` sign**, not negative width (Pixi v8's
+  width setter preserves the current sign and would strobe). The **boss never
+  mirrors** (asymmetric art); bullet glow trails are vertical (not angled by
+  `vx`).
+- **Armory title** is plain `A R M O R Y` (no ⚙, no glow); previews pulse with
+  a gentle bob rather than an upward firing loop.
+- HUD hint hides below 420px width; in-flight fx finish at spawn coordinates
+  across a resize (sub-second, cosmetic).
