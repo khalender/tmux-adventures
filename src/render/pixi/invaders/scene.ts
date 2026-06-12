@@ -202,7 +202,10 @@ export class InvadersScene {
       // March pose: squash-and-stretch + horizontal mirror on alternating beats.
       const squash = phase === 1;
       rec.sp.height = h * (squash ? 0.88 : 1);
-      rec.sp.width = h * aspect * (squash ? 1.12 : 1) * (squash && inv.kind !== 'boss' ? -1 : 1);
+      rec.sp.width = h * aspect * (squash ? 1.12 : 1);
+      // Mirror on the squash beat. Pixi's width setter preserves the current
+      // scale sign, so the flip must be set explicitly on scale.x.
+      if (inv.kind !== 'boss') rec.sp.scale.x = Math.abs(rec.sp.scale.x) * (squash ? -1 : 1);
       rec.sp.x = this.px(inv.lane);
       rec.sp.y = this.py(this.rt.effRow(inv));
       rec.sp.tint = rec.flash > 0 ? 0xff6666 : 0xffffff;
