@@ -5,12 +5,16 @@ const popupStyle = new TextStyle({ fill: Theme.yellow, fontSize: 14, fontFamily:
 
 const POPUP_MS = 900;
 
+// Live-effect caps (spec: overflow reuses the oldest effect's display object).
+const MAX_GLOWS = 40;
+const MAX_POPUPS = 16;
+
 interface Popup { t: Text; age: number; x: number; y: number; rise: number }
 interface Glow { sp: Sprite; age: number; life: number; from: number; to: number; baseAlpha: number }
 
 // Transient effects: expanding glow rings, short flashes, floating score
-// popups, and screen shake. Display objects come from pools; nothing
-// allocates per frame in the steady state.
+// popups, and screen shake. Display objects come from bounded pools (overflow
+// recycles the oldest effect); steady-state allocation is negligible.
 export class FxLayer {
   readonly container = new Container();
   private popups: Popup[] = [];
@@ -25,6 +29,14 @@ export class FxLayer {
     this.glowTex = glowTex;
   }
 
+  private retireOldestGlowIfFull(): void {
+    if (this.glows.length < MAX_GLOWS) return;
+    const old = this.glows.shift()!;
+    old.sp.visible = false;
+    this.container.removeChild(old.sp);
+    this.glowPool.push(old.sp);
+  }
+
   private takeGlow(tint: number): Sprite {
     const sp = this.glowPool.pop() ?? new Sprite(this.glowTex);
     sp.anchor.set(0.5);
@@ -37,6 +49,7 @@ export class FxLayer {
 
   // Expanding ring (kill / ship death).
   ring(x: number, y: number, size: number, tint = 0xffaa55): void {
+    this.retireOldestGlowIfFull();
     const sp = this.takeGlow(tint);
     sp.x = x; sp.y = y;
     this.glows.push({ sp, age: 0, life: 600, from: size * 0.4, to: size * 1.8, baseAlpha: 0.9 });
@@ -44,13 +57,20 @@ export class FxLayer {
 
   // Short bright pop (muzzle flash, boss clink).
   flash(x: number, y: number, size: number, tint = 0xffffff, life = 90): void {
+    this.retireOldestGlowIfFull();
     const sp = this.takeGlow(tint);
     sp.x = x; sp.y = y;
-    this.glows.push({ sp, age: 0, life, from: size, to: size * 1.3, baseAlpha: 1 });
+    this.glows.push({ sp, age: 0, life: Math.max(1, life), from: size, to: size * 1.3, baseAlpha: 1 });
   }
 
   // Floating "+NNN" score popup, rising `rise` px while fading.
   popup(x: number, y: number, points: number, rise: number): void {
+    if (this.popups.length >= MAX_POPUPS) {
+      const old = this.popups.shift()!;
+      old.t.visible = false;
+      this.container.removeChild(old.t);
+      this.popupPool.push(old.t);
+    }
     const t = this.popupPool.pop() ?? new Text({ text: '', style: popupStyle });
     t.text = `+${points}`;
     t.anchor.set(0.5);
@@ -77,6 +97,18 @@ export class FxLayer {
   // True while anything is still animating (lets the level loop run them out).
   busy(): boolean {
     return this.popups.length > 0 || this.glows.length > 0 || this.shakeAmp >= 0.1;
+  }
+
+  // Dispose live + pooled display objects (pooled ones are detached, so a
+  // container destroy would miss them). Shared texture/style are left alone.
+  destroy(): void {
+    for (const g of this.glows) g.sp.destroy();
+    for (const p of this.popups) p.t.destroy();
+    for (const sp of this.glowPool) sp.destroy();
+    for (const t of this.popupPool) t.destroy();
+    this.glows = []; this.popups = [];
+    this.glowPool = []; this.popupPool = [];
+    this.container.destroy();
   }
 
   update(dtMs: number): void {
