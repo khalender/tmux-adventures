@@ -22,7 +22,7 @@ export class Starfield {
   }
 
   private build(): void {
-    this.container.removeChildren();
+    for (const c of this.container.removeChildren()) c.destroy();
     this.stars = [];
 
     const neb = (tint: number, alpha: number, w: number, h: number, x: number, y: number): void => {

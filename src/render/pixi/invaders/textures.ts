@@ -23,11 +23,15 @@ export function makeGlowTexture(renderer: Renderer, radius = 32): Texture {
   for (let i = steps; i >= 1; i--) {
     g.circle(radius, radius, (i / steps) * radius).fill({ color: 0xffffff, alpha: 0.1 + 0.04 * (steps - i) });
   }
-  return renderer.generateTexture(g);
+  const tex = renderer.generateTexture(g);
+  g.destroy(true);
+  return tex;
 }
 
-// 4px white dot for stars (tinted/scaled per star).
+// 4px white dot for stars (scaled/alpha-varied per star).
 export function makeDotTexture(renderer: Renderer): Texture {
   const g = new Graphics().circle(2, 2, 2).fill(0xffffff);
-  return renderer.generateTexture(g);
+  const tex = renderer.generateTexture(g);
+  g.destroy(true);
+  return tex;
 }

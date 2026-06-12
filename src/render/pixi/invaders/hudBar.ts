@@ -34,7 +34,10 @@ export class InvadersHudBar {
       .moveTo(rect.x, rect.y + HUD_H).lineTo(rect.x + rect.w, rect.y + HUD_H)
       .stroke({ width: 1, color: Theme.surface1 });
     const cy = rect.y + HUD_H / 2;
-    for (const t of [this.score, this.weapon, this.left, this.hint]) t.anchor.set(0, 0.5), (t.y = cy);
+    for (const t of [this.score, this.weapon, this.left, this.hint]) {
+      t.anchor.set(0, 0.5);
+      t.y = cy;
+    }
     this.score.x = rect.x + 12;
     this.weapon.x = rect.x + rect.w * 0.32;
     this.left.x = rect.x + rect.w * 0.55;
@@ -45,6 +48,7 @@ export class InvadersHudBar {
     this.weapon.text = `WPN ${rt.equipped.toUpperCase()}`;
     this.left.text = `×${rt.remaining()} LEFT`;
     this.hint.text = hint ?? '';
+    this.hint.visible = this.rect.w >= 420; // hide on narrow layouts to avoid slot overlap
     this.hint.x = this.rect.x + this.rect.w - this.hint.width - 12; // right-aligned
   }
 }
