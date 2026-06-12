@@ -21,6 +21,7 @@ export interface Bullet {
   fromEnemy: boolean; // true = dropped by an invader, travels downward
   strong: boolean;    // fired by the 'single' weapon; only strong shots hurt the boss
   style: BulletStyle; // which projectile sprite to draw
+  clinked: boolean;   // bossBlocked fx already emitted for this bullet
 }
 
 const clamp = (v: number, lo: number, hi: number): number => Math.max(lo, Math.min(hi, v));
@@ -32,6 +33,15 @@ const POINTS: Record<InvaderKind, number> = { grunt: 100, tough: 250, boss: 1000
 export const EXPLOSION_MS = 560;
 
 export interface Explosion { x: number; y: number; t: number } // x lane, y row, t elapsed ms
+
+// One-shot visual cues for the renderer, drained once per frame via drainFx().
+export type FxEvent =
+  | { kind: 'kill'; x: number; y: number; points: number }
+  | { kind: 'shot'; lane: number }
+  | { kind: 'shipHit'; lane: number }
+  | { kind: 'bossBlocked'; x: number; y: number };
+
+const FX_CAP = 64; // drop-oldest beyond this so a paused renderer can't grow the queue
 
 const FIELD_ROWS = 12;          // vertical cells; ship sits on the bottom row
 const BULLET_SPEED = 16;        // player bullet rows/sec (upward)
@@ -59,6 +69,19 @@ export class InvadersRuntime {
   destroyed = 0;
   score = 0;
   explosions: Explosion[] = [];
+
+  private fxEvents: FxEvent[] = [];
+
+  private pushFx(e: FxEvent): void {
+    this.fxEvents.push(e);
+    if (this.fxEvents.length > FX_CAP) this.fxEvents.shift();
+  }
+
+  drainFx(): FxEvent[] {
+    const out = this.fxEvents;
+    this.fxEvents = [];
+    return out;
+  }
 
   private readonly spec: InvadersSpec;
   private fireTimer = FIRE_COOLDOWN_MS; // start ready to fire
@@ -103,6 +126,7 @@ export class InvadersRuntime {
     if (this.fireTimer < FIRE_COOLDOWN_MS) return;
     this.fireTimer = 0;
     this.shots += 1;
+    this.pushFx({ kind: 'shot', lane: this.shipLane });
     const strong = this.equipped === 'single';
     const dmg = strong ? 2 : 1;
     // Each shot starts at the ship and rises; `vx` drifts it sideways.
@@ -115,7 +139,7 @@ export class InvadersRuntime {
     for (const s of shots) {
       const x = this.shipLane + s.dx;
       if (x < -0.5 || x > this.lanes - 0.5) continue;
-      this.bullets.push({ x, y: this.shipRow() - 0.5, vx: s.vx, dmg, fromEnemy: false, strong, style: this.equipped });
+      this.bullets.push({ x, y: this.shipRow() - 0.5, vx: s.vx, dmg, fromEnemy: false, strong, style: this.equipped, clinked: false });
     }
   }
 
@@ -153,7 +177,10 @@ export class InvadersRuntime {
         if (!inv.alive || Math.abs(inv.lane - b.x) > 0.45) continue;
         const er = this.effRow(inv);
         if (b.y <= er + 0.45 && b.y >= er - 0.45) {
-          if (inv.kind === 'boss' && !b.strong) break; // ordinary shots bounce off the boss
+          if (inv.kind === 'boss' && !b.strong) {
+            if (!b.clinked) { b.clinked = true; this.pushFx({ kind: 'bossBlocked', x: b.x, y: er }); }
+            break; // ordinary shots bounce off the boss
+          }
           inv.hp -= b.dmg;
           b.y = -999; // spent
           if (inv.hp <= 0) {
@@ -161,6 +188,7 @@ export class InvadersRuntime {
             this.destroyed += 1;
             this.score += POINTS[inv.kind];
             this.boom(inv.lane, er);
+            this.pushFx({ kind: 'kill', x: inv.lane, y: er, points: POINTS[inv.kind] });
           }
           break;
         }
@@ -169,7 +197,7 @@ export class InvadersRuntime {
 
     // Enemy bullets vs ship.
     for (const b of this.bullets) {
-      if (b.fromEnemy && Math.abs(b.x - this.shipLane) <= 0.45 && b.y >= this.shipRow() - 0.3) { this.boom(this.shipLane, this.shipRow()); this.status = 'lost'; return; }
+      if (b.fromEnemy && Math.abs(b.x - this.shipLane) <= 0.45 && b.y >= this.shipRow() - 0.3) { this.boom(this.shipLane, this.shipRow()); this.pushFx({ kind: 'shipHit', lane: this.shipLane }); this.status = 'lost'; return; }
     }
 
     this.bullets = this.bullets.filter((b) => b.y > -1 && b.y < FIELD_ROWS + 1 && b.x > -1 && b.x < this.lanes);
@@ -182,14 +210,14 @@ export class InvadersRuntime {
         const alive = this.invaders.filter((i) => i.alive);
         if (alive.length) {
           const inv = alive[Math.floor(this.rand() * alive.length)];
-          this.bullets.push({ x: inv.lane, y: this.effRow(inv) + 0.5, vx: 0, dmg: 1, fromEnemy: true, strong: false, style: 'enemy' });
+          this.bullets.push({ x: inv.lane, y: this.effRow(inv) + 0.5, vx: 0, dmg: 1, fromEnemy: true, strong: false, style: 'enemy', clinked: false });
         }
       }
     }
 
     // Lose if any invader reaches the ship's row.
     for (const inv of this.invaders) {
-      if (inv.alive && this.effRow(inv) >= this.shipRow()) { this.boom(this.shipLane, this.shipRow()); this.status = 'lost'; return; }
+      if (inv.alive && this.effRow(inv) >= this.shipRow()) { this.boom(this.shipLane, this.shipRow()); this.pushFx({ kind: 'shipHit', lane: this.shipLane }); this.status = 'lost'; return; }
     }
 
     if (this.remaining() === 0) this.status = 'won';

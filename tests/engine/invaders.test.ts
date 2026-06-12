@@ -145,4 +145,45 @@ describe('InvadersRuntime', () => {
     rt.moveShip(1);
     expect(rt.shipLane).toBe(3);
   });
+
+  it('emits a shot event per successful fire and drainFx clears the queue', () => {
+    const rt = new InvadersRuntime(spec({ weapons: ['single'], startLane: 2 }));
+    rt.fire();
+    rt.fire(); // cooldown-blocked — no event
+    const events = rt.drainFx();
+    expect(events).toEqual([{ kind: 'shot', lane: 2 }]);
+    expect(rt.drainFx()).toEqual([]); // drained
+  });
+
+  it('emits exactly one kill event with position and points', () => {
+    const rt = new InvadersRuntime(spec({ formation: ['...x...'], startLane: 3, weapons: ['single'] }));
+    rt.fire();
+    run(rt, 1500);
+    const kills = rt.drainFx().filter((e) => e.kind === 'kill');
+    expect(kills).toEqual([{ kind: 'kill', x: 3, y: 0, points: 100 }]);
+  });
+
+  it('emits bossBlocked once when an ordinary shot bounces off the boss', () => {
+    const rt = new InvadersRuntime(spec({ formation: ['...A...'], startLane: 3, weapons: ['parallel'] }));
+    rt.fire();
+    run(rt, 1500);
+    const blocked = rt.drainFx().filter((e) => e.kind === 'bossBlocked');
+    expect(blocked.length).toBe(1); // one bullet overlaps the boss lane; flagged once despite many frames
+    expect(blocked[0]).toMatchObject({ kind: 'bossBlocked', x: 3 });
+  });
+
+  it('emits shipHit when the ship is destroyed', () => {
+    const rt = new InvadersRuntime(spec({ formation: ['x......'], startLane: 0, enemyFire: true, enemyFireEvery: 100 }));
+    run(rt, 2500);
+    expect(rt.status).toBe('lost');
+    expect(rt.drainFx().some((e) => e.kind === 'shipHit')).toBe(true);
+  });
+
+  it('caps the fx queue at 64 events (drop-oldest)', () => {
+    const rt = new InvadersRuntime(spec({ weapons: ['single'], startLane: 3 }));
+    for (let i = 0; i < 70; i++) { rt.fire(); rt.update(300); }
+    const events = rt.drainFx();
+    expect(events.length).toBe(64);
+    expect(events.every((e) => e.kind === 'shot')).toBe(true);
+  });
 });
