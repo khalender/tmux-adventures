@@ -21,7 +21,7 @@ import { renderHud } from './render/pixi/hud';
 import { renderMinimap } from './render/d3/minimap';
 import { renderMaze } from './render/pixi/maze';
 import { renderFlappy } from './render/pixi/flappy';
-import { renderInvaders, type InvaderTextures } from './render/pixi/invaders';
+import { InvadersScene, type InvaderTextures } from './render/pixi/invaders/scene';
 import { LevelRuntime } from './engine/levelRuntime';
 import { MazeRuntime, type MazeDir } from './engine/maze';
 import { FlappyRuntime } from './engine/flappy';
@@ -458,6 +458,8 @@ function playInvadersLevel(
     showIntro(uiEl, level).then((choice) => {
       if (choice === 'back') { resolve('lost'); return; }
       const rt = new InvadersRuntime(level.invaders!);
+      let scene: InvadersScene | null = null;
+      let sceneW = 0, sceneH = 0;
       const enabled = new Set(level.enabledCommands);
       const prefix = { key: store.getSettings().prefixKey, ctrl: true };
       const machine = new InputMachine(defaultKeymap, { prefix, enabled });
@@ -496,7 +498,14 @@ function playInvadersLevel(
         const hint = rt.mode === 'menu' ? undefined
           : level.promptMode === 'always' ? 'C-b ←/→ move · Space fire · C-b n weapons · Esc pause'
           : undefined;
-        renderInvaders(pixi.playfield, rect, rt, tex, hint);
+        if (!scene) {
+          scene = new InvadersScene(pixi.playfield, pixi.app.renderer, rect, rt, tex);
+          sceneW = rect.w; sceneH = rect.h;
+        } else if (rect.w !== sceneW || rect.h !== sceneH) {
+          scene.resize(rect);
+          sceneW = rect.w; sceneH = rect.h;
+        }
+        scene.update(dt, hint);
         renderHud(pixi.hud, rect.w, rect.h, {
           timeRemaining: null, combo: rt.destroyed,
           objectiveText: rt.mode === 'menu'
@@ -507,11 +516,12 @@ function playInvadersLevel(
           recentKeys, windows: [],
         });
 
-        // Keep running while a final explosion finishes animating.
-        if (rt.status === 'playing' || rt.explosions.length > 0) { raf = requestAnimationFrame(tick); return; }
+        // Keep running while a final explosion or transient fx finishes animating.
+        if (rt.status === 'playing' || rt.explosions.length > 0 || scene.busy()) { raf = requestAnimationFrame(tick); return; }
 
         handle.detach();
         cancelAnimationFrame(raf);
+        scene.destroy();
         const won = rt.status === 'won';
         const best = store.getProgress().results[level.id]?.score ?? 0;
         store.saveLevelResult({
@@ -528,7 +538,7 @@ function playInvadersLevel(
       pauseCtl = attachPause({
         isPlaying: () => rt.status === 'playing',
         resync: () => { last = performance.now(); },
-        cleanup: () => { handle.detach(); cancelAnimationFrame(raf); },
+        cleanup: () => { handle.detach(); cancelAnimationFrame(raf); scene?.destroy(); },
         replay: () => playInvadersLevel(pixi, tex, level),
         resolve,
       });
