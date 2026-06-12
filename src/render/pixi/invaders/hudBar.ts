@@ -9,8 +9,9 @@ const slot = (fill: number): TextStyle =>
   new TextStyle({ fill, fontSize: 12, fontFamily: 'monospace', fontWeight: 'bold' });
 const hintStyle = new TextStyle({ fill: Theme.subtext, fontSize: 11, fontFamily: 'monospace' });
 
-// Top strip: SCORE · weapon · invaders remaining · control hint. Replaces the
-// old floating hint text; stays still while the field shakes.
+// Bottom status strip (tmux-style): SCORE · weapon · invaders remaining ·
+// control hint. Replaces the old floating hint text; stays still while the
+// field shakes. Positioned by the scene; the border is drawn on the top edge.
 export class InvadersHudBar {
   static readonly HEIGHT = HUD_H;
   readonly container = new Container();
@@ -31,7 +32,7 @@ export class InvadersHudBar {
     this.rect = rect;
     this.bg.clear()
       .rect(rect.x, rect.y, rect.w, HUD_H).fill({ color: Theme.mantle, alpha: 0.92 })
-      .moveTo(rect.x, rect.y + HUD_H).lineTo(rect.x + rect.w, rect.y + HUD_H)
+      .moveTo(rect.x, rect.y).lineTo(rect.x + rect.w, rect.y)
       .stroke({ width: 1, color: Theme.surface1 });
     const cy = rect.y + HUD_H / 2;
     for (const t of [this.score, this.weapon, this.left, this.hint]) {

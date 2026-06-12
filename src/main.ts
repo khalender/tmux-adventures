@@ -510,7 +510,7 @@ function playInvadersLevel(
           timeRemaining: null, combo: rt.destroyed,
           objectiveText: rt.mode === 'menu'
             ? 'WEAPON MENU — pick a weapon, then C-b p to return'
-            : `SCORE ${rt.score}  ·  Invaders left: ${rt.remaining()}  ·  weapon: ${rt.equipped}`,
+            : '', // score/weapon/remaining live in the scene's bottom strip now
           prefixArmed, capturing: true,
           promptText: null, // the control hint is drawn in the playfield header, clear of the ship
           recentKeys, windows: [],

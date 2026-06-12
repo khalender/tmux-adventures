@@ -25,7 +25,7 @@ function squareOf(rect: Rect): Rect {
 
 // Persistent scene for the invaders mode. Layers (bottom→top): backdrop
 // (nebula + starfield) → field (invaders, bullets, ship) → fx (rings, popups,
-// flashes) → hud. Screen shake offsets field+fx only. Built once per level;
+// flashes) → hud (bottom strip). Screen shake offsets field+fx only. Built once per level;
 // update() moves sprites and drains engine FX events each frame.
 export class InvadersScene {
   private readonly root: Container;
@@ -62,7 +62,7 @@ export class InvadersScene {
 
     this.bg = new Starfield(this.dotTex, this.glowTex, rect);
     this.fx = new FxLayer(this.glowTex);
-    this.hud = new InvadersHudBar({ x: rect.x, y: rect.y, w: rect.w, h: InvadersHudBar.HEIGHT });
+    this.hud = new InvadersHudBar(this.hudRect(rect));
 
     this.thruster = new Sprite(this.glowTex);
     this.thruster.anchor.set(0.5);
@@ -87,11 +87,16 @@ export class InvadersScene {
   // ---- geometry ----------------------------------------------------------
   private layout(): void {
     this.baseFill.clear().rect(this.rect.x, this.rect.y, this.rect.w, this.rect.h).fill(Theme.mantle);
-    const below: Rect = {
-      x: this.rect.x, y: this.rect.y + InvadersHudBar.HEIGHT,
+    const above: Rect = {
+      x: this.rect.x, y: this.rect.y,
       w: this.rect.w, h: this.rect.h - InvadersHudBar.HEIGHT,
     };
-    this.sq = squareOf(below);
+    this.sq = squareOf(above);
+  }
+
+  // The strip hugs the bottom edge, clear of the global HUD overlay at the top.
+  private hudRect(rect: Rect): Rect {
+    return { x: rect.x, y: rect.y + rect.h - InvadersHudBar.HEIGHT, w: rect.w, h: InvadersHudBar.HEIGHT };
   }
 
   private cellW(): number { return this.sq.w / this.rt.lanes; }
@@ -104,7 +109,7 @@ export class InvadersScene {
     this.rect = rect;
     this.layout();
     this.bg.resize(rect);
-    this.hud.resize({ x: rect.x, y: rect.y, w: rect.w, h: InvadersHudBar.HEIGHT });
+    this.hud.resize(this.hudRect(rect));
     if (this.menu) { this.rebuildMenu(); }
   }
 
