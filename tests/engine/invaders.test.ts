@@ -186,4 +186,27 @@ describe('InvadersRuntime', () => {
     expect(events.length).toBe(64);
     expect(events.every((e) => e.kind === 'shot')).toBe(true);
   });
+
+  it('march beat starts at 900ms and reaches 280ms when all invaders are destroyed', () => {
+    const rt = new InvadersRuntime(spec({ formation: ['...x...'], startLane: 3, weapons: ['single'] }));
+    expect(rt.marchBeatMs()).toBe(900);
+    rt.fire();
+    run(rt, 1500);
+    expect(rt.destroyed).toBe(1);
+    expect(rt.marchBeatMs()).toBe(280);
+  });
+
+  it('march phase flips on the beat and freezes while the menu is open', () => {
+    const rt = new InvadersRuntime(spec());
+    expect(rt.marchBeat().phase).toBe(0);
+    run(rt, 1000); // > one 900ms beat
+    expect(rt.marchBeat().phase).toBe(1);
+
+    rt.openMenu();
+    run(rt, 2000);
+    expect(rt.marchBeat().phase).toBe(1); // frozen in menu
+    rt.closeMenu();
+    run(rt, 1000);
+    expect(rt.marchBeat().phase).toBe(0); // flipped again after returning
+  });
 });

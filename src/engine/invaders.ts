@@ -69,6 +69,9 @@ export class InvadersRuntime {
   destroyed = 0;
   score = 0;
   explosions: Explosion[] = [];
+  marchPhase: 0 | 1 = 0;          // classic two-pose march beat
+  private marchAcc = 0;           // ms into the current beat
+  private readonly totalInvaders: number;
 
   private fxEvents: FxEvent[] = [];
 
@@ -104,6 +107,7 @@ export class InvadersRuntime {
         if (kind) this.invaders.push({ id: id++, lane, baseRow: row, kind, hp: HP[kind], alive: true });
       }
     });
+    this.totalInvaders = this.invaders.length;
   }
 
   private rand(): number {
@@ -114,6 +118,18 @@ export class InvadersRuntime {
   shipRow(): number { return FIELD_ROWS - 1; }
   effRow(inv: Invader): number { return inv.baseRow + this.descend; }
   remaining(): number { return this.invaders.reduce((n, i) => n + (i.alive ? 1 : 0), 0); }
+
+  // Beat period speeds up as ranks thin: 900ms with the full formation → 280ms
+  // when everything is destroyed.
+  marchBeatMs(): number {
+    const f = this.totalInvaders ? this.destroyed / this.totalInvaders : 0;
+    return 900 - 620 * f;
+  }
+
+  // phase flips each beat (drives squash/flip pose); t is 0..1 within the beat.
+  marchBeat(): { phase: 0 | 1; t: number } {
+    return { phase: this.marchPhase, t: Math.min(1, this.marchAcc / this.marchBeatMs()) };
+  }
 
   // ---- Input actions ----------------------------------------------------
   moveShip(dir: -1 | 1): void {
@@ -161,6 +177,12 @@ export class InvadersRuntime {
     this.fireTimer += dtMs;
     if (this.mode === 'menu') return; // world freezes while equipping
     const dt = dtMs / 1000;
+
+    this.marchAcc += dtMs;
+    while (this.marchAcc >= this.marchBeatMs()) {
+      this.marchAcc -= this.marchBeatMs();
+      this.marchPhase = (this.marchPhase ^ 1) as 0 | 1;
+    }
 
     if (this.spec.descendEvery > 0) this.descend += dtMs / this.spec.descendEvery;
 
