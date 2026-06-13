@@ -13,7 +13,13 @@ export type SfxName =
   | 'prune'        // clean window kill
   | 'blocked'      // prune refused (branch not clear / last window)
   | 'win'
-  | 'lose';
+  | 'lose'
+  // --- World 5 (space invaders): retro arcade SFX ---
+  | 'inv-shot'      // player fires
+  | 'inv-explode'   // an invader is destroyed
+  | 'inv-clink'     // an ordinary shot bounces off the boss
+  | 'inv-ship'      // the player ship is destroyed
+  | 'inv-march-0' | 'inv-march-1' | 'inv-march-2' | 'inv-march-3'; // 4-note descending march heartbeat
 
 const MUTE_KEY = 'tmux-game.sfx-muted';
 
@@ -68,6 +74,26 @@ const SCORES: Record<SfxName, Note[]> = {
     { freq: 392, slideTo: 370, at: 0, dur: 220, type: 'sawtooth', gain: 0.4 },
     { freq: 311, slideTo: 250, at: 240, dur: 380, type: 'sawtooth', gain: 0.4 },
   ],
+
+  // World 5 — space invaders. A rising "pew" for the player gun; a short noisy
+  // descending burst for an invader blowing up; a high metallic ping when a
+  // weak shot pings off the boss; a bigger, lower boom for the ship's death.
+  'inv-shot': [{ freq: 520, slideTo: 1180, at: 0, dur: 80, type: 'square', gain: 0.32 }],
+  'inv-explode': [
+    { freq: 400, slideTo: 40, at: 0, dur: 160, type: 'sawtooth', gain: 0.5 },
+    { freq: 220, slideTo: 55, at: 0, dur: 140, type: 'square', gain: 0.3 },
+  ],
+  'inv-clink': [{ freq: 1760, slideTo: 2100, at: 0, dur: 55, type: 'square', gain: 0.28 }],
+  'inv-ship': [
+    { freq: 300, slideTo: 30, at: 0, dur: 340, type: 'sawtooth', gain: 0.55 },
+    { freq: 140, slideTo: 24, at: 60, dur: 320, type: 'square', gain: 0.4 },
+  ],
+  // The iconic four-note descending bass loop — one note per march step. The
+  // scene cycles through these; tempo comes from the engine's march clock.
+  'inv-march-0': [{ freq: 200, slideTo: 150, at: 0, dur: 90, type: 'square', gain: 0.55 }],
+  'inv-march-1': [{ freq: 184, slideTo: 138, at: 0, dur: 90, type: 'square', gain: 0.55 }],
+  'inv-march-2': [{ freq: 168, slideTo: 126, at: 0, dur: 90, type: 'square', gain: 0.55 }],
+  'inv-march-3': [{ freq: 154, slideTo: 116, at: 0, dur: 90, type: 'square', gain: 0.55 }],
 };
 
 class Sfx {

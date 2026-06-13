@@ -8,10 +8,14 @@ import { Starfield } from './starfield';
 import { FxLayer } from './fx';
 import { InvadersHudBar } from './hudBar';
 import { ArmoryMenu } from './menu';
+import { sfx } from '../../../audio/sfx';
 
 export type { InvaderTextures } from './textures';
 
 const HIT_FLASH_MS = 120;
+
+// The four descending march-heartbeat notes, cycled one per beat step.
+const MARCH_STEPS = ['inv-march-0', 'inv-march-1', 'inv-march-2', 'inv-march-3'] as const;
 
 interface InvaderRec { sp: Sprite; flash: number; hp: number }
 interface BulletRec { sp: Sprite; trail: Sprite }
@@ -51,6 +55,8 @@ export class InvadersScene {
   private readonly ship: Sprite;
   private readonly thruster: Sprite;
   private time = 0;
+  private lastMarchPhase = 0; // tracks marchBeat().phase to fire one step sound per flip
+  private marchStep = 0;      // index into MARCH_STEPS, advanced each beat
 
   constructor(root: Container, renderer: Renderer, rect: Rect, rt: InvadersRuntime, tex: InvaderTextures) {
     this.root = root;
@@ -160,6 +166,16 @@ export class InvadersScene {
       this.menu = null;
     }
 
+    // March heartbeat: one descending bass note per beat step. The engine
+    // freezes the phase in menu mode and stops it once the level ends, so this
+    // naturally falls silent there.
+    const phase = this.rt.marchBeat().phase;
+    if (phase !== this.lastMarchPhase) {
+      this.lastMarchPhase = phase;
+      this.marchStep = (this.marchStep + 1) % MARCH_STEPS.length;
+      if (this.rt.status === 'playing') sfx.play(MARCH_STEPS[this.marchStep]);
+    }
+
     this.updateInvaders(dtMs);
     this.updateBullets();
     this.updateShip();
@@ -179,13 +195,17 @@ export class InvadersScene {
         this.fx.ring(this.px(e.x), this.py(e.y), unit * 1.8);
         this.fx.popup(this.px(e.x), this.py(e.y) - unit * 0.3, e.points, this.cellH());
         this.fx.shake(3);
+        sfx.play('inv-explode');
       } else if (e.kind === 'shot') {
         this.fx.flash(this.px(e.lane), noseY, unit * 0.5, 0xfff2aa, 80);
+        sfx.play('inv-shot');
       } else if (e.kind === 'bossBlocked') {
         this.fx.flash(this.px(e.x), this.py(e.y), unit * 0.6, 0xffffff, 120);
+        sfx.play('inv-clink');
       } else if (e.kind === 'shipHit') {
         this.fx.ring(this.px(e.lane), this.py(this.rt.shipRow()), unit * 2.2, 0xff8855);
         this.fx.shake(10);
+        sfx.play('inv-ship');
       }
     }
   }

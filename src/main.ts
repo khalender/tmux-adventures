@@ -604,6 +604,7 @@ function playInvadersLevel(
         cancelAnimationFrame(raf);
         scene.destroy();
         const won = rt.status === 'won';
+        sfx.play(won ? 'win' : 'lose');
         const best = store.getProgress().results[level.id]?.score ?? 0;
         store.saveLevelResult({
           levelId: level.id, won, timeMs: 0, bestCombo: rt.destroyed, accuracy: 1, score: rt.score,
