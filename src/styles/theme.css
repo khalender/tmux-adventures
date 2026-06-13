@@ -155,6 +155,14 @@ html, body {
 .tg-btn:active { transform: translate(2px, 2px); box-shadow: none; }
 .tg-btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
 
+/* Keyboard cursor in a navigation menu: the arrow-key-highlighted item. Works
+   on buttons, level chips, and page tabs alike (outline never shifts layout). */
+.tg-navsel {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+  filter: brightness(1.14);
+}
+
 .tg-list {
   display: flex;
   flex-direction: column;

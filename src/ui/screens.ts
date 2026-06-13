@@ -122,12 +122,49 @@ function overlay(host: HTMLElement, inner: string): HTMLElement {
 
 const button = (label: string) => `<button class="tg-btn">${label}</button>`;
 
+// Regular game-menu keyboard control for an overlay — never tmux chords; the
+// menus are chrome around the game, not part of the lesson. Arrow keys move a
+// visible highlight through `items`, Enter activates the highlighted item (by
+// default via .click(), reusing its existing handler), Esc runs `onBack`, and
+// number keys 1-9 jump to that item when `numberJump` is set. The listener
+// self-detaches if `root` leaves the DOM; the returned fn detaches it eagerly.
+function bindMenuNav(
+  root: HTMLElement,
+  items: HTMLElement[],
+  opts: { onBack?: () => void; onSelect?: (i: number) => void; onEnter?: () => void; numberJump?: boolean } = {},
+): () => void {
+  let sel = 0;
+  const apply = () => {
+    items.forEach((it, i) => it.classList.toggle('tg-navsel', i === sel));
+    items[sel]?.scrollIntoView({ block: 'nearest' });
+    opts.onSelect?.(sel);
+  };
+  const move = (d: number) => { if (items.length) { sel = (sel + d + items.length) % items.length; apply(); } };
+  const detach = () => document.removeEventListener('keydown', onKey);
+  const onKey = (e: KeyboardEvent) => {
+    if (!root.isConnected) { detach(); return; }
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); move(1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); move(-1); }
+    else if (e.key === 'Enter') { e.preventDefault(); if (opts.onEnter) opts.onEnter(); else items[sel]?.click(); }
+    else if (e.key === 'Escape') { if (opts.onBack) { e.preventDefault(); opts.onBack(); } }
+    else if (opts.numberJump && /^[1-9]$/.test(e.key)) {
+      const i = Number(e.key) - 1;
+      if (i < items.length) { e.preventDefault(); sel = i; apply(); }
+    }
+  };
+  if (items.length) apply();
+  document.addEventListener('keydown', onKey);
+  return detach;
+}
+
 export function showFocusGate(host: HTMLElement): Promise<void> {
   return new Promise((resolve) => {
     const el = overlay(host, `<h2>The Pane Yards</h2>
-      <p>This game listens for real tmux chords. Click below, then keep this window focused.</p>
+      <p>This game listens for real tmux chords. Click below (or press Enter), then keep this window focused.</p>
       ${button('Click to start capturing keys')}`);
-    el.querySelector('button')!.addEventListener('click', () => { el.remove(); resolve(); });
+    const btn = el.querySelector('button') as HTMLElement;
+    const detach = bindMenuNav(el, [btn]);
+    btn.addEventListener('click', () => { detach(); el.remove(); resolve(); });
   });
 }
 
@@ -148,15 +185,16 @@ export function showIntro(host: HTMLElement, level: LevelDef): Promise<'begin' |
       <div class="tg-keys">${legend}</div>
       <div class="tg-meta">Goal: ${objectiveText(level.objective)}${press ? `  ·  ${press}` : ''}</div>
       ${button('Begin')}`);
+    const beginBtn = el.querySelector('.tg-btn') as HTMLElement;
     const done = (r: 'begin' | 'back') => {
-      document.removeEventListener('keydown', onKey);
+      detach();
       el.remove();
       resolve(r);
     };
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.preventDefault(); done('back'); } };
-    document.addEventListener('keydown', onKey);
+    // Enter → Begin (the highlighted primary button); Esc → Back.
+    const detach = bindMenuNav(el, [beginBtn], { onBack: () => done('back') });
     el.querySelector('[data-back]')!.addEventListener('click', () => done('back'));
-    el.querySelector('.tg-btn')!.addEventListener('click', () => done('begin'));
+    beginBtn.addEventListener('click', () => done('begin'));
   });
 }
 
@@ -175,10 +213,15 @@ export function showPauseMenu(host: HTMLElement, h: PauseHandlers): HTMLElement 
       <button class="tg-btn tg-pause-alt" data-act="restart">Restart level</button>
       <button class="tg-btn tg-pause-alt" data-act="quit">Quit to levels</button>
     </div>
-    <p class="tg-label">press Esc to resume</p>`);
-  el.querySelector('[data-act="resume"]')!.addEventListener('click', h.onResume);
-  el.querySelector('[data-act="restart"]')!.addEventListener('click', h.onRestart);
-  el.querySelector('[data-act="quit"]')!.addEventListener('click', h.onQuit);
+    <p class="tg-label">↑↓ choose · Enter select · Esc resume</p>`);
+  const btn = (act: string) => el.querySelector(`[data-act="${act}"]`) as HTMLElement;
+  // Arrows + Enter pick a button. Esc is owned by the game loop's pause
+  // controller (it toggles resume), so it is deliberately not bound here.
+  const detach = bindMenuNav(el, [btn('resume'), btn('restart'), btn('quit')]);
+  const wrap = (fn: () => void) => () => { detach(); fn(); };
+  btn('resume').addEventListener('click', wrap(h.onResume));
+  btn('restart').addEventListener('click', wrap(h.onRestart));
+  btn('quit').addEventListener('click', wrap(h.onQuit));
   return el;
 }
 
@@ -197,7 +240,9 @@ export function showReport(host: HTMLElement, _level: LevelDef, data: ReportData
     const el = overlay(host, `<h2>${data.won ? 'Level clear!' : 'Try again'}</h2>
       <p>${stats}</p>
       ${button(data.won ? 'Next level' : 'Retry')}`);
-    el.querySelector('button')!.addEventListener('click', () => { el.remove(); resolve(data.won ? 'next' : 'retry'); });
+    const btn = el.querySelector('button') as HTMLElement;
+    const detach = bindMenuNav(el, [btn]);
+    btn.addEventListener('click', () => { detach(); el.remove(); resolve(data.won ? 'next' : 'retry'); });
   });
 }
 
@@ -292,11 +337,14 @@ export function showMainMenu(host: HTMLElement, summary: MainSummary): Promise<v
       stage.innerHTML = PAGES[i].build(summary);
       tabs.forEach((t, j) => t.classList.toggle('tg-on', i === j));
     };
+    const start = () => { detach(); el.remove(); resolve(); };
+    // Arrows / number keys browse the page tabs; Enter proceeds to level select.
+    const detach = bindMenuNav(el, tabs, { onSelect: show, onEnter: start, numberJump: true });
     tabs.forEach((t, i) => {
       t.addEventListener('mouseenter', () => show(i));
       t.addEventListener('click', () => show(i));
     });
-    el.querySelector('.tg-start')!.addEventListener('click', () => { el.remove(); resolve(); });
+    el.querySelector('.tg-start')!.addEventListener('click', start);
   });
 }
 
@@ -346,8 +394,14 @@ export function showLevelSelect(host: HTMLElement, worlds: SelectWorld[]): Promi
     </div>`;
     host.appendChild(el);
 
-    el.querySelector('[data-back]')!.addEventListener('click', () => { el.remove(); resolve('back'); });
+    let detach = () => {};
+    const back = () => { detach(); el.remove(); resolve('back'); };
+    el.querySelector('[data-back]')!.addEventListener('click', back);
     el.querySelectorAll('button[data-i]').forEach((b) =>
-      b.addEventListener('click', () => { const i = Number((b as HTMLElement).dataset.i); el.remove(); resolve(i); }));
+      b.addEventListener('click', () => { detach(); el.remove(); resolve(Number((b as HTMLElement).dataset.i)); }));
+    // Arrow keys move through the unlocked levels; Enter plays the highlighted
+    // one; Esc returns to the main menu.
+    const playable = [...el.querySelectorAll<HTMLElement>('button[data-i]:not([disabled])')];
+    detach = bindMenuNav(el, playable, { onBack: back });
   });
 }
