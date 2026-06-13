@@ -34,6 +34,7 @@ import type { KeyToken } from './input/keys';
 import { defaultKeymap } from './input/keymap';
 import { LocalScoreStore } from './persistence/scoreStore';
 import { showFocusGate, showIntro, showReport, showLevelSelect, showMainMenu, showPauseMenu, type SelectWorld } from './ui/screens';
+import { sfx } from './audio/sfx';
 
 // World definitions in display order; the flat `levels` array follows the same
 // order, so a level's global index = its world's offset + its local position.
@@ -127,6 +128,16 @@ async function main(): Promise<void> {
   const minimapSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   minimapSvg.style.cssText = 'position:absolute;right:12px;bottom:12px;z-index:5';
   gameEl.appendChild(minimapSvg);
+
+  // Sound on/off toggle — persists via the sfx module; sits above the UI so
+  // it stays clickable on every screen.
+  const soundBtn = document.createElement('button');
+  soundBtn.style.cssText = 'position:absolute;top:12px;right:12px;z-index:30;background:transparent;border:1px solid #444;border-radius:6px;color:inherit;font-size:18px;line-height:1;padding:6px 8px;cursor:pointer';
+  soundBtn.title = 'toggle sound';
+  const paintSound = () => { soundBtn.textContent = sfx.muted ? '🔇' : '🔊'; };
+  soundBtn.onclick = () => { sfx.toggle(); paintSound(); };
+  paintSound();
+  gameEl.appendChild(soundBtn);
 
   await showFocusGate(uiEl);
 
@@ -242,13 +253,25 @@ function playLevel(
           for (const ev of rt.drainOrchardEvents()) {
             if (ev.type === 'prune-blocked') {
               toast = { msg: ev.reason === 'last-window' ? 'the last branch holds the session — clear it, don\'t cut it!' : 'this branch isn\'t clear!', ms: 1800 };
+              sfx.play('blocked');
             } else if (ev.type === 'joker-dodged') {
-              mockMs = 700;
+              mockMs = 1100;
               toast = { msg: '🃏 dodged — you can\'t x the Joker!', ms: 1400 };
+              sfx.play('laugh');
             } else if (ev.type === 'joker-killed') {
               toast = { msg: '🃏 trapped — the Joker is down!', ms: 1800 };
+              sfx.play('joker-dead');
             } else if (ev.type === 'seeded') {
               flashPanes.set(ev.paneId, 500);
+              sfx.play('seed');
+            } else if (ev.type === 'harvested') {
+              sfx.play('harvest');
+            } else if (ev.type === 'fruit-destroyed') {
+              sfx.play('destroy');
+            } else if (ev.type === 'insect-killed') {
+              sfx.play('kill');
+            } else if (ev.type === 'pruned') {
+              sfx.play('prune');
             }
           }
           animMs += dt;
@@ -307,6 +330,7 @@ function playLevel(
         handle.detach();
         endTransition();
         cancelAnimationFrame(raf);
+        sfx.play(rt.status === 'won' ? 'win' : 'lose');
         const stats = rt.orchardStats;
         const result = {
           levelId: level.id, won: rt.status === 'won', timeMs: rt.elapsedMsValue, bestCombo: rt.combo.best,
